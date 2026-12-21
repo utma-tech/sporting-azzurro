@@ -167,7 +167,7 @@ function vWeek(){
   return h;
 }
 
-const MAIN=[['sq','Sentadilla'],['bp','Press de banca'],['hex','Peso muerto hexagonal'],['box_sq','Box squat'],['pm','Press militar'],['pp','Push press'],['rdl','Peso muerto rumano'],['bulg','Sentadilla búlgara'],['hipt','Hip thrust']];
+const MAIN=[['sq','Sentadilla'],['bp','Press de banca'],['hex','Peso muerto con barra'],['box_sq','Box squat'],['pm','Press militar'],['pp','Push press'],['rdl','Peso muerto rumano'],['bulg','Sentadilla búlgara'],['hipt','Hip thrust']];
 function bestKg(state,w,exId){
   let m=0; const log=(state&&state.log)||{};
   for(const d of [1,2,3]) for(let i=0;i<6;i++){const l=log[`${w}-${d}-${exId}-${i}`];if(l&&l.kg){const v=parseFloat(String(l.kg).replace(',','.'));if(v>m)m=v}}
@@ -181,7 +181,7 @@ function vPlayer(){
   const ss=DB.sessions.filter(s=>s.player_id===p.id).sort((a,b)=>a.week-b.week||a.day-b.day);
   let h=`<div class="row" style="margin-top:6px"><b>Jugador</b><select onchange="sel=this.value;render()">${ps.map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${esc(x.name)}${x.active?'':' (inactivo)'}</option>`).join('')}</select><span class="dot ${playerLight(p.id)}"></span></div>`;
   const mx=st.max||{};
-  h+=`<div class="kpis"><div class="kpi"><b>${ss.length}/24</b><span>Sesiones (${Math.round(ss.length/24*100)} % asistencia)</span></div>${[['sq','Sentadilla'],['bp','Banca'],['hex','Hexagonal'],['pm','Militar']].map(([k,n])=>`<div class="kpi"><b>${mx[k]?mx[k]+' kg':'–'}</b><span>1RM estimado · ${n}</span></div>`).join('')}</div>`;
+  h+=`<div class="kpis"><div class="kpi"><b>${ss.length}/24</b><span>Sesiones (${Math.round(ss.length/24*100)} % asistencia)</span></div>${[['sq','Sentadilla'],['bp','Banca'],['hex','Peso muerto'],['pm','Militar']].map(([k,n])=>`<div class="kpi"><b>${mx[k]?mx[k]+' kg':'–'}</b><span>1RM estimado · ${n}</span></div>`).join('')}</div>`;
   h+=`<div class="card"><h3>Cargas máximas usadas por semana (kg)</h3><div class="tw"><table><tr><th>Ejercicio</th>${WK.map(k=>`<th class="n">S${k.n}</th>`).join('')}</tr>${MAIN.map(([id,n])=>`<tr><td>${n}</td>${WK.map(k=>{const v=bestKg(st,k.n,id);return `<td class="n">${v??'<span class="mut">–</span>'}</td>`}).join('')}</tr>`).join('')}</table></div></div>`;
   h+=`<div class="card"><h3>Sesiones</h3><div class="tw"><table><tr><th>Semana</th><th>Día</th><th>Fecha</th><th class="n">RPE</th><th class="n">Min</th><th class="n">sRPE</th><th class="n">Series</th><th class="n">kg movidos</th><th class="n">Sueño</th><th class="n">Dolor</th><th class="n">Fatiga</th><th class="n">Articular</th><th>Estado</th></tr>
   ${ss.map(s=>`<tr><td>S${s.week}</td><td>${DN[s.day]}</td><td>${esc(s.session_date||'')}</td><td class="n">${s.rpe??'–'}</td><td class="n">${s.minutes??'–'}</td><td class="n">${s.srpe??'–'}</td><td class="n">${s.sets_done??0}/${s.sets_total??0}</td><td class="n">${Math.round(s.volume_kg||0)}</td><td class="n">${s.sleep??'–'}</td><td class="n">${s.soreness??'–'}</td><td class="n">${s.fatigue??'–'}</td><td class="n">${s.joint??'–'}</td><td><span class="dot ${light(s)}"></span></td></tr>`).join('')||'<tr><td colspan="13" class="mut">Sin sesiones guardadas.</td></tr>'}</table></div></div>`;

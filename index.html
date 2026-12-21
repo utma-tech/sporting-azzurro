@@ -222,7 +222,7 @@ async function logout(forced){
 }
 const $=s=>document.querySelector(s);
 const kgR=x=>Math.round(x/2.5)*2.5;
-const LIFTS={sq:'Sentadilla',bp:'Press de banca',hex:'Peso muerto hexagonal',pm:'Press militar'};
+const LIFTS={sq:'Sentadilla',bp:'Press de banca',hex:'Peso muerto con barra',pm:'Press militar'};
 
 function nav(){ if(CLOUD&&!auth){$('#nav').innerHTML='';return} $('#nav').innerHTML=TABS.map(([k,t])=>`<button class="${st.tab===k?'on':''}" onclick="go('${k}')">${t}</button>`).join(''); }
 function go(t){st.tab=t;save();render();window.scrollTo(0,0)}

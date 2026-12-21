@@ -27,7 +27,7 @@ const PHASES = {
 // series por semana: progresión explícita con pico de volumen en la semana 6 (100 %), descarga en la 8
 const SETS = {
   main4: [2, 3, 3, 4, 4, 5, 4, 2],   // sentadilla, press de banca
-  main3: [2, 3, 3, 3, 3, 4, 3, 2],   // hexagonal, box squat
+  main3: [2, 3, 3, 3, 3, 4, 3, 2],   // peso muerto, box squat
   sec3:  [2, 2, 2, 2, 3, 3, 2, 2],   // multiarticulares de hipertrofia
   acc2:  [1, 1, 2, 2, 2, 2, 2, 1]    // accesorios y aislados
 };
@@ -109,7 +109,7 @@ function build(day, w) {
     blocks.push({ t: 'Bloque 1', tag: 'Potencia · en fresco', items: pl });
 
     const st = [];
-    st.push(it({ id: 'hex', n: 'Peso muerto con barra hexagonal', s: S(3, w, 3), r: String(REPS_DL[w - 1]), rest: 210, w: 40, lift: 'hex', pct: k.pct, rir: k.rir, d: ['glu', 'quad', 'isq'], i: ['esp', 'core'], note: 'Empujar el piso, espalda neutra, tensión antes de despegar.' }));
+    st.push(it({ id: 'hex', n: 'Peso muerto convencional con barra', s: S(3, w, 3), r: String(REPS_DL[w - 1]), rest: 210, w: 40, lift: 'hex', pct: k.pct, rir: k.rir, d: ['glu', 'isq', 'esp'], i: ['quad', 'core'], note: 'Barra pegada a las piernas, espalda neutra, tensión antes de despegar y empujar el piso. Cada repetición arranca desde el piso. Si no llegás con la espalda neutra, apoyá la barra sobre discos o un step.' }));
     st.push(it({ id: 'pu', n: 'Dominadas (asistidas con banda si no llegás a 5)', s: S(3, w, 2), u: 'bw', r: '5–8', rest: 150, w: 35, d: ['esp'], i: ['bic', 'hom'], note: 'Recorrido completo, sin balanceo. Cuando hagas 8 limpias, sacá la banda.' }));
     blocks.push({ t: 'Bloque 2', tag: 'Fuerza máxima', items: st });
 
