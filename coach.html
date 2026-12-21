@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A2342">
+<link rel="icon" href="icons/escudo-192.png">
+<title>Sporting Azzurro · Panel del PF</title>
+<style>
+:root{--navy:#0A2342;--navy2:#12335F;--az:#1FA2E6;--azd:#0B78B8;--ink:#101B2D;--mut:#55657A;--line:#D8E0EA;--bg:#EEF2F7;--ok:#0B7F58;--warn:#946200;--bad:#C03838;
+--disp:"Bahnschrift","Barlow Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;--txt:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--txt)}
+header{background:var(--navy);color:#fff;padding:14px 5vw;display:flex;gap:14px;align-items:center;border-bottom:4px solid var(--az)}
+header img{width:46px}
+header .k{font:700 11px var(--disp);letter-spacing:.18em;color:#7CC8F2;text-transform:uppercase}
+header h1{font:800 24px/1 var(--disp);text-transform:uppercase;margin:3px 0 0}
+header .sp{flex:1}
+header button{background:transparent;color:#DCE8F7;border:1px solid #3B5A85;border-radius:99px;padding:6px 12px;font:600 13px var(--txt);cursor:pointer}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 5vw 0}
+nav button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:99px;padding:7px 14px;font:700 13px var(--txt);cursor:pointer}
+nav button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{padding:14px 5vw 60px;max-width:1300px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+.card>h3{margin:0;padding:12px 16px;background:var(--navy);color:#fff;font:800 16px var(--disp);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pad{padding:14px 16px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font:700 11.5px var(--txt);color:var(--mut);text-transform:uppercase;letter-spacing:.05em;background:#F6F8FB}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer}tr.click:hover td{background:#F3F8FD}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.g{background:var(--ok)}.y{background:#D9A21B}.r{background:var(--bad)}.n0{background:#C4CDD8}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.kpi b{display:block;font:800 30px var(--disp);color:var(--navy)}.kpi span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+select,input{height:40px;border:1px solid var(--line);border-radius:9px;padding:0 10px;font:600 14px var(--txt);background:#fff;color:var(--ink)}
+.btn{height:40px;border:0;border-radius:9px;padding:0 16px;background:var(--azd);color:#fff;font:700 14px var(--txt);cursor:pointer}
+.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid #E7C2C2}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mut{color:var(--mut);font-size:13px}
+.err{color:var(--bad);font-weight:700;min-height:20px;margin:8px 0}
+.login{max-width:420px;margin:40px auto}
+.login input{width:100%;margin:6px 0 12px;height:46px}
+.pill{font:700 11px var(--txt);padding:2px 8px;border-radius:99px;background:#E4F3FC;color:var(--azd)}
+.pill.off{background:#F3E1E1;color:var(--bad)}
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/escudo-transparente.png" alt="Escudo Sporting Azzurro">
+  <div><div class="k">Sporting Azzurro · Athletic Performance</div><h1>Panel del PF</h1></div>
+  <span class="sp"></span>
+  <button id="out" style="display:none" onclick="signOut()">Salir</button>
+</header>
+<nav id="nav"></nav>
+<main id="view"></main>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SK='azz_coach_session';
+let ses=JSON.parse(localStorage.getItem(SK)||'null');
+let tab='semana', week=1, sel=null, DB={players:[],sessions:[],states:[]};
+
+/* ---------- AUTH (Supabase Auth, email + contraseña) ---------- */
+async function authReq(grant,body){
+  const r=await fetch(`${AZZ.url}/auth/v1/token?grant_type=${grant}`,{method:'POST',headers:{apikey:AZZ.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json(); if(!r.ok) throw new Error(j.error_description||j.msg||'No se pudo entrar');
+  ses={access:j.access_token,refresh:j.refresh_token,exp:Date.now()+j.expires_in*1000-60000,email:j.user&&j.user.email};
+  localStorage.setItem(SK,JSON.stringify(ses));
+}
+async function token(){
+  if(!ses) throw new Error('auth');
+  if(Date.now()>ses.exp) await authReq('refresh_token',{refresh_token:ses.refresh});
+  return ses.access;
+}
+async function api(path,opt={}){
+  const r=await fetch(`${AZZ.url}/rest/v1/${path}`,Object.assign({},opt,{headers:Object.assign({apikey:AZZ.key,Authorization:'Bearer '+await token(),'Content-Type':'application/json'},opt.headers||{})}));
+  if(r.status===401){signOut();throw new Error('auth')}
+  const t=await r.text(); const j=t?JSON.parse(t):null;
+  if(!r.ok) throw new Error((j&&j.message)||('HTTP '+r.status));
+  return j;
+}
+function signOut(){localStorage.removeItem(SK);ses=null;render()}
+async function signIn(){
+  const e=$('#em').value.trim(),p=$('#pw').value;
+  $('#lerr').textContent='';
+  try{await authReq('password',{email:e,password:p});await load();}
+  catch(err){$('#lerr').textContent=err.message==='Invalid login credentials'?'Email o contraseña incorrectos.':err.message}
+}
+
+/* ---------- DATOS ---------- */
+async function load(){
+  $('#view').innerHTML='<p class="mut">Cargando…</p>';
+  try{
+    const coach=await api('coaches?select=user_id');
+    if(!coach.length){$('#view').innerHTML=`<div class="card"><div class="pad"><b>Tu usuario no está habilitado como cuerpo técnico.</b><p class="mut">Corré el script <code>supabase/agregar-pf.sql</code> en Supabase con tu email.</p></div></div>`;return}
+    const [players,sessions,states]=await Promise.all([
+      api('players?select=id,name,active,failed_attempts,locked_until,created_at&order=name'),
+      api('sessions?select=*'),
+      api('player_state?select=player_id,state,updated_at')
+    ]);
+    DB={players,sessions,states};
+    const ws=sessions.map(s=>s.week); week=ws.length?Math.max(...ws):1;
+    render();
+  }catch(err){ if(err.message!=='auth') $('#view').innerHTML=`<div class="card"><div class="pad err">${esc(err.message)}</div></div>`; }
+}
+
+/* ---------- SEMÁFORO (mismos criterios que el documento técnico) ---------- */
+function light(s){
+  if(!s) return 'n0';
+  if((s.joint??0)>=3) return 'r';
+  if((s.sleep??5)<=2||(s.soreness??0)>=4||(s.fatigue??0)>=4) return 'y';
+  return 'g';
+}
+function playerLight(pid){
+  const ss=DB.sessions.filter(s=>s.player_id===pid).sort((a,b)=>b.week-a.week||b.day-a.day);
+  if(!ss.length) return 'n0';
+  const a=light(ss[0]), b=light(ss[1]);
+  if(a==='r'||(a==='y'&&b==='y')) return 'r';
+  return a;
+}
+const DN={1:'Lun',2:'Mié',3:'Vie'};
+
+/* ---------- VISTAS ---------- */
+function render(){
+  $('#out').style.display=ses?'':'none';
+  if(!AZZ.url){$('#nav').innerHTML='';$('#view').innerHTML='<div class="card"><div class="pad err">Falta configurar la Project URL en config.js.</div></div>';return}
+  if(!ses){$('#nav').innerHTML='';$('#view').innerHTML=`<div class="card login"><h3>Ingreso del cuerpo técnico</h3><div class="pad">
+    <label>Email</label><input id="em" type="email" autocomplete="username">
+    <label>Contraseña</label><input id="pw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')signIn()">
+    <div class="err" id="lerr"></div><button class="btn" style="width:100%" onclick="signIn()">Entrar</button></div></div>`;return}
+  $('#nav').innerHTML=[['semana','Semana'],['jugador','Por jugador'],['plantel','Plantel y PINs']].map(([k,t])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${t}</button>`).join('')+`<button onclick="load()">↻ Actualizar</button><button onclick="csv()">⬇ Exportar CSV</button>`;
+  $('#view').innerHTML=tab==='semana'?vWeek():tab==='jugador'?vPlayer():vRoster();
+}
+
+function vWeek(){
+  const act=DB.players.filter(p=>p.active);
+  const wk=DB.sessions.filter(s=>s.week===week);
+  const by=pid=>wk.filter(s=>s.player_id===pid);
+  const done=act.filter(p=>by(p.id).length>0).length;
+  const srpe=wk.reduce((a,s)=>a+(s.srpe||0),0);
+  const lights=act.map(p=>playerLight(p.id));
+  let h=`<div class="row" style="margin-top:6px"><b>Semana</b><select onchange="week=+this.value;render()">${WK.map(k=>`<option value="${k.n}" ${k.n===week?'selected':''}>S${k.n} · ${k.name}</option>`).join('')}</select><span class="mut">${PHASES[WK[week-1].phase]} · básicos ${WK[week-1].pct} % · RIR ${WK[week-1].rir}</span></div>
+  <div class="kpis"><div class="kpi"><b>${done}/${act.length}</b><span>Entrenaron esta semana</span></div>
+  <div class="kpi"><b>${wk.length}/${act.length*3}</b><span>Sesiones registradas</span></div>
+  <div class="kpi"><b>${act.length?Math.round(srpe/Math.max(1,done)):0}</b><span>sRPE medio por jugador (UA)</span></div>
+  <div class="kpi"><b style="color:var(--bad)">${lights.filter(l=>l==='r').length}</b><span>En rojo</span></div>
+  <div class="kpi"><b style="color:#B07E0E">${lights.filter(l=>l==='y').length}</b><span>En amarillo</span></div></div>`;
+  h+=`<div class="card"><h3>Plantel · semana ${week}<span class="mut" style="color:#BFD3EA;font:600 12px var(--txt);text-transform:none">tocá un jugador para ver el detalle</span></h3><div class="tw"><table>
+  <tr><th>Jugador</th><th>Estado</th><th>Lun</th><th>Mié</th><th>Vie</th><th class="n">sRPE semana</th><th class="n">Series hechas</th><th class="n">Sueño</th><th class="n">Dolor</th><th class="n">Fatiga</th><th class="n">Articular</th><th>Último guardado</th></tr>`;
+  for(const p of act){
+    const ss=by(p.id), last=ss.sort((a,b)=>b.day-a.day)[0], stt=DB.states.find(x=>x.player_id===p.id);
+    const cell=d=>{const s=ss.find(x=>x.day===d);return s?`<td><span class="dot ${light(s)}"></span>RPE ${s.rpe??'–'}</td>`:'<td class="mut">—</td>'};
+    h+=`<tr class="click" onclick="sel='${p.id}';tab='jugador';render()"><td><b>${esc(p.name)}</b></td><td><span class="dot ${playerLight(p.id)}"></span></td>${cell(1)}${cell(2)}${cell(3)}
+    <td class="n">${ss.reduce((a,s)=>a+(s.srpe||0),0)||'–'}</td><td class="n">${ss.length?ss.reduce((a,s)=>a+(s.sets_done||0),0)+'/'+ss.reduce((a,s)=>a+(s.sets_total||0),0):'–'}</td>
+    <td class="n">${last?.sleep??'–'}</td><td class="n">${last?.soreness??'–'}</td><td class="n">${last?.fatigue??'–'}</td><td class="n">${last?.joint??'–'}</td>
+    <td class="mut">${stt?new Date(stt.updated_at).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'}):'nunca'}</td></tr>`;
+  }
+  h+=`</table></div></div><p class="mut"><span class="dot g"></span>Verde: todo normal · <span class="dot y"></span>Amarillo: sueño ≤ 2, dolor o fatiga ≥ 4 · <span class="dot r"></span>Rojo: molestia articular ≥ 3 o dos sesiones seguidas en amarillo · <span class="dot n0"></span>sin datos. Bienestar de la última sesión de la semana (escala 1–5).</p>`;
+  return h;
+}
+
+const MAIN=[['sq','Sentadilla'],['bp','Press de banca'],['hex','Peso muerto hexagonal'],['box_sq','Box squat'],['pm','Press militar'],['pp','Push press'],['rdl','Peso muerto rumano'],['bulg','Sentadilla búlgara'],['hipt','Hip thrust']];
+function bestKg(state,w,exId){
+  let m=0; const log=(state&&state.log)||{};
+  for(const d of [1,2,3]) for(let i=0;i<6;i++){const l=log[`${w}-${d}-${exId}-${i}`];if(l&&l.kg){const v=parseFloat(String(l.kg).replace(',','.'));if(v>m)m=v}}
+  return m||null;
+}
+function vPlayer(){
+  const ps=DB.players;
+  if(!sel&&ps.length) sel=ps[0].id;
+  const p=ps.find(x=>x.id===sel); if(!p) return '<div class="card"><div class="pad mut">Todavía no hay jugadores.</div></div>';
+  const st=(DB.states.find(x=>x.player_id===p.id)||{}).state||{};
+  const ss=DB.sessions.filter(s=>s.player_id===p.id).sort((a,b)=>a.week-b.week||a.day-b.day);
+  let h=`<div class="row" style="margin-top:6px"><b>Jugador</b><select onchange="sel=this.value;render()">${ps.map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${esc(x.name)}${x.active?'':' (inactivo)'}</option>`).join('')}</select><span class="dot ${playerLight(p.id)}"></span></div>`;
+  const mx=st.max||{};
+  h+=`<div class="kpis"><div class="kpi"><b>${ss.length}/24</b><span>Sesiones (${Math.round(ss.length/24*100)} % asistencia)</span></div>${[['sq','Sentadilla'],['bp','Banca'],['hex','Hexagonal'],['pm','Militar']].map(([k,n])=>`<div class="kpi"><b>${mx[k]?mx[k]+' kg':'–'}</b><span>1RM estimado · ${n}</span></div>`).join('')}</div>`;
+  h+=`<div class="card"><h3>Cargas máximas usadas por semana (kg)</h3><div class="tw"><table><tr><th>Ejercicio</th>${WK.map(k=>`<th class="n">S${k.n}</th>`).join('')}</tr>${MAIN.map(([id,n])=>`<tr><td>${n}</td>${WK.map(k=>{const v=bestKg(st,k.n,id);return `<td class="n">${v??'<span class="mut">–</span>'}</td>`}).join('')}</tr>`).join('')}</table></div></div>`;
+  h+=`<div class="card"><h3>Sesiones</h3><div class="tw"><table><tr><th>Semana</th><th>Día</th><th>Fecha</th><th class="n">RPE</th><th class="n">Min</th><th class="n">sRPE</th><th class="n">Series</th><th class="n">kg movidos</th><th class="n">Sueño</th><th class="n">Dolor</th><th class="n">Fatiga</th><th class="n">Articular</th><th>Estado</th></tr>
+  ${ss.map(s=>`<tr><td>S${s.week}</td><td>${DN[s.day]}</td><td>${esc(s.session_date||'')}</td><td class="n">${s.rpe??'–'}</td><td class="n">${s.minutes??'–'}</td><td class="n">${s.srpe??'–'}</td><td class="n">${s.sets_done??0}/${s.sets_total??0}</td><td class="n">${Math.round(s.volume_kg||0)}</td><td class="n">${s.sleep??'–'}</td><td class="n">${s.soreness??'–'}</td><td class="n">${s.fatigue??'–'}</td><td class="n">${s.joint??'–'}</td><td><span class="dot ${light(s)}"></span></td></tr>`).join('')||'<tr><td colspan="13" class="mut">Sin sesiones guardadas.</td></tr>'}</table></div></div>`;
+  const aero=st.well||{};
+  h+=`<div class="card"><h3>Test aeróbico submáximo</h3><div class="pad">Semana 1: FC ${esc(aero.aeros1a||'–')} · recuperación ${esc(aero.aeros1b||'–')} &nbsp;|&nbsp; Semana 8: FC ${esc(aero.aeros8a||'–')} · recuperación ${esc(aero.aeros8b||'–')}</div></div>`;
+  return h;
+}
+
+function vRoster(){
+  let h=`<div class="card"><h3>Agregar jugador o cambiar PIN</h3><div class="pad"><div class="row">
+  <input id="nn" placeholder="Nombre y apellido" style="min-width:240px"><input id="np" placeholder="PIN (4 a 6 números)" inputmode="numeric" maxlength="6" style="width:190px">
+  <button class="btn" onclick="upsert()">Guardar</button><button class="btn alt" onclick="$('#np').value=String(Math.floor(1000+Math.random()*9000))">PIN al azar</button></div>
+  <div class="err" id="rerr"></div><p class="mut">El jugador entra escribiendo su nombre tal cual figura acá (no importan mayúsculas) y el PIN. Si guardás un nombre que ya existe, se le cambia el PIN y se cierra su sesión en el celular; sus datos no se pierden.</p></div></div>`;
+  h+=`<div class="card"><h3>Plantel (${DB.players.length})</h3><div class="tw"><table><tr><th>Jugador</th><th>Estado</th><th class="n">Sesiones</th><th>Último guardado</th><th>Acceso</th><th></th></tr>${DB.players.map(p=>{
+    const stt=DB.states.find(x=>x.player_id===p.id), n=DB.sessions.filter(s=>s.player_id===p.id).length;
+    const locked=p.locked_until&&new Date(p.locked_until)>new Date();
+    return `<tr><td><b>${esc(p.name)}</b></td><td><span class="pill ${p.active?'':'off'}">${p.active?'Activo':'Inactivo'}</span></td><td class="n">${n}</td><td class="mut">${stt?new Date(stt.updated_at).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'}):'nunca'}</td>
+    <td class="mut">${locked?'Bloqueado por PIN incorrecto':p.failed_attempts?p.failed_attempts+' intentos fallidos':'OK'}</td>
+    <td><button class="btn ${p.active?'danger':'alt'}" onclick="setActive('${p.id}',${!p.active})">${p.active?'Desactivar':'Reactivar'}</button></td></tr>`}).join('')||'<tr><td colspan="6" class="mut">Todavía no cargaste jugadores.</td></tr>'}</table></div></div>`;
+  return h;
+}
+async function upsert(){
+  const n=$('#nn').value.trim(),p=$('#np').value.trim();$('#rerr').textContent='';
+  if(n.length<2){$('#rerr').textContent='Escribí el nombre.';return}
+  try{const r=await api('rpc/coach_upsert_player',{method:'POST',body:JSON.stringify({p_name:n,p_pin:p})});if(r&&r.error){$('#rerr').textContent=r.error;return}
+    alert(`Listo. ${n} entra con el PIN ${p}. Pasáselo por privado.`);await load();tab='plantel';render();}
+  catch(e){$('#rerr').textContent=e.message}
+}
+async function setActive(id,v){
+  if(!v&&!confirm('El jugador no va a poder entrar ni guardar. Sus datos quedan. ¿Desactivar?'))return;
+  await api('rpc/coach_set_active',{method:'POST',body:JSON.stringify({p_id:id,p_active:v})});await load();tab='plantel';render();
+}
+function csv(){
+  const name=id=>(DB.players.find(p=>p.id===id)||{}).name||'';
+  const cols=['jugador','semana','dia','fecha','rpe','minutos','srpe','series_hechas','series_totales','kg_movidos','sueno','dolor','fatiga','articular'];
+  const rows=DB.sessions.slice().sort((a,b)=>name(a.player_id).localeCompare(name(b.player_id))||a.week-b.week||a.day-b.day)
+    .map(s=>[name(s.player_id),s.week,DN[s.day],s.session_date,s.rpe,s.minutes,s.srpe,s.sets_done,s.sets_total,s.volume_kg,s.sleep,s.soreness,s.fatigue,s.joint]);
+  const q=v=>{v=String(v??'');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const txt='\ufeff'+[cols,...rows].map(r=>r.map(q).join(';')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));a.download=`azzurro-sesiones-${new Date().toISOString().slice(0,10)}.csv`;a.click();
+}
+
+render(); if(ses&&AZZ.url) load();
+</script>
+</body>
+</html>

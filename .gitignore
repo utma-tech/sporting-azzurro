@@ -1,0 +1,8 @@
+# Solo se publica la app; lo demás queda local
+dist/
+supabase/
+build.js
+.claude/
+icons/escudo-original.png
+*.bak*
+.impeccable/

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sporting Azzurro · Athletic Performance · Documento técnico · Off-Season 2026/27</title>
+<style>
+:root{--navy:#0A2342;--navy2:#12335F;--az:#1FA2E6;--azd:#0B78B8;--ink:#101B2D;--mut:#55657A;--line:#D8E0EA;--bg:#F4F7FB;--ok:#0B7F58;--warn:#946200;--bad:#D64545;
+--disp:"Bahnschrift","Barlow Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;--txt:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--txt)}
+.cover{background:var(--navy);color:#fff;padding:56px 7vw 40px;border-bottom:6px solid var(--az)}
+.cover .k{font:700 12px var(--disp);letter-spacing:.2em;color:var(--az);text-transform:uppercase}
+.cover h1{font:800 clamp(34px,6vw,64px)/.95 var(--disp);text-transform:uppercase;margin:10px 0 6px}
+.cover h2{font:600 clamp(16px,2.4vw,22px) var(--disp);letter-spacing:.12em;text-transform:uppercase;color:#9FB6D3;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:30px}
+.kpi{border:1px solid #2B4F80;border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font:800 30px var(--disp)}.kpi span{font-size:12px;color:#9FB6D3;text-transform:uppercase;letter-spacing:.08em}
+.cover a{color:#9FD6F6;font-weight:700}
+nav.toc{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 7vw;display:flex;gap:6px;flex-wrap:wrap;z-index:5}
+nav.toc a{font:700 12px var(--txt);color:var(--navy);text-decoration:none;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:#fff}
+nav.toc a:hover{background:var(--navy);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:10px 5vw 80px}
+section{margin-top:44px}
+h2.s{font:800 28px/1 var(--disp);text-transform:uppercase;color:var(--navy);margin:0 0 4px;display:flex;gap:12px;align-items:baseline}
+h2.s i{font-style:normal;color:var(--azd);font-size:18px}
+p.lead{color:var(--mut);margin:2px 0 14px;max-width:80ch}
+h3{font:800 17px var(--disp);text-transform:uppercase;letter-spacing:.03em;color:var(--navy);margin:22px 0 6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff;font:700 11.5px var(--txt);letter-spacing:.06em;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.ev{display:inline-block;border-radius:5px;padding:3px 8px;font:700 11px var(--txt);color:#fff;white-space:nowrap}
+.ev.s{background:var(--ok)}.ev.l{background:var(--warn)}.ev.p{background:#5B6B80}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.tag{font:700 11px var(--txt);background:#E4F3FC;color:var(--azd);border-radius:99px;padding:2px 9px;text-transform:uppercase;letter-spacing:.06em}
+.tag.c{background:#FFF1D6;color:#8A5600}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:8px 0}
+details>summary{cursor:pointer;padding:12px 16px;font:800 16px var(--disp);text-transform:uppercase;color:var(--navy);display:flex;justify-content:space-between;gap:10px;align-items:center;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details[open]>summary{border-bottom:1px solid var(--line)}
+.sd{padding:4px 10px 12px}
+.sd h4{margin:14px 0 4px;font:800 13px var(--disp);text-transform:uppercase;letter-spacing:.08em;color:var(--azd)}
+.heat td.h0{background:#fff}.heat td.h1{background:#EAF5FD}.heat td.h2{background:#CFE9FA}.heat td.h3{background:#A9D8F5;font-weight:700}
+.warnbox{border:1px solid #E9D3A0;background:#FFF8E8;padding:14px 18px;border-radius:10px;margin:12px 0}
+.okbox{border:1px solid #BFE3D3;background:#EAF8F2;padding:14px 18px;border-radius:10px;margin:12px 0}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
+.ref li{margin:7px 0}.ref a{color:var(--azd)}
+footer{text-align:center;color:var(--mut);padding:30px;font-size:12px}
+@media print{nav.toc{display:none}details{break-inside:avoid}details>summary{background:#eee}body{background:#fff}.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}th{position:static;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="k">Sporting Azzurro · Departamento de rendimiento</div>
+  <h1>Athletic Performance</h1>
+  <h2>Off-Season 2026/27 · Gimnasio · documento técnico</h2>
+  <div class="kpis" id="kpis"></div>
+  <p style="margin:26px 0 0">Versión para jugadores (celular): <a href="index.html">abrir app →</a></p>
+</div>
+<nav class="toc">
+  <a href="#audit">1 Auditoría</a><a href="#mods">2 Modificaciones</a><a href="#period">3 Periodización</a><a href="#vol">4 Volumen</a><a href="#plio">5 Pliometría</a><a href="#dur">6 Duración</a><a href="#sess">7 Las 24 sesiones</a><a href="#contrast">8 Contraste</a><a href="#levels">9 Ajustes individuales</a><a href="#tests">10 Evaluación</a><a href="#monitor">11 Seguimiento</a><a href="#recov">12 Recuperación</a><a href="#equip">13 Equipamiento</a><a href="#refs">14 Bibliografía</a>
+</nav>
+<main>
+
+<section id="audit">
+<h2 class="s"><i>01</i>Auditoría de la propuesta</h2>
+<p class="lead">Qué se sostiene, qué no y por qué. Cada conclusión indica su nivel de respaldo: <span class="ev s">Evidencia sólida</span> <span class="ev l">Evidencia limitada o mixta</span> <span class="ev p">Decisión práctica de programación</span>. Los números del programa se calculan automáticamente desde los datos del plan (<code>data.js</code>), no se escriben a mano.</p>
+<div class="tw"><table>
+<tr><th>Tema</th><th>Hallazgo</th><th>Decisión</th><th>Respaldo</th></tr>
+<tr><td><b>Fuerza y potencia: orden</b></td><td>No hay evidencia contundente de que un orden sea superior en adaptaciones a 8 semanas. La potencia se expresa mejor sin fatiga previa.</td><td>Pliometría y potencia primero, en fresco, con bajo volumen. Fuerza máxima después.</td><td><span class="ev p">Práctica</span> <span class="ev l">Limitada</span></td></tr>
+<tr><td><b>Contraste / complejo</b></td><td>Los metaanálisis en deportes de equipo muestran mejoras de salto y fuerza comparables a otras formas de combinar fuerza y potencia; no demuestran superioridad universal.</td><td><b>No se usa en este mesociclo.</b> El plantel es principiante-intermedio: la prioridad es técnica y fuerza de base. En las semanas 5–7 el CMJ se hace en fresco al inicio de la sesión, separado de la barra.</td><td><span class="ev l">Limitada</span> <span class="ev p">Práctica</span></td></tr>
+<tr><td><b>PAPE</b></td><td>La potenciación posactivación aparece sobre todo en deportistas con fuerza relativa alta; en poco entrenados la fatiga de la serie pesada suele dominar. La ventana de descanso reportada es muy variable (≈ 3–10 min).</td><td>Se reevalúa al final de la semana 8: si los jugadores mejoraron su fuerza relativa y su técnica, el contraste puede entrar en el próximo mesociclo (criterios en la sección 8).</td><td><span class="ev l">Limitada</span></td></tr>
+<tr><td><b>Porcentajes vs RIR</b></td><td>Las prescripciones originales eran inconsistentes: 4 reps al 70–75 % equivalen a RIR 5–6, no a RIR 2–3.</td><td>Se corrigieron las repeticiones por semana (6-6-5-5-4-4-4-4) para que % y RIR coincidan. Con este plantel manda el RIR (y las semanas 5–7 se fijan en RIR 2–3, sin acercarse al fallo); el % es una referencia.</td><td><span class="ev p">Práctica</span></td></tr>
+<tr><td><b>Seated squat jump</b></td><td>Redundante con salto al cajón y CMJ; patrón concéntrico puro, útil pero no diferencial.</td><td>Eliminado. No equivale al hang power clean y se descartó para no sumar fatiga.</td><td><span class="ev p">Práctica</span></td></tr>
+<tr><td><b>Búlgara con salto</b></td><td>Alta demanda de equilibrio e impacto unilateral; coincide el mismo día con búlgara convencional y step-up explosivo.</td><td>Eliminada. El estímulo explosivo unilateral queda en el step-up explosivo (bajo impacto) y el salto lateral unipodal del viernes.</td><td><span class="ev p">Práctica</span></td></tr>
+<tr><td><b>Sentadilla con salto ligera (viernes)</b></td><td>Se superpone con CMJ y pogo del lunes. Aporta poco diferencial.</td><td>Eliminada. El viernes queda 100 % reactivo (steps y saltos laterales).</td><td><span class="ev p">Práctica</span></td></tr>
+<tr><td><b>Prensa horizontal (viernes)</b></td><td>Tercer estímulo de cuádriceps en la misma semana con box squat y búlgara; poca transferencia añadida.</td><td>Eliminada.</td><td><span class="ev p">Práctica</span></td></tr>
+<tr><td><b>Aductores y abductores en máquina</b></td><td>La evidencia de prevención de lesiones de ingle respalda el Copenhagen (programa de aductores) y su EMG de aductores es alto. La máquina no tiene respaldo equivalente.</td><td>Aductores: Copenhagen plank (lunes) + Copenhagen dinámico (viernes). Abductores: minibanda en entrada en calor + plancha lateral.</td><td><span class="ev s">Sólida</span> (ingle) <span class="ev p">Práctica</span></td></tr>
+<tr><td><b>Curl nórdico</b></td><td>Reduce lesiones de isquiotibiales en programas de prevención; el volumen debe subir despacio porque genera mucho dolor muscular tardío.</td><td>1 → 3 series en 4 semanas, baja a 2 y 1 en descarga. Una vez por semana (miércoles).</td><td><span class="ev s">Sólida</span></td></tr>
+<tr><td><b>Sóleo y gastrocnemio</b></td><td>Evidencia de prevención de lesiones de pantorrilla y Aquiles es limitada; el fortalecimiento progresivo es práctica estándar. Sóleo requiere rodilla flexionada.</td><td>Gemelos de pie lunes (3×12) + sentado viernes (3×12–15) + pogo y saltos reactivos. Tibial anterior el miércoles.</td><td><span class="ev l">Limitada</span></td></tr>
+<tr><td><b>Fuerza: frecuencia semanal</b></td><td>Con el mismo volumen, 3 frecuencias semanales no son significativamente mejores que 2 para hipertrofia; sí facilita distribuir volumen y fatiga.</td><td>Full body 3 veces por semana: cada patrón principal se toca 2–3 veces con volumen moderado por sesión.</td><td><span class="ev s">Sólida</span></td></tr>
+<tr><td><b>Volumen de hipertrofia</b></td><td>Más series semanales por músculo producen más hipertrofia hasta cierto punto (≈ 10+ series directas/semana en el meta-análisis dosis-respuesta).</td><td>Pecho, espalda, hombros, brazos y cuádriceps/glúteos entre 6 y 18 series directas en la semana pico (ver sección 4). Brazos con 6 directas + indirectas.</td><td><span class="ev s">Sólida</span></td></tr>
+<tr><td><b>Entrenamiento concurrente</b></td><td>La interferencia sobre fuerza es pequeña y depende más de la frecuencia y duración del trabajo aeróbico y de la modalidad (más con carrera que con bici). 10 min a RPE 4–5 en bici/remo no es un riesgo significativo.</td><td>Se mantiene el aeróbico del final en 10 min moderados. Aeróbico y velocidad grandes quedan para la cancha.</td><td><span class="ev s">Sólida</span></td></tr>
+<tr><td><b>Bilateral vs unilateral</b></td><td>No hay evidencia clara de superioridad de uno u otro para el rendimiento; los dos tienen usos distintos (carga máxima vs. tolerancia y control).</td><td>Lunes bilateral (carga), miércoles unilateral (control y balance), viernes mixto de calidad.</td><td><span class="ev p">Práctica</span></td></tr>
+<tr><td><b>Periodización</b></td><td>La fuerza máxima mejora más con entrenamiento periodizado que sin periodizar (efecto pequeño a moderado).</td><td>Progresión de volumen e intensidad hasta el pico en la semana 6, semana 7 con menos volumen e intensidad sostenida, y semana 8 de descarga.</td><td><span class="ev s">Sólida</span> (efecto pequeño)</td></tr>
+</table></div>
+<div class="warnbox"><b>Límite de esta auditoría.</b> Las referencias de la sección 14 están citadas por título, autores, revista y año, con un enlace de búsqueda en PubMed para cada una. No se agregaron números de DOI porque no fueron verificados uno por uno. Antes de publicar el documento fuera del cuerpo técnico, el PF debe abrir cada enlace y confirmar los datos. Los resultados de cada estudio se citan en términos cualitativos; no se inventaron porcentajes de mejora.</div>
+</section>
+
+<section id="mods">
+<h2 class="s"><i>02</i>Modificaciones y justificación</h2>
+<div class="tw"><table>
+<tr><th>Día</th><th>Propuesta original</th><th>Programa definitivo</th><th>Motivo</th></tr>
+<tr><td>Lun</td><td>Pogo 2×12 · Saltos al cajón 3×3 · Salto desde banco 3×4</td><td>Pogo 2×10 · Cajón 30–40 cm 2→3×3 (sem. 1–4) · CMJ 3×3 (sem. 5–7)</td><td>Se quita el salto desde banco (redundante). En la fase de fuerza el CMJ reemplaza al cajón.</td></tr>
+<tr><td>Lun</td><td>Sentadilla 4×4 · Press 4×4 · contraste sentadilla + CMJ desde sem. 5</td><td>4×(6-6-5-5-4-4-4-4) en series rectas, todas las semanas</td><td>Reps coherentes con el RIR. Sin contraste por el nivel del plantel.</td></tr>
+<tr><td>Lun</td><td>RDL 3×8 · Remo 3×10 · Laterales 2×15 · Curl 2×12 · Tríceps 2×12 (todo lineal)</td><td>Press+remo en superserie · RDL+laterales · Curl+tríceps</td><td>Supersets de grupos no competidores: ahorran ≈ 12–15 min.</td></tr>
+<tr><td>Lun</td><td>Copenhagen + gemelos + rueda</td><td>Copenhagen+rueda en superserie · gemelos de pie 3×12 tempo</td><td>Tiempo y foco en tendones (tempo lento).</td></tr>
+<tr><td>Mié</td><td>Búlgara con salto 2×4 · Step-up 2×4 · Push press 3×4</td><td>Step-up explosivo 2×4 · Push press 3×4</td><td>Se elimina la búlgara con salto: demasiada demanda técnica en un mismo bloque unilateral.</td></tr>
+<tr><td>Mié</td><td>Hex DL 3×4 · Dominadas 3×5–8 · contraste hexagonal + salto desde sem. 5</td><td>Hex DL 3×(5-5-5-4-3-3-3-3) en series rectas · Dominadas con banda si no llegan a 5</td><td>El estímulo explosivo de la fase 3 queda en el step-up, el push press y el CMJ del lunes, sin complejo.</td></tr>
+<tr><td>Mié</td><td>Búlgara 3×8 · Hip thrust 3×8 · Press inclinado 3×10 · Martillo · Tríceps</td><td>Igual, con hip thrust+press inclinado en superserie</td><td>Sin cambio de contenido; reorganización.</td></tr>
+<tr><td>Mié</td><td>Nórdico 2×5 fijo</td><td>1 → 3 series según la semana</td><td>Evitar dolor muscular severo en las primeras semanas.</td></tr>
+<tr><td>Vie</td><td>3 ejercicios pliométricos (steps, lateral, sentadilla con salto) + 19 ejercicios en total</td><td>2 ejercicios pliométricos · 15 ejercicios en total</td><td>El día más largo del plan original. Fatiga de tren inferior acumulada.</td></tr>
+<tr><td>Vie</td><td>Prensa horizontal · Aductores/abductores en máquina</td><td>Se eliminan. Se agregan Copenhagen dinámico, plancha lateral, remo en polea y face pull</td><td>Menos cuádriceps redundante, más trabajo con respaldo y mejor equilibrio entre empujes y tracciones.</td></tr>
+<tr><td>Vie</td><td>Gemelos sentado 2×15</td><td>3×12–15</td><td>El sóleo se subestimaba: ahora 3 series por semana + otras 3 de gemelo de pie.</td></tr>
+</table></div>
+</section>
+
+<section id="period">
+<h2 class="s"><i>03</i>Periodización de las 8 semanas</h2>
+<p class="lead">Intensidad de los básicos y volumen relativo. El volumen sube progresivamente hasta el pico en la semana 6 (100 %), baja en la 7 y se descarga en la 8. El total de series se calcula con todos los ejercicios de las tres sesiones; el volumen relativo es el total de cada semana respecto de la semana 6.</p>
+<div class="card"><div id="chartP"></div></div>
+<div class="tw"><table id="tblP"></table></div>
+</section>
+
+<section id="vol">
+<h2 class="s"><i>04</i>Series semanales por grupo muscular</h2>
+<p class="lead"><b>Directas</b>: el músculo es el motor principal del ejercicio. <b>Indirectas</b>: participa como sinergista o estabilizador. Se muestran separadas y no son equivalentes: para hipertrofia se consideran las directas como referencia principal y las indirectas como aporte parcial. El pogo cuenta como estímulo directo de gemelo/sóleo por su naturaleza de tobillo rígido.</p>
+<h3>Series directas por semana</h3>
+<div class="tw heat"><table id="tblV"></table></div>
+<h3>Series indirectas por semana</h3>
+<div class="tw heat"><table id="tblVi"></table></div>
+<div class="okbox" id="volNote"></div>
+</section>
+
+<section id="plio">
+<h2 class="s"><i>05</i>Contactos pliométricos</h2>
+<p class="lead">Solo gimnasio. Se separan bilaterales y unilaterales, e intensidad baja (pogo, saltos laterales bilaterales), media (CMJ, saltos reactivos, step-up, lateral unipodal) y alta (cajón). Las guías de volumen del manual NSCA (≈ 80–140 contactos por sesión según experiencia) se refieren al total por sesión, incluyendo cancha: este plan se mantiene muy por debajo para dejar margen a la cancha.</p>
+<div class="tw"><table id="tblC"></table></div>
+</section>
+
+<section id="dur">
+<h2 class="s"><i>06</i>Duración estimada de cada sesión</h2>
+<p class="lead">Modelo: tiempo de ejecución por serie + descansos (en superserie se comparte el descanso) + 9 min de entrada en calor + aeróbico final + 8 min de transiciones. Objetivo: ≤ 90 min; tope orientativo 110.</p>
+<div class="tw"><table id="tblD"></table></div>
+</section>
+
+<section id="sess">
+<h2 class="s"><i>07</i>Las 24 sesiones de gimnasio</h2>
+<p class="lead">Programa único para todo el plantel. Las adaptaciones individuales (lesión, técnica) las decide el PF según la sección 9. RIR objetivo de la semana: ver cada encabezado. Descansos en segundos.</p>
+<div id="sessions"></div>
+</section>
+
+<section id="contrast">
+<h2 class="s"><i>08</i>Contraste: por qué no en este mesociclo</h2>
+<div class="card">El plantel es principiante-intermedio. El entrenamiento de contraste necesita técnica estable con cargas del 80–85 % y una base de fuerza que la mayoría todavía está construyendo. Antes de eso, la serie pesada genera más fatiga que potenciación, y el riesgo técnico sube. Este mesociclo prioriza aprender los básicos, ganar masa muscular y fuerza, y mantener la potencia con saltos en fresco.</div>
+<h3>Criterios para incorporarlo en el próximo mesociclo</h3>
+<div class="tw"><table>
+<tr><th>Criterio</th><th>Referencia práctica</th></tr>
+<tr><td>Fuerza relativa en sentadilla</td><td>1RM estimado ≥ 1,5 × peso corporal (umbral orientativo que suele usarse en la literatura de PAPE)</td></tr>
+<tr><td>Técnica</td><td>Sentadilla y hexagonal estables al 80 % sin cambios visibles entre repeticiones</td></tr>
+<tr><td>Saltos</td><td>CMJ y aterrizajes con buena calidad, sin dolor de rodilla o tendón</td></tr>
+<tr><td>Asistencia</td><td>≥ 80 % de las sesiones de este mesociclo</td></tr>
+</table></div>
+<p class="lead">Si un jugador cumple los criterios, se prueba primero un solo complejo por semana con medición del CMJ antes y después. Si el salto no mejora o baja, se sigue con series rectas.</p>
+</section>
+
+<section id="levels">
+<h2 class="s"><i>09</i>Perfil del plantel y ajustes individuales</h2>
+<p class="lead">Un solo programa para todo el plantel (principiante-intermedio). No hay niveles en la app: los ajustes se hacen caso por caso con el PF.</p>
+<div class="tw"><table>
+<tr><th>Situación</th><th>Ajuste</th></tr>
+<tr><td>Técnica de sentadilla todavía inestable</td><td>Sentadilla goblet o al cajón hasta que la técnica se sostenga con carga moderada</td></tr>
+<tr><td>No llega a 5 dominadas</td><td>Dominadas con banda o jalón al pecho con agarre neutro</td></tr>
+<tr><td>Copenhagen muy exigente</td><td>Versión corta con la rodilla apoyada en el banco</td></tr>
+<tr><td>Curl nórdico sin control en la bajada</td><td>Asistencia con banda o empujarse con las manos antes</td></tr>
+<tr><td>Molestia de rodilla o tendón en los saltos</td><td>Quitar el cajón y los saltos laterales; mantener el pogo bajo si no duele; consultar con kinesiología</td></tr>
+<tr><td>Jugador que avanza más rápido que el resto</td><td>Puede llegar a RIR 1–2 en la última serie de los básicos; no se agregan series</td></tr>
+<tr><td>Pruebas de máximos</td><td>Para todos: 1RM <b>estimado</b> con una serie submáxima y RIR. No se testean máximos reales.</td></tr>
+</table></div>
+</section>
+
+<section id="tests">
+<h2 class="s"><i>10</i>Protocolo de evaluación inicial y final</h2>
+<p class="lead">Semana 1 (antes de la primera sesión) y semana 8 (misma hora, misma ropa, mismo evaluador, sin entrenamiento pesado en las 48 h previas). Entrada en calor estándar de 10 min.</p>
+<div class="tw"><table>
+<tr><th>Variable</th><th>Procedimiento</th><th>Registro</th></tr>
+<tr><td>Peso corporal</td><td>En ayunas o ≥ 2 h después de comer, ropa liviana, balanza calibrada.</td><td>kg</td></tr>
+<tr><td>Perímetros</td><td>Cinta métrica, 2 mediciones, promedio: brazo relajado y contraído, pecho, cintura, muslo medio (a mitad entre pliegue inguinal y rótula), pantorrilla máxima.</td><td>cm</td></tr>
+<tr><td>Composición corporal</td><td>Solo si hay método estandarizado disponible (bioimpedancia en las mismas condiciones, o antropometría con ISAK). Si no, no se usa.</td><td>% graso / masa magra</td></tr>
+<tr><td>Sentadilla, press de banca, peso muerto</td><td>1RM estimado: serie de 3–6 reps con RIR 1–2 con técnica pareja. Epley sobre repeticiones totales al fallo (reps + RIR). Sin 1RM real.</td><td>kg estimado y RIR</td></tr>
+<tr><td>Dominadas estrictas</td><td>Máximo de repeticiones con técnica (mentón sobre la barra, extensión completa), sin balanceo.</td><td>reps</td></tr>
+<tr><td>CMJ</td><td>Manos en la cadera, 3 intentos con 1 min de pausa, se registra el mejor (app de salto o tapete). Mismo método en ambas mediciones.</td><td>cm</td></tr>
+<tr><td>Salto horizontal</td><td>Desde parado, 3 intentos, mejor marca medida desde el talón.</td><td>cm</td></tr>
+<tr><td>Capacidad aeróbica</td><td>Test submáximo en bicicleta: 6 min a potencia fija; FC en el minuto 6 y a los 60 s de recuperación. Misma potencia en ambas evaluaciones.</td><td>W, FC</td></tr>
+<tr><td>Movilidad / control</td><td>Dorsiflexión de tobillo en pared (cm), sentadilla profunda sin carga (calidad 0–3), rotación interna de cadera (observación), puente unilateral (calidad 0–3).</td><td>cm / puntaje</td></tr>
+<tr><td>Fatiga percibida</td><td>Escala 1–5 en el momento del test.</td><td>1–5</td></tr>
+<tr><td>Asistencia y cargas</td><td>Se saca del seguimiento semanal (sección 11).</td><td>% de sesiones; evolución de kg</td></tr>
+</table></div>
+<p class="lead">Velocidad, aceleración, cambio de dirección y resistencia específica se evalúan dentro del programa de cancha (segunda etapa).</p>
+</section>
+
+<section id="monitor">
+<h2 class="s"><i>11</i>Seguimiento individual y control de fatiga</h2>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0">Qué se registra por sesión</h3><ul>
+<li>RPE de la sesión (1–10) × duración en minutos = sRPE (unidades arbitrarias, UA).</li>
+<li>Bienestar previo (1–5): sueño, dolor muscular, fatiga, molestia articular.</li>
+<li>Cargas y repeticiones de cada serie; RIR en los básicos.</li>
+<li>Calidad de los saltos (altura o percepción) y asistencia.</li></ul>
+La app del jugador guarda todo en el propio celular. El PF puede pedir captura de pantalla del historial semanal.</div>
+<div class="card"><h3 style="margin-top:0">Semáforo (criterios prácticos)</h3><table>
+<tr><th>Color</th><th>Criterio</th><th>Acción</th></tr>
+<tr><td><b style="color:var(--ok)">Verde</b></td><td>Todo ≤ 3 y sin molestia articular</td><td>Sesión completa.</td></tr>
+<tr><td><b style="color:var(--warn)">Amarillo</b></td><td>Sueño ≤ 2 o dolor/fatiga ≥ 4 o salto cae &gt; 5 %</td><td>−1 serie por ejercicio, sin saltos al cajón.</td></tr>
+<tr><td><b style="color:var(--bad)">Rojo</b></td><td>Molestia articular ≥ 3, dolor que altera el movimiento, 2 sesiones seguidas en amarillo</td><td>Se suspende el estímulo explosivo y se deriva al PF / kinesiólogo.</td></tr></table></div>
+</div>
+<div class="card"><h3 style="margin-top:0">Alertas de carga</h3><ul>
+<li>La carga semanal (suma de sRPE) no debería aumentar más de ≈ 10–15 % semana a semana fuera de los saltos planificados; los aumentos bruscos se asocian con más riesgo de lesión (paradoja carga-lesión).</li>
+<li>La carga de cancha (futura) se suma a la de gimnasio. Con las dos, la semana 5–7 es el pico: no programar la cancha más intensa el jueves después del miércoles de fuerza.</li>
+<li>Si el 30 % del grupo reporta amarillo, bajar el volumen general de esa semana un 10–20 %.</li></ul></div>
+<h3>Hoja de seguimiento individual</h3>
+<div class="tw"><table id="tblTrack"></table></div>
+</section>
+
+<section id="recov">
+<h2 class="s"><i>12</i>Recuperación, sueño y nutrición</h2>
+<div class="grid2">
+<div class="card"><h3 style="margin-top:0">Sueño</h3>7–9 h por noche, horarios regulares, menos pantallas la hora previa. Es el recurso con más respaldo para recuperarse y rendir.</div>
+<div class="card"><h3 style="margin-top:0">Nutrición</h3>Proteína ≈ 1,6–2,2 g/kg/día, repartida en 3–4 comidas; superávit calórico leve si el objetivo es ganar masa. Hidratos suficientes en los días de gimnasio y cancha. Alcohol y ultraprocesados al mínimo.</div>
+<div class="card"><h3 style="margin-top:0">Hidratación</h3>Tomar durante la sesión. Orina clara es una guía simple. Evitar entrenar en ayunas pesado.</div>
+<div class="card"><h3 style="margin-top:0">Sábado / domingo</h3>Sábado: recuperación activa opcional (caminata, bici suave, movilidad 20–30 min). Domingo: descanso completo.</div>
+</div>
+<p class="lead">Distribución de fatiga con la cancha (futura): lunes carga alta de piernas → martes cancha de intensidad baja o técnico-táctica; miércoles carga unilateral → jueves cancha sin velocidad máxima ni choque; viernes de calidad → sábado libre. Se detalla cuando se arme la etapa de cancha.</p>
+</section>
+
+<section id="equip">
+<h2 class="s"><i>13</i>Alternativas según equipamiento</h2>
+<div class="tw"><table>
+<tr><th>Ejercicio</th><th>Si falta</th><th>Reemplazo</th></tr>
+<tr><td>Barra hexagonal</td><td>No hay</td><td>Peso muerto convencional liviano o sentadilla goblet pesada</td></tr>
+<tr><td>Cajón pliométrico</td><td>No hay</td><td>Step alto estable o banco, altura menor</td></tr>
+<tr><td>Copenhagen plank</td><td>Sin banco</td><td>Aducción con minibanda o Copenhagen con la pierna sobre una silla firme</td></tr>
+<tr><td>Curl nórdico</td><td>Sin anclaje</td><td>Compañero que fije los tobillos / curl femoral en máquina excéntrico lento</td></tr>
+<tr><td>Rueda abdominal</td><td>No hay</td><td>Plancha con arrastre o barra con discos</td></tr>
+<tr><td>Polea</td><td>No hay</td><td>Banda elástica / mancuernas</td></tr>
+<tr><td>Dominadas</td><td>No hay barra</td><td>Jalón al pecho o remo invertido</td></tr>
+<tr><td>Box squat</td><td>Sin cajón</td><td>Sentadilla con pausa en el banco</td></tr>
+<tr><td>Hip thrust</td><td>Sin banco</td><td>Puente de glúteos con barra en el piso</td></tr>
+</table></div>
+</section>
+
+<section id="refs">
+<h2 class="s"><i>14</i>Bibliografía</h2>
+<p class="lead">Cada referencia lleva un enlace de búsqueda en PubMed por título para que el PF pueda localizar el artículo y verificar los datos y el DOI.</p>
+<ol class="ref" id="refList"></ol>
+</section>
+</main>
+<footer>Sporting Azzurro · Athletic Performance · Off-Season 2026/27 · Etapa 1: gimnasio. La cancha (martes y jueves) se integra en la segunda etapa.</footer>
+
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+/* KPIs */
+const mins=[]; for(let w=1;w<=8;w++)for(let d=1;d<=3;d++)mins.push(sessionMinutes(build(d,w)));
+$('#kpis').innerHTML=[['8','semanas'],['24','sesiones de gimnasio'],['≈ '+Math.round(mins.reduce((a,b)=>a+b)/mins.length),'min por sesión (media)'],[Math.max(...mins),'min sesión más larga'],[Math.max(...[1,2,3,4,5,6,7,8].map(w=>plioContacts(w).tot.all)),'contactos/semana (máx.)']].map(([a,b])=>`<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join('');
+
+/* Periodización */
+const totals=[1,2,3,4,5,6,7,8].map(w=>setCount(w).reduce((a,b)=>a+b,0));
+const ints=WK.map(k=>{const [a,b]=k.pct.replace(/,/g,'.').split('–').map(parseFloat);return (a+b)/2});
+(function(){
+  const W=900,H=330,pl=50,pr=50,pt=24,pb=74,bw=(W-pl-pr)/8;
+  const mx=Math.max(...totals)*1.15;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Periodización: series totales por semana e intensidad">`;
+  [0,.25,.5,.75,1].forEach(f=>{const y=pt+(H-pt-pb)*(1-f);s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#E3EAF2"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#55657A">${Math.round(mx*f)}</text>`});
+  const colors={1:'#7FC4EE',2:'#3FA9E8',3:'#0B78B8',4:'#9FB6D3'};
+  WK.forEach((k,i)=>{const h=(H-pt-pb)*totals[i]/mx,x=pl+i*bw+bw*.18,y=H-pb-h;
+    s+=`<rect x="${x}" y="${y}" width="${bw*.64}" height="${h}" rx="4" fill="${colors[k.phase]}"/><text x="${x+bw*.32}" y="${H-pb-10}" text-anchor="middle" font-size="13" font-weight="800" fill="${k.phase===3?'#fff':'#0A2342'}">${totals[i]}</text><text x="${x+bw*.32}" y="${H-pb+18}" text-anchor="middle" font-size="12" font-weight="700" fill="#0A2342">S${k.n}</text><text x="${x+bw*.32}" y="${H-pb+35}" text-anchor="middle" font-size="12" font-weight="700" fill="#B83232">${(Math.round(ints[i]*10)/10).toString().replace('.',',')} %</text>`});
+  const pts=ints.map((v,i)=>[pl+i*bw+bw*.5,pt+(H-pt-pb)*(1-(v-50)/(90-50))]);
+  s+=`<polyline fill="none" stroke="#B83232" stroke-width="2.5" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+  pts.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#fff" stroke="#B83232" stroke-width="2.5"/>`);
+  s+=`<text x="${pl}" y="14" font-size="11" fill="#55657A">Barras: series totales por semana (3 sesiones) · Línea roja y fila inferior: intensidad media de los básicos (% 1RM)</text></svg>`;
+  $('#chartP').innerHTML=s;
+})();
+$('#tblP').innerHTML=`<tr><th>Sem.</th><th>Fase</th><th class="n">Intensidad (% 1RM)</th><th class="n">Volumen relativo</th><th class="n">Series totales</th><th>RIR</th><th>Reps básicos</th></tr>`+WK.map((k,i)=>`<tr><td><b>S${k.n}</b></td><td>${PHASES[k.phase]}</td><td class="n">${k.pct}</td><td class="n">${Math.round(totals[i]/Math.max(...totals)*100)} %</td><td class="n">${totals[i]}</td><td style="white-space:nowrap">${k.rir}</td><td>${REPS5[i]}</td></tr>`).join('');
+
+/* Volumen */
+const vols=[1,2,3,4,5,6,7,8].map(w=>weeklyVolume(w));
+function heat(key){
+  const max=Math.max(...Object.keys(MUSC).flatMap(m=>vols.map(v=>v[m][key])));
+  return `<tr><th>Músculo</th>${WK.map(k=>`<th class="n">S${k.n}</th>`).join('')}</tr>`+Object.keys(MUSC).map(m=>`<tr><td><b>${MUSC[m]}</b></td>${vols.map(v=>{const x=v[m][key],c=x===0?'h0':x<max*.34?'h1':x<max*.67?'h2':'h3';return `<td class="n ${c}">${x}</td>`}).join('')}</tr>`).join('');
+}
+$('#tblV').innerHTML=heat('d');$('#tblVi').innerHTML=heat('i');
+const v4=vols[5];
+const pp={push:0,pull:0};
+[1,2,3].forEach(d=>allItems(build(d,6)).forEach(x=>{if(['bp','incdb','chm','pm','pp'].includes(x.id))pp.push+=x.s;if(['row','pu','jal','rowc','face'].includes(x.id))pp.pull+=x.s;}));
+$('#volNote').innerHTML=`<b>Lectura semana 6 (pico de volumen):</b> pecho ${v4.pec.d}, espalda ${v4.esp.d}, hombros ${v4.hom.d}, bíceps ${v4.bic.d}, tríceps ${v4.tri.d} series directas; cuádriceps ${v4.quad.d}, isquiotibiales ${v4.isq.d}, glúteos ${v4.glu.d}. Equilibrio por patrón (series de ejercicios multiarticulares de tren superior): ${pp.push} de empuje (banca, inclinado, máquina, militar, push press) vs ${pp.pull} de tracción (remos, dominadas, jalón, face pull). Glúteos aparece alto porque se cuenta como motor principal en sentadillas, bisagras y unilaterales; no es volumen aislado. Aductores ${v4.add.d} series directas + 2 indirectas es bajo en volumen y deliberado: el Copenhagen es muy exigente y se progresa por tiempo/rango.`;
+
+/* Contactos */
+(function(){
+  let h=`<tr><th>Sem.</th><th class="n">Lunes</th><th class="n">Miércoles</th><th class="n">Viernes</th><th class="n">Total</th><th class="n">Bilaterales</th><th class="n">Unilaterales</th><th class="n">Baja</th><th class="n">Media</th><th class="n">Alta</th></tr>`;
+  for(let w=1;w<=8;w++){const c=plioContacts(w);h+=`<tr><td><b>S${w}</b></td>${c.sess.map(s=>`<td class="n">${s.all}</td>`).join('')}<td class="n"><b>${c.tot.all}</b></td><td class="n">${c.tot.bi}</td><td class="n">${c.tot.uni}</td><td class="n">${c.tot.low}</td><td class="n">${c.tot.med}</td><td class="n">${c.tot.high}</td></tr>`}
+  $('#tblC').innerHTML=h;
+})();
+
+/* Duración */
+(function(){
+  let h=`<tr><th>Sem.</th><th class="n">Lunes</th><th class="n">Miércoles</th><th class="n">Viernes</th><th class="n">Series Lun/Mié/Vie</th></tr>`;
+  for(let w=1;w<=8;w++){const m=[1,2,3].map(d=>sessionMinutes(build(d,w)));h+=`<tr><td><b>S${w}</b></td>${m.map(x=>`<td class="n" style="${x>100?'color:#946200;font-weight:700':''}">${x} min</td>`).join('')}<td class="n">${setCount(w).join(' / ')}</td></tr>`}
+  $('#tblD').innerHTML=h;
+})();
+
+/* 24 sesiones */
+(function(){
+  let h='';
+  for(let w=1;w<=8;w++){
+    const k=WK[w-1];
+    h+=`<h3>Semana ${w} · ${PHASES[k.phase]} · ${k.pct} % 1RM · RIR ${k.rir}</h3>`;
+    for(let d=1;d<=3;d++){
+      const s=build(d,w);
+      h+=`<details${w===1&&d===1?' open':''}><summary><span>S${w} · ${DAYS[d].name}: ${DAYS[d].title}</span><span class="tag">${sessionMinutes(s)} min</span></summary><div class="sd">`;
+      s.blocks.forEach(b=>{h+=`<h4>${b.t} · ${b.tag}</h4><div class="tw"><table><tr><th>Ejercicio</th><th class="n">Series</th><th>Reps</th><th class="n">Desc. (s)</th><th>Intensidad</th><th>Objetivo / consigna</th></tr>`+b.items.map(x=>`<tr><td><b>${x.n}</b>${x.ss?` <span class="tag">SS ${x.ss}</span>`:''}</td><td class="n">${x.s}</td><td>${x.r}${x.per?' /'+x.per:''}</td><td class="n">${x.rest}</td><td>${x.pct?(/^\d/.test(x.pct)?x.pct+' %':x.pct)+(x.rir?' · RIR '+x.rir:''):(x.p?'Máx. intención':'RIR '+k.rir)}</td><td>${x.note||''}</td></tr>`).join('')+`</table></div>`});
+      h+=`<h4>Resistencia</h4><p>${s.cardio.n} · ${s.cardio.min} min · ${s.cardio.note}</p></div></details>`;
+    }
+  }
+  $('#sessions').innerHTML=h;
+})();
+
+/* Hoja de seguimiento */
+$('#tblTrack').innerHTML=`<tr><th>Jugador</th><th>Peso inicial/final</th><th>Sent. 1RM est.</th><th>Banca 1RM est.</th><th>Hex DL 1RM est.</th><th>Dominadas</th><th>CMJ</th><th>Salto horiz.</th><th>Asistencia</th><th>sRPE sem. 1…8</th><th>Notas</th></tr>`+Array.from({length:3},()=>`<tr>${'<td>&nbsp;</td>'.repeat(11)}</tr>`).join('');
+
+/* Bibliografía */
+const REFS=[
+['Petersen J, Thorborg K, Nielsen MB, Budtz-Jørgensen E, Hölmich P','Preventive effect of eccentric training on acute hamstring injuries in men\'s soccer','Am J Sports Med',2011,'Curl nórdico y lesiones de isquiotibiales (ensayo controlado).','s'],
+['van Dyk N, Behan FP, Whiteley R','Including the Nordic hamstring exercise in injury prevention programmes halves the rate of hamstring injuries','Br J Sports Med',2019,'Revisión sistemática y metaanálisis.','s'],
+['Harøy J, Clarsen B, Wiger EG, et al.','The Adductor Strengthening Programme prevents groin problems among male football players','Br J Sports Med',2019,'Programa con Copenhagen; ensayo aleatorizado por clusters.','s'],
+['Serner A, Jakobsen MD, Andersen LL, et al.','EMG evaluation of hip adduction exercises for soccer players','Br J Sports Med',2014,'Actividad EMG de aductores en distintos ejercicios.','l'],
+['Soligard T, Myklebust G, Steffen K, et al.','Comprehensive warm-up programme to prevent injuries in young female footballers: cluster randomised controlled trial','BMJ',2008,'FIFA 11+ original (población: jugadoras jóvenes).','s'],
+['Lauersen JB, Bertelsen DM, Andersen LB','The effectiveness of exercise interventions to prevent sports injuries: a systematic review and meta-analysis','Br J Sports Med',2014,'Entrenamiento de fuerza como prevención general.','s'],
+['Schoenfeld BJ, Ogborn D, Krieger JW','Dose-response relationship between weekly resistance training volume and increases in muscle mass','J Sports Sci',2017,'Volumen semanal e hipertrofia.','s'],
+['Schoenfeld BJ, Ogborn D, Krieger JW','Effects of resistance training frequency on measures of muscle hypertrophy: a systematic review and meta-analysis','Sports Med',2016,'Frecuencia semanal con volumen equiparado.','s'],
+['Schumann M, Feuerbacher JF, Sünkeler M, et al.','Compatibility of concurrent aerobic and strength training for skeletal muscle size and function: an updated systematic review and meta-analysis','Sports Med',2022,'Interferencia en entrenamiento concurrente.','s'],
+['Wilson JM, Marin PJ, Rhea MR, et al.','Concurrent training: a meta-analysis examining interference of aerobic and resistance exercises','J Strength Cond Res',2012,'La interferencia depende del tipo y la frecuencia del aeróbico.','s'],
+['Seitz LB, Haff GG','Factors modulating post-activation potentiation of jump, sprint, throw, and upper-body ballistic performances: a systematic review with meta-analysis','Sports Med',2016,'PAP/PAPE y descanso; mayor efecto en más fuertes.','l'],
+['Wilson JM, Duncan NM, Marin PJ, et al.','Meta-analysis of postactivation potentiation and power: effects of conditioning activity, volume, gender, rest periods, and training status','J Strength Cond Res',2013,'Factores que modulan la potenciación.','l'],
+['Cormier P, Freitas TT, Rubio-Arias JÁ, Alcaraz PE','Complex and contrast training: does strength and power training sequence affect performance-based adaptations in team sports? A systematic review and meta-analysis','J Strength Cond Res',2020,'Entrenamiento complejo y de contraste en deportes de equipo.','l'],
+['Markovic G, Mikulic P','Neuro-musculoskeletal and performance adaptations to lower-extremity plyometric training','Sports Med',2010,'Adaptaciones al entrenamiento pliométrico.','s'],
+['Sáez de Villarreal E, Requena B, Newton RU','Does plyometric training improve strength performance? A meta-analysis','J Sci Med Sport',2010,'Pliometría y rendimiento de fuerza.','s'],
+['Asadi A, Arazi H, Young WB, Sáez de Villarreal E','The effects of plyometric training on change-of-direction ability: a meta-analysis','Int J Sports Physiol Perform',2016,'Pliometría y cambio de dirección.','s'],
+['Suchomel TJ, Nimphius S, Stone MH','The importance of muscular strength in athletic performance','Sports Med',2016,'Relevancia de la fuerza para el rendimiento deportivo.','s'],
+['Williams TD, Tolusso DV, Fedewa MV, Esco MR','Comparison of periodized and non-periodized resistance training on maximal strength: a meta-analysis','Sports Med',2017,'Periodización y fuerza máxima.','s'],
+['Zourdos MC, Klemp A, Dolan C, et al.','Novel resistance training-specific rating of perceived exertion scale measuring repetitions in reserve','J Strength Cond Res',2016,'Escala RIR/RPE para fuerza.','l'],
+['Foster C, Florhaug JA, Franklin J, et al.','A new approach to monitoring exercise training','J Strength Cond Res',2001,'Session-RPE.','s'],
+['Gabbett TJ','The training-injury prevention paradox: should athletes be training smarter and harder?','Br J Sports Med',2016,'Gestión de la carga y riesgo de lesión.','l'],
+['Morton RW, Murphy KT, McKellar SR, et al.','A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults','Br J Sports Med',2018,'Proteína y adaptaciones al entrenamiento.','s'],
+['Walsh NP, Halson SL, Sargent C, et al.','Sleep and the athlete: narrative review and 2021 expert consensus recommendations','Br J Sports Med',2021,'Sueño en deportistas.','l']
+];
+const evl={s:['s','Sólida'],l:['l','Limitada / mixta']};
+$('#refList').innerHTML=REFS.map(r=>`<li>${r[0]}. <i>${r[1]}</i>. ${r[2]}. ${r[3]}. <a target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(r[1])}">PubMed →</a> <span class="ev ${evl[r[5]][0]}">${evl[r[5]][1]}</span> <span style="color:#55657A">— ${r[4]}</span></li>`).join('');
+</script>
+</body>
+</html>

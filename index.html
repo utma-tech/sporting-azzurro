@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A2342">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/escudo-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Azzurro">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Sporting Azzurro · Athletic Performance · Off-Season 2026/27</title>
+<style>
+:root{
+  --navy:#0A2342; --navy2:#12335F; --az:#1FA2E6; --az-d:#0B78B8; --ink:#101B2D; --mut:#5B6B80;
+  --bg:#EEF2F7; --card:#fff; --line:#DDE4EC; --ok:#0B7F58; --warn:#946200; --bad:#D64545;
+  --disp:"Bahnschrift","Barlow Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;
+  --txt:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--txt);font-size:15px;line-height:1.4}
+.wrap{max-width:560px;margin:0 auto;min-height:100vh;background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:14px 16px 10px}
+.club{font-family:var(--disp);font-weight:700;letter-spacing:.14em;font-size:11px;color:var(--az);text-transform:uppercase}
+h1{font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:27px;line-height:1;margin:3px 0 2px;letter-spacing:.01em}
+.sub{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9FB6D3}
+nav.main{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+nav.main button{border:1px solid #3B5A85;background:transparent;color:#DCE8F7;border-radius:99px;padding:6px 12px;font:600 13px var(--txt)}
+nav.main button.on{background:#fff;color:var(--navy);border-color:#fff}
+.bar{display:flex;gap:8px;align-items:center;padding:10px 16px;background:var(--navy2);color:#fff;font-size:12px}
+.bar select{background:#0A2342;color:#fff;border:1px solid #3B5A85;border-radius:8px;padding:5px 8px;font:600 12px var(--txt)}
+.bar .sp{flex:1}
+.weeks{display:flex;gap:4px;padding:10px 12px 0;overflow-x:auto}
+.weeks button{flex:1 0 auto;min-width:40px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 0;font:700 13px var(--disp);color:var(--mut)}
+.weeks button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.weeks button small{display:block;font:600 10.5px var(--txt);opacity:.8}
+.days{display:flex;border-bottom:2px solid var(--line);margin:10px 12px 0;background:var(--card);border-radius:10px 10px 0 0}
+.days button{flex:1;border:0;background:none;padding:10px 0 8px;font:800 15px var(--disp);color:var(--mut);letter-spacing:.04em;border-bottom:3px solid transparent;margin-bottom:-2px}
+.days button small{display:block;font:600 10.5px var(--txt);letter-spacing:.06em;text-transform:uppercase}
+.days button.on{color:var(--navy);border-bottom-color:var(--az)}
+main{padding:12px}
+.phase{background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.phase b{font-family:var(--disp);text-transform:uppercase;font-size:17px;letter-spacing:.02em}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{background:#173F72;color:#CFE3FA;border-radius:99px;padding:3px 9px;font-size:11.5px;font-weight:600}
+.chip.az{background:var(--az-d);color:#fff}
+.card{background:var(--card);border-radius:14px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 0 rgba(10,35,66,.06)}
+.card>h3{display:flex;justify-content:space-between;align-items:center;margin:0;padding:13px 14px;font:800 16px var(--disp);text-transform:uppercase;letter-spacing:.05em;background:var(--navy);color:#fff}
+.card>h3 .tag{background:#1C4A80;color:#D6ECFB}
+.card{margin-bottom:16px}
+.tag{font:700 10px var(--txt);letter-spacing:.07em;background:#E4F3FC;color:var(--az-d);border-radius:99px;padding:3px 8px;text-transform:uppercase}
+.tag.ct{background:#FFF1D6;color:#9A6200}
+.ex{padding:12px 14px;border-bottom:1px solid var(--line)}
+.ex:last-child{border-bottom:0}
+.ex.ss{border-left:4px solid var(--az)}
+.exh{display:flex;gap:10px;align-items:flex-start}
+.badge{flex:none;background:var(--navy);color:#fff;font:800 12px var(--disp);border-radius:7px;min-width:28px;height:28px;display:grid;place-items:center}
+.exh .nm{flex:1;font-weight:700;font-size:15px}
+.exh .sr{font:800 17px var(--disp);color:var(--navy);white-space:nowrap}
+.note{font-size:12.5px;color:var(--mut);margin:4px 0 0 38px}
+.meta{margin:6px 0 0 38px;display:flex;gap:6px;flex-wrap:wrap}
+.meta span{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:#EEF2F7;color:#35506f}
+.meta .kg{background:#E6F6EE;color:#0B7A53}
+.sets{margin:8px 0 0}
+.set{display:grid;grid-template-columns:30px 1fr 1fr 52px;gap:8px;align-items:center;margin-top:8px}
+.set.bw{grid-template-columns:30px 1fr 52px}
+.set.done .inp{background:#E8F5EF;border-color:#BFE3D3}
+.prev{font-size:11px;color:var(--mut);margin:6px 0 0 38px}
+.chipsets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 38px}
+.sc{min-width:76px;height:52px;border:1.5px solid var(--line);background:#fff;border-radius:12px;font:800 15px var(--disp);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.sc small{font:600 11px var(--txt);color:var(--mut)}
+.sc.on{background:var(--ok);border-color:var(--ok);color:#fff}.sc.on small{color:#E6FFF4}
+.set .l{font:700 11px var(--txt);color:var(--mut)}
+.inp{display:flex;align-items:center;background:#F1F5F9;border:1px solid var(--line);border-radius:9px;padding:0 10px;height:44px}
+.inp input{flex:1;min-width:0;border:0;background:transparent;font:700 15px var(--txt);color:var(--ink);outline:0;text-align:right;width:100%}
+.inp input::placeholder{color:#9AA8B8;font-weight:500}
+.inp i{font-style:normal;font-size:11px;color:var(--mut);margin-left:4px}
+.ck{height:44px;border:1px solid var(--line);background:#fff;border-radius:9px;font-size:18px;color:#B6C2D0}
+.ck.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.rest{display:inline-flex;align-items:center;gap:6px;margin:8px 0 0 38px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font:700 12px var(--txt);color:var(--navy)}
+.warm{display:flex;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);align-items:flex-start}
+.warm:last-child{border-bottom:0}
+.warm .t{flex:1}.warm .t b{display:block}.warm .t span{font-size:12.5px;color:var(--mut)}
+.warm .rp{font:800 14px var(--disp);color:var(--navy);white-space:nowrap}
+.done{border:1px solid var(--line);background:#fff;border-radius:8px;font:700 12px var(--txt);padding:5px 9px;color:var(--navy);margin-top:6px}
+.done.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn{display:block;width:100%;border:0;background:var(--az-d);color:#fff;font:800 16px var(--disp);letter-spacing:.05em;text-transform:uppercase;padding:14px;border-radius:12px}
+.btn.alt{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.field{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 14px}
+.field label{font-weight:600}
+.pad{padding:12px 14px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.mut{color:var(--mut);font-size:12.5px}
+.dark{background:var(--navy);color:#fff;border-radius:14px;padding:16px;margin-bottom:12px}
+.dark h2{font:800 22px var(--disp);text-transform:uppercase;margin:0 0 6px;line-height:1.05}
+.dark small{color:var(--az);font:700 10px var(--txt);letter-spacing:.12em;text-transform:uppercase}
+.sem{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.sem span{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;color:#fff}
+.sem .g{background:var(--ok)}.sem .y{background:var(--warn)}.sem .r{background:var(--bad)}
+.scale{display:flex;gap:5px}.scale button{flex:1;height:36px;border:1px solid var(--line);background:#fff;border-radius:8px;font:700 14px var(--txt)}
+.scale button.on{background:var(--az-d);color:#fff;border-color:var(--az-d)}
+#timer{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;background:var(--navy);color:#fff;border-radius:99px;padding:10px 18px;display:none;gap:12px;align-items:center;font:800 22px var(--disp);box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:50}
+#timer button{background:#173F72;color:#fff;border:0;border-radius:99px;padding:5px 10px;font:700 12px var(--txt)}
+#timer.end{background:var(--ok)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th,table.t td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+table.t th:first-child,table.t td:first-child{text-align:left}
+table.t th{font:700 11px var(--txt);color:var(--mut);text-transform:uppercase}
+a.lnk{color:var(--az-d);font-weight:700}
+.foot{text-align:center;color:var(--mut);font-size:11px;padding:18px 12px 80px}
+header{display:flex;gap:12px;align-items:flex-start}
+header .hx{flex:1;min-width:0}
+header{padding-top:max(14px,env(safe-area-inset-top))}
+.crest{width:54px;height:auto;flex:none;margin-top:2px}
+#sync{font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+#sync i{width:8px;height:8px;border-radius:50%;display:inline-block;background:#7BD8AE}
+#sync.pend i{background:#F4C04E}#sync.off i,#sync.err i{background:#F08C8C}
+.lab{display:block;font-weight:700;margin:12px 0 6px}
+.txt{width:100%;height:48px;border:1px solid var(--line);background:#F1F5F9;border-radius:10px;padding:0 12px;font:600 17px var(--txt);color:var(--ink)}
+.err{color:var(--bad);font-weight:700;font-size:13.5px;min-height:20px;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img class="crest" src="icons/escudo-transparente.png" alt="Escudo Sporting Azzurro">
+  <div class="hx">
+  <div class="club">Sporting Azzurro · Athletic Performance</div>
+  <h1>Off-Season 2026/27</h1>
+  <div class="sub">Gimnasio · fuerza, potencia y masa muscular</div>
+  <nav class="main" id="nav"></nav>
+  </div>
+</header>
+<div class="bar">
+  <span id="who">Programa único · cargas guiadas por RIR</span>
+  <span class="sp"></span>
+  <span id="sync"></span>
+</div>
+<div id="view"></div>
+<div class="foot">Los porcentajes son una guía; manda el RIR y la calidad del movimiento.<br>Cualquier molestia articular o muscular: avisá al PF antes de entrenar.</div>
+</div>
+<div id="timer"><span id="tt">0:00</span><button onclick="stopT(-15)">−15</button><button onclick="stopT(15)">+15</button><button onclick="stopT(0,true)">Cerrar</button></div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+const KEY='azz_offseason_2627_v1';
+const TABS=[['calor','Entrada en calor'],['entrenar','Entrenar'],['max','Máximos'],['hist','Historial'],['aero','Aeróbicos'],['tips','Tips']];
+const fresh=()=>({week:1,day:1,tab:'entrenar',log:{},max:{},sess:[],warm:{},well:{}});
+let st=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'null')||{});
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(st));queueSync()};
+
+/* ---------- NUBE (Supabase) ----------
+   Todo se guarda primero en el celular; se sube a la nube 1,5 s después del último cambio.
+   Sin conexión queda pendiente y se sube al volver la señal o al abrir la app. */
+const CLOUD=!!(window.AZZ&&AZZ.url&&AZZ.key);
+const AUTHK='azz_auth_v1', DIRTY=KEY+'_dirty';
+let auth=JSON.parse(localStorage.getItem(AUTHK)||'null');
+async function rpc(fn,body){
+  const r=await fetch(AZZ.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:AZZ.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  const t=await r.text(); return t?JSON.parse(t):null;
+}
+let syncT;
+function queueSync(){ if(!CLOUD||!auth)return; localStorage.setItem(DIRTY,'1'); setSync('pend'); clearTimeout(syncT); syncT=setTimeout(doSync,1500); }
+async function doSync(){
+  if(!CLOUD||!auth) return;
+  if(!localStorage.getItem(DIRTY)) return setSync('ok');
+  if(!navigator.onLine) return setSync('off');
+  try{
+    const r=await rpc('player_sync',{p_token:auth.token,p_state:st});
+    if(r&&r.error==='auth') return logout(true);
+    if(r&&r.error) throw new Error(r.error);
+    localStorage.removeItem(DIRTY); setSync('ok');
+  }catch(e){ setSync('err'); }
+}
+function setSync(k){
+  const el=document.getElementById('sync'); if(!el) return;
+  if(!CLOUD||!auth){el.innerHTML='';return}
+  el.className=k;
+  el.innerHTML='<i></i>'+({ok:'Guardado en la nube',pend:'Guardando…',off:'Sin señal · se sube después',err:'Pendiente de subir'})[k];
+}
+addEventListener('online',doSync);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)doSync()});
+
+function viewLogin(msg){
+  return `<main><div class="dark"><small>Sporting Azzurro</small><h2>Ingresá con tu nombre y tu PIN</h2><span style="color:#9FB6D3;font-size:13.5px">El PIN te lo da el PF. Entrás una sola vez y queda guardado en este celular.</span></div>
+  <div class="card"><div class="pad">
+    <label class="lab" for="ln">Nombre y apellido</label><input id="ln" class="txt" autocomplete="name" autocapitalize="words" value="${(st.owner||'').replace(/"/g,'')}">
+    <label class="lab" for="lp">PIN</label><input id="lp" class="txt" inputmode="numeric" type="password" maxlength="6" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+    <div class="err" id="lerr">${msg||''}</div>
+    <button class="btn" id="lbtn" onclick="login()">Entrar</button>
+  </div></div></main>`;
+}
+async function login(){
+  const n=$('#ln').value.trim(), p=$('#lp').value.trim(), e=$('#lerr'), b=$('#lbtn');
+  if(!n||!p){e.textContent='Completá nombre y PIN.';return}
+  b.disabled=true; b.textContent='Entrando…'; e.textContent='';
+  try{
+    const r=await rpc('player_login',{p_name:n,p_pin:p});
+    if(!r||r.error){e.textContent=(r&&r.error)||'No se pudo entrar.';b.disabled=false;b.textContent='Entrar';return}
+    const keepLocal=localStorage.getItem(DIRTY)&&(st.owner||'').toLowerCase()===r.name.toLowerCase();
+    if(!keepLocal){
+      st=Object.assign(fresh(),r.state||{});
+      if(!r.state) localStorage.setItem(DIRTY,'1'); else localStorage.removeItem(DIRTY);
+    }
+    st.owner=r.name;
+    auth={token:r.token,name:r.name}; localStorage.setItem(AUTHK,JSON.stringify(auth));
+    localStorage.setItem(KEY,JSON.stringify(st));
+    render(); doSync();
+  }catch(err){ e.textContent='Sin conexión. Para entrar la primera vez necesitás internet.'; b.disabled=false; b.textContent='Entrar'; }
+}
+async function logout(forced){
+  if(!forced&&localStorage.getItem(DIRTY)&&!confirm('Hay datos que todavía no se subieron a la nube. Si salís ahora se pierden. ¿Salir igual?'))return;
+  if(!forced&&auth){try{await rpc('player_logout',{p_token:auth.token})}catch(e){}}
+  localStorage.removeItem(AUTHK); auth=null;
+  if(!forced){localStorage.removeItem(KEY);localStorage.removeItem(DIRTY);st=fresh();}
+  render(forced?'Tu sesión se cerró (puede que el PF te haya cambiado el PIN). Ingresá de nuevo: lo que cargaste sigue guardado.':'');
+}
+const $=s=>document.querySelector(s);
+const kgR=x=>Math.round(x/2.5)*2.5;
+const LIFTS={sq:'Sentadilla',bp:'Press de banca',hex:'Peso muerto hexagonal',pm:'Press militar'};
+
+function nav(){ if(CLOUD&&!auth){$('#nav').innerHTML='';return} $('#nav').innerHTML=TABS.map(([k,t])=>`<button class="${st.tab===k?'on':''}" onclick="go('${k}')">${t}</button>`).join(''); }
+function go(t){st.tab=t;save();render();window.scrollTo(0,0)}
+
+function pickers(){
+  return `<div class="weeks">${WK.map(k=>`<button class="${st.week===k.n?'on':''}" onclick="st.week=${k.n};save();render()">S${k.n}<small>${k.n===8?'descarga':k.pct.split('–')[0]+'%'}</small></button>`).join('')}</div>
+  <div class="days">${[1,2,3].map(d=>`<button class="${st.day===d?'on':''}" onclick="st.day=${d};save();render()">${DAYS[d].short}<small>${DAYS[d].sub}</small></button>`).join('')}</div>`;
+}
+
+function render(msg){
+  nav();
+  const v=$('#view');
+  $('#who').textContent=auth?auth.name:'Programa único · cargas guiadas por RIR';
+  setSync(localStorage.getItem(DIRTY)?(navigator.onLine?'pend':'off'):'ok');
+  if(CLOUD&&!auth){v.innerHTML=viewLogin(msg);return}
+  if(st.tab==='calor') v.innerHTML=pickers()+`<main>${viewWarm()}</main>`;
+  else if(st.tab==='entrenar') v.innerHTML=pickers()+`<main>${viewTrain()}</main>`;
+  else if(st.tab==='max') v.innerHTML=`<main>${viewMax()}</main>`;
+  else if(st.tab==='hist') v.innerHTML=`<main>${viewHist()}</main>`;
+  else if(st.tab==='aero') v.innerHTML=`<main>${viewAero()}</main>`;
+  else v.innerHTML=`<main>${viewTips()}</main>`;
+}
+
+/* ---------- ENTRADA EN CALOR ---------- */
+function viewWarm(){
+  const key=`w${st.week}d${st.day}`; st.warm[key]=st.warm[key]||{};
+  const list=WARM[st.day];
+  return `<div class="dark"><small>${DAYS[st.day].name}</small><h2>Entrada en calor · 8 min</h2><span class="mut" style="color:#9FB6D3">Antes de cargar: movilidad, activación y primeros saltos suaves. No se saltea.</span></div>
+  <div class="card">${list.map((x,i)=>`<div class="warm"><div class="t"><b>${x[0]}</b><span>${x[2]}</span><br><button class="done ${st.warm[key][i]?'on':''}" onclick="tw('${key}',${i})">${st.warm[key][i]?'✓ Hecho':'Marcar hecho'}</button></div><div class="rp">${x[1]}</div></div>`).join('')}</div>
+  <div class="card"><h3>Series de aproximación<span class="tag">Antes del primer básico</span></h3><div class="pad mut">Primer ejercicio pesado del día: 1 serie × 8 con la barra vacía o ~40 %, 1 × 5 al ~60 %, 1 × 3 al ~75 % de la carga de trabajo. Descanso 60–90 s. Se hacen antes de los bloques pliométricos solo si el pliométrico va con carga.</div></div>`;
+}
+function tw(k,i){st.warm[k][i]=!st.warm[k][i];save();render()}
+
+/* ---------- ENTRENAR ---------- */
+function viewTrain(){
+  const sess=build(st.day,st.week), k=WK[st.week-1];
+  const mins=sessionMinutes(sess);
+  let h=`<div class="phase"><small style="color:var(--az);font:700 10px var(--txt);letter-spacing:.12em;text-transform:uppercase">${PHASES[k.phase]}</small><br><b>${DAYS[st.day].name}: ${DAYS[st.day].title}</b>
+  <div class="chips"><span class="chip az">Básicos ${k.pct} % 1RM</span><span class="chip">RIR ${k.rir}</span><span class="chip">≈ ${mins} min</span></div></div>`;
+  if(st.week===8) h+=`<div class="card"><div class="pad mut"><b>Semana de descarga y test.</b> Menos series, buena técnica, nada al límite. Los test se hacen los días indicados por el PF.</div></div>`;
+  let n=0;
+  sess.blocks.forEach(b=>{
+    h+=`<div class="card"><h3>${b.t}<span class="tag">${b.tag}</span></h3>`;
+    b.items.forEach(x=>{
+      n++;
+      const id=`${st.week}-${st.day}-${x.id}`;
+      let kg='';
+      if(x.lift&&st.max[x.lift]&&/^\d/.test(x.pct||'')){
+        const [a,b2]=x.pct.replace(',','.').split('–').map(parseFloat);
+        kg=`≈ ${kgR(st.max[x.lift]*a/100)}–${kgR(st.max[x.lift]*(b2||a)/100)} kg`;
+      }
+      h+=`<div class="ex ${x.ss?'ss':''}"><div class="exh"><div class="badge">${String.fromCharCode(64+((n-1)%26)+1)}</div><div class="nm">${x.n}</div><div class="sr">${x.s} × ${x.r}${x.per?' <small style="font:600 11px var(--txt)">/'+x.per+'</small>':''}</div></div>
+      ${x.note?`<div class="note">${x.note}</div>`:''}
+      <div class="meta">${x.pct&&x.lift?`<span class="kg">${/^\d/.test(x.pct)?x.pct+' % 1RM':x.pct}</span>`:''}${kg?`<span class="kg">${kg}</span>`:''}${x.rir?`<span>RIR ${x.rir}</span>`:''}${x.ss?`<span>Superserie ${x.ss}</span>`:''}${x.p?`<span>${x.p.c*x.s} contactos</span>`:''}</div>
+      ${setsUI(x,id)}
+      <button class="rest" onclick="startT(${x.rest})">⏱ Descanso ${fmtRest(x.rest)}</button></div>`;
+    });
+    h+='</div>';
+  });
+  h+=`<div class="card"><h3>Resistencia<span class="tag">${sess.cardio.min} min</span></h3><div class="pad"><b>${sess.cardio.n}</b><div class="mut">${sess.cardio.note}</div></div></div>`;
+  h+=wellness()+`<button class="btn" onclick="finish()">Terminar y guardar sesión</button>`;
+  return h;
+}
+/* Registro de series: lo mínimo para escribir.
+   - con peso: kg (se copia a las series siguientes) + reps ya cargadas con el objetivo
+   - peso corporal con reps variables: solo reps
+   - el resto (saltos, planchas, core): un toque por serie */
+const fmtRest=t=>{const m=Math.floor(t/60),r=t%60;return m?(m+' min'+(r?' '+r+' s':'')):r+' s'};
+const target=x=>/^\d+$/.test(x.r)?x.r:'';
+function setsUI(x,id){
+  const L=i=>st.log[id+'-'+i]||{};
+  const unit=x.u==='s'?'s':'rep';
+  if(x.u==='kg'||x.u==='bw'){
+    const prevKey=(st.week-1)+id.slice(String(st.week).length);
+    const prev=st.week>1?[...Array(x.s).keys()].map(i=>(st.log[prevKey+'-'+i]||{}).kg).filter(Boolean):[];
+    return (prev.length?'<div class="prev">Semana anterior: '+prev.join(' · ')+' kg</div>':'')+'<div class="sets">'+[...Array(x.s).keys()].map(i=>{
+      const l=L(i),k=id+'-'+i;
+      const kgIn=x.u==='kg'?'<div class="inp"><input inputmode="decimal" placeholder="'+(prev[i]||prev[0]||'peso')+'" value="'+(l.kg??'')+'" onchange="setKg(\''+id+'\','+i+','+x.s+',this.value)"><i>kg</i></div>':'';
+      return '<div class="set '+(x.u==='bw'?'bw ':'')+(l.ok?'done':'')+'"><span class="l">S'+(i+1)+'</span>'+kgIn+
+        '<div class="inp"><input inputmode="numeric" placeholder="'+x.r.replace(/ .*/,'')+'" value="'+(l.rep??target(x))+'" onchange="lg(\''+k+'\',\'rep\',this.value)"><i>'+unit+'</i></div>'+
+        '<button class="ck '+(l.ok?'on':'')+'" aria-label="Serie '+(i+1)+' hecha" onclick="tg(\''+k+'\','+x.rest+')">✓</button></div>';
+    }).join('')+'</div>';
+  }
+  return '<div class="chipsets">'+[...Array(x.s).keys()].map(i=>{
+    const l=L(i);
+    return '<button class="sc '+(l.ok?'on':'')+'" onclick="tg(\''+id+'-'+i+'\','+x.rest+')">'+(l.ok?'✓ ':'')+'S'+(i+1)+'<small>'+x.r+(x.per?' /'+x.per:'')+'</small></button>';
+  }).join('')+'</div>';
+}
+function lg(k,f,v){st.log[k]=st.log[k]||{};st.log[k][f]=v;save()}
+function setKg(id,i,n,v){
+  for(let j=i;j<n;j++){const k=id+'-'+j;st.log[k]=st.log[k]||{};if(j===i||!st.log[k].kg)st.log[k].kg=v;}
+  save();render();
+}
+function tg(k,rest){
+  st.log[k]=st.log[k]||{};const on=!st.log[k].ok;st.log[k].ok=on;
+  const inp=document.activeElement;if(inp&&inp.blur)inp.blur();
+  save();render();
+  if(on&&rest)startT(rest);
+}
+
+function wellness(){
+  const wk=`w${st.week}d${st.day}`, w=st.well[wk]||{};
+  const sc=(f,lab,lo,hi)=>`<div class="pad" style="padding-bottom:4px"><b>${lab}</b> <span class="mut">${lo} ←→ ${hi}</span><div class="scale" style="margin-top:6px">${[1,2,3,4,5].map(i=>`<button class="${w[f]===i?'on':''}" onclick="wl('${wk}','${f}',${i})">${i}</button>`).join('')}</div></div>`;
+  return `<div class="card"><h3>Cómo llegaste hoy<span class="tag">30 s</span></h3>${sc('sue','Sueño de anoche','mal','muy bien')}${sc('dol','Dolor muscular','nada','mucho')}${sc('fat','Fatiga general','fresco','agotado')}${sc('art','Molestia articular','nada','dolor')}</div>
+  <div class="card"><h3>Al terminar<span class="tag">sRPE</span></h3><div class="pad"><b>¿Qué tan dura fue la sesión?</b> <span class="mut">0 descanso · 10 máximo</span><div class="scale" style="margin-top:6px;flex-wrap:wrap">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<button style="flex:0 0 17%;margin-bottom:5px" class="${w.rpe===i?'on':''}" onclick="wl('${wk}','rpe',${i})">${i}</button>`).join('')}</div>
+  <div class="field" style="padding:8px 0 0"><label>Duración (min)</label><div class="inp" style="width:90px"><input inputmode="numeric" value="${w.min??''}" placeholder="90" onchange="wl('${wk}','min',+this.value,1)"></div></div></div></div>`;
+}
+function wl(k,f,v,nr){st.well[k]=st.well[k]||{};st.well[k][f]=v;save();if(!nr)render()}
+
+function finish(){
+  const wk=`w${st.week}d${st.day}`, w=st.well[wk]||{};
+  if(!w.rpe){alert('Cargá el esfuerzo de la sesión (1–10) antes de guardar.');return}
+  const sess=build(st.day,st.week); let done=0,tot=0,vol=0;
+  sess.blocks.forEach(b=>b.items.forEach(x=>{for(let i=0;i<x.s;i++){tot++;const L=st.log[`${st.week}-${st.day}-${x.id}-${i}`]||{};if(L.ok){done++;const rp=+(L.rep||parseInt(x.r)||0);if(L.kg&&rp)vol+=(+L.kg)*rp}}}));
+  const min=w.min||sessionMinutes(sess);
+  st.sess=st.sess.filter(s=>!(s.week===st.week&&s.day===st.day));
+  st.sess.push({week:st.week,day:st.day,date:new Date().toLocaleDateString('es-AR'),rpe:w.rpe,min,srpe:w.rpe*min,done,tot,vol,sue:w.sue,dol:w.dol,fat:w.fat,art:w.art});
+  save();go('hist');
+}
+
+/* ---------- MÁXIMOS ---------- */
+function viewMax(){
+  const k=WK[st.week-1];
+  let h=`<div class="dark"><small>Calculadora</small><h2>Tus máximos estimados</h2><span style="color:#9FB6D3;font-size:13px">Sin test de 1RM: cargá un peso, las repeticiones que hiciste y cuántas te sobraban (RIR). La app estima tu máximo y calcula las cargas de la semana ${st.week}.</span></div>`;
+  h+=Object.entries(LIFTS).map(([id,nm])=>{
+    const m=st.max[id], e=st.est?.[id]||{};
+    return `<div class="card"><h3>${nm}<span class="tag">${m?m+' kg':'sin dato'}</span></h3>
+    <div class="field"><label>Peso</label><div class="inp" style="width:110px"><input id="e_${id}_kg" inputmode="decimal" value="${e.kg??''}"><i>kg</i></div></div>
+    <div class="field"><label>Repeticiones hechas</label><div class="inp" style="width:110px"><input id="e_${id}_r" inputmode="numeric" value="${e.r??''}"><i>rep</i></div></div>
+    <div class="field"><label>Repeticiones que te sobraban (RIR)</label><div class="inp" style="width:110px"><input id="e_${id}_i" inputmode="numeric" value="${e.i??2}"><i>rir</i></div></div>
+    <div class="pad"><button class="btn alt" onclick="est('${id}')">Estimar 1RM</button></div>
+    ${m?`<table class="t"><tr><th>Carga</th><th>%</th><th>kg</th></tr>${[[k.pct,'Esta semana'],['60','Aprox.'],['70','Hipertrofia'],['80','Fuerza'],['85','Fuerza alta']].map(([p,l])=>{const [a,b]=p.replace(',','.').split('–').map(parseFloat);return `<tr><td>${l}</td><td>${p}</td><td><b>${b?kgR(m*a/100)+'–'+kgR(m*b/100):kgR(m*a/100)}</b></td></tr>`}).join('')}</table>`:''}</div>`}).join('');
+  h+=`<div class="card"><div class="pad mut">Fórmula de Epley sobre repeticiones totales al fallo (hechas + RIR). Usá series de 3 a 8 repeticiones; con más de 10 el error crece. No hace falta probar tu máximo real. Si tu estimación te parece distinta a lo que sentís, avisale al PF.</div></div>`;
+  return h;
+}
+function est(id){
+  const kg=parseFloat($('#e_'+id+'_kg').value.replace(',','.')), r=parseInt($('#e_'+id+'_r').value), i=parseInt($('#e_'+id+'_i').value)||0;
+  if(!kg||!r){alert('Cargá peso y repeticiones.');return}
+  if(r+i>12){alert('Usá una serie de hasta ~10 repeticiones para estimar mejor.');return}
+  st.est=st.est||{};st.est[id]={kg,r,i};st.max[id]=kgR(kg*(1+(r+i)/30));save();render();
+}
+
+/* ---------- HISTORIAL ---------- */
+function viewHist(){
+  if(!st.sess.length) return `<div class="card"><div class="pad" style="text-align:center" class="mut">Todavía no hay sesiones guardadas.<br><span class="mut">Completá tus series en Entrenar y tocá “Terminar y guardar sesión”. Acá vas a ver cada entrenamiento y tu carga semanal.</span></div></div>`+(CLOUD&&auth?`<button class="btn alt" onclick="logout()">Cerrar sesión en este celular</button>`:"");
+  const byW={}; st.sess.forEach(s=>byW[s.week]=(byW[s.week]||0)+s.srpe);
+  let h=`<div class="card"><h3>Carga semanal<span class="tag">sRPE = esfuerzo × minutos</span></h3><table class="t"><tr><th>Semana</th><th>Sesiones</th><th>Carga (UA)</th></tr>${Object.keys(byW).sort((a,b)=>a-b).map(w=>`<tr><td>S${w}</td><td>${st.sess.filter(s=>s.week==w).length}/3</td><td><b>${byW[w]}</b></td></tr>`).join('')}</table></div>`;
+  h+=`<div class="card"><h3>Sesiones</h3>${st.sess.slice().sort((a,b)=>b.week-a.week||b.day-a.day).map(s=>`<div class="row"><div><b>S${s.week} · ${DAYS[s.day].name}</b><div class="mut">${s.date} · ${s.done}/${s.tot} series · ${Math.round(s.vol)} kg movidos</div></div><div style="text-align:right"><b>${s.srpe} UA</b><div class="mut">RPE ${s.rpe} × ${s.min}′</div></div></div>`).join('')}</div>`;
+  h+=CLOUD?`<button class="btn alt" onclick="logout()">Cerrar sesión en este celular</button>`:`<button class="btn alt" onclick="if(confirm('¿Borrar todo el historial de este celular?')){localStorage.removeItem(KEY);location.reload()}">Borrar mis datos</button>`;
+  return h;
+}
+
+/* ---------- AERÓBICOS ---------- */
+function viewAero(){
+  return `<div class="dark"><small>Resistencia</small><h2>Aeróbico en el gimnasio</h2><span style="color:#9FB6D3;font-size:13px">Bici o remo, al final de la sesión. Es mantenimiento y recuperación; la resistencia fuerte se trabaja en cancha.</span></div>
+  <div class="card"><h3>Sesión de 10 min<span class="tag">zona 2</span></h3><div class="pad"><b>Intensidad:</b> RPE 4–5 de 10. Hablás en frases completas.<br><b>Cadencia bici:</b> 80–90 rpm, resistencia baja.<br><b>Remo:</b> 18–20 paladas por minuto, tirón fluido.<br><span class="mut">No lo hagas más intenso: te quita calidad para el entrenamiento siguiente.</span></div></div>
+  <div class="card"><h3>Test submáximo (semana 1 y 8)<span class="tag">bici</span></h3><div class="pad">1. 5 min de entrada suave.<br>2. 6 min a <b>potencia fija</b> (la misma en la semana 1 y la 8; ej. 100 W para la mayoría).<br>3. Anotar la <b>frecuencia cardíaca</b> del minuto 5–6.<br>4. Parar y anotar la FC a los 60 s de recuperación.<br><span class="mut">Si en la semana 8 la FC es menor a la misma potencia y recuperás más rápido, mejoró tu capacidad aeróbica. Mismo horario, misma bici, sin café ni entrenamiento intenso el día previo.</span></div></div>
+  <div class="card"><h3>Registro del test</h3>${['s1','s8'].map(w=>`<div class="field"><label>Semana ${w.slice(1)}: FC min 6 · FC +1′</label><div style="display:flex;gap:6px"><div class="inp" style="width:62px"><input inputmode="numeric" value="${st.well['aero'+w+'a']??''}" onchange="st.well['aero${w}a']=this.value;save()"></div><div class="inp" style="width:62px"><input inputmode="numeric" value="${st.well['aero'+w+'b']??''}" onchange="st.well['aero${w}b']=this.value;save()"></div></div></div>`).join('')}</div>`;
+}
+
+/* ---------- TIPS ---------- */
+function viewTips(){
+  return `<div class="dark"><small>Lo más importante</small><h2>Calidad antes que carga. Siempre.</h2><span style="color:#DCE8F7;font-size:14px">Si la técnica se rompe, bajá el peso. En los saltos y en los complejos buscamos velocidad y altura, no cansancio. Si algo duele de forma punzante o articular: se corta ese ejercicio y se avisa.</span></div>
+  <div class="card"><h3>Saltos<span class="tag">Aterrizajes</span></h3><div class="pad">Aterrizá silencioso, con las rodillas apuntando al segundo dedo. Si no podés sostener el aterrizaje 2 segundos, el salto es demasiado alto. Bajar del cajón siempre caminando.</div></div>
+  <div class="card"><h3>RIR · ¿cuántas te sobran?<span class="tag">Esfuerzo</span></h3><div class="pad">RIR 3 = podrías hacer 3 más. RIR 1 = una más y listo. Nunca llegamos al fallo en los básicos. Si te sobran más de 5, subí el peso.</div></div>
+  <div class="card"><h3>Semáforo de la sesión</h3><div class="pad">Revisá cómo llegás antes de empezar:<div class="sem"><span class="g">Verde · normal</span><span class="y">Amarillo · −1 serie por ejercicio, sin saltos al cajón</span><span class="r">Rojo · hablar con el PF</span></div><div class="mut" style="margin-top:8px"><b>Amarillo:</b> sueño ≤ 2, o dolor/fatiga ≥ 4, o el salto cayó. <b>Rojo:</b> molestia articular ≥ 3, dolor que te cambia la forma de moverte o 2 sesiones seguidas en amarillo.</div></div></div>
+  <div class="card"><h3>Dormir y comer<span class="tag">Base</span></h3><div class="pad"><b>Dormir:</b> 7–9 horas, horarios parecidos. Es lo que más recupera.<br><b>Proteína:</b> repartida en 3–4 comidas, apuntando a ~1,6–2,2 g por kg de peso por día para ganar masa.<br><b>Antes de entrenar:</b> hidratos y proteína 2–3 h antes.<br><b>Después:</b> comida completa dentro de las 2 horas.<br><b>Agua:</b> tomá durante la sesión; la orina clara es una buena guía.<br><b>Sábado:</b> caminata, bici suave o movilidad (opcional). <b>Domingo:</b> descanso completo.</div></div>
+  <div class="card"><h3>Cómo se combina con la cancha<span class="tag">Lun · Mar · Mié · Jue · Vie</span></h3><div class="pad">Gimnasio lunes, miércoles y viernes; cancha martes y jueves. Los días de cancha NO se hace fuerza pesada de piernas. Si en cancha hacés velocidad máxima, descansá bien el día anterior.</div></div>`;
+}
+
+/* ---------- TIMER ---------- */
+let tI,tL=0;
+function startT(s){tL=s;$('#timer').style.display='flex';$('#timer').classList.remove('end');clearInterval(tI);tick();tI=setInterval(()=>{tL--;tick();if(tL<=0){clearInterval(tI);$('#timer').classList.add('end');if(navigator.vibrate)navigator.vibrate([200,100,200])}},1000)}
+function tick(){const m=Math.floor(Math.max(tL,0)/60),s=Math.max(tL,0)%60;$('#tt').textContent=m+':'+String(s).padStart(2,'0')}
+function stopT(d,close){if(close){clearInterval(tI);$('#timer').style.display='none';return}tL=Math.max(0,tL+d);tick()}
+
+render(); doSync();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
