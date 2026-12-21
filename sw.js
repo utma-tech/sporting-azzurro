@@ -1,7 +1,7 @@
 // Service worker: la app abre y funciona sin señal en el gimnasio.
 // Archivos propios: primero la red (para recibir actualizaciones), si no hay señal, la copia guardada.
 // Las llamadas a Supabase no se guardan en caché.
-const CACHE = 'azzurro-v1';
+const CACHE = 'azzurro-v2';
 const SHELL = ['./', './index.html', './data.js', './config.js', './manifest.json',
   './icons/escudo-192.png', './icons/escudo-512.png', './icons/escudo-transparente.png', './icons/apple-touch-icon.png'];
 
