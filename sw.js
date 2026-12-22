@@ -1,10 +1,10 @@
 // Service worker: la app abre y funciona sin señal en el gimnasio.
 // Archivos propios: primero la red (para recibir actualizaciones), si no hay señal, la copia guardada.
 // Las llamadas a Supabase no se guardan en caché.
-const CACHE = 'azzurro-v4';
+const CACHE = 'azzurro-v5';
 const DEMOS = 'azzurro-demos-v1'; // GIF de ejercicios: se guardan recién cuando el jugador abre uno
 const SHELL = ['./', './index.html', './data.js', './demos.js', './config.js', './manifest.json',
-  './icons/escudo-192.png', './icons/escudo-512.png', './icons/escudo-transparente.png', './icons/apple-touch-icon.png'];
+  './icons/app-icon-192.png', './icons/app-icon-512.png', './icons/favicon.ico', './icons/escudo-transparente.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
