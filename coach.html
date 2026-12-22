@@ -7,37 +7,55 @@
 <link rel="icon" href="icons/escudo-192.png">
 <title>Sporting Azzurro · Panel del PF</title>
 <style>
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format('woff2');font-weight:400 700;font-display:swap}
 :root{--navy:#0A2342;--navy2:#12335F;--az:#1FA2E6;--azd:#0B78B8;--ink:#101B2D;--mut:#55657A;--line:#D8E0EA;--bg:#EEF2F7;--ok:#0B7F58;--warn:#946200;--bad:#C03838;
---disp:"Bahnschrift","Barlow Condensed","Arial Narrow","Roboto Condensed",Arial,sans-serif;--txt:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+--txt:Inter,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+--gap:16px;--side:max(5vw,calc((100% - 1200px)/2))}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--txt)}
-header{background:var(--navy);color:#fff;padding:14px 5vw;display:flex;gap:14px;align-items:center;border-bottom:4px solid var(--az)}
-header img{width:46px}
-header .k{font:700 11px var(--disp);letter-spacing:.18em;color:#7CC8F2;text-transform:uppercase}
-header h1{font:800 24px/1 var(--disp);text-transform:uppercase;margin:3px 0 0}
+b{font-weight:600}
+header{background:var(--navy);color:#fff;padding:12px var(--side);display:flex;gap:12px;align-items:center}
+header img{width:40px}
+header .k{font-size:12.5px;color:#A9C3E0;margin-top:3px}
+header h1{font-size:18px;font-weight:600;line-height:1.2;letter-spacing:-.01em;margin:0;white-space:nowrap}
 header .sp{flex:1}
-header button{background:transparent;color:#DCE8F7;border:1px solid #3B5A85;border-radius:99px;padding:6px 12px;font:600 13px var(--txt);cursor:pointer}
-nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 5vw 0}
-nav button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:99px;padding:7px 14px;font:700 13px var(--txt);cursor:pointer}
-nav button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-main{padding:14px 5vw 60px;max-width:1300px}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
-.card>h3{margin:0;padding:12px 16px;background:var(--navy);color:#fff;font:800 16px var(--disp);text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.pad{padding:14px 16px}
+header .acts{display:flex;gap:8px}
+header button{position:relative;background:none;color:#DCE8F7;border:1px solid rgba(255,255,255,.2);border-radius:8px;height:34px;padding:0 12px;font:500 13px var(--txt);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+header button:hover{background:rgba(255,255,255,.09);color:#fff}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav{display:flex;gap:8px;padding:8px var(--side);background:#fff;border-bottom:1px solid var(--line)}
+nav:empty{display:none}
+nav button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:8px;background:none;color:var(--mut);height:44px;padding:0 8px;font:500 14px var(--txt);cursor:pointer;white-space:nowrap}
+nav button:hover{background:#F4F7FA;color:var(--navy)}
+nav button.on{background:#E8F1FB;color:#0A5F93;font-weight:600}
+header button:focus-visible{outline:3px solid var(--az);outline-offset:2px}
+nav button:focus-visible{outline:3px solid var(--az);outline-offset:-3px}
+@media(max-width:700px){
+  :root{--side:16px}
+  header{gap:10px}header img{width:36px}header .k{display:none}
+  header button{width:36px;height:36px;padding:0}header button span{display:none}header button:after{content:"";position:absolute;inset:-5px -4px}
+  nav{gap:4px}nav button{gap:6px}
+}
+@media(max-width:350px){.nt i.x{display:none}header{gap:8px}header h1{font-size:16px}nav button{font-size:13px;gap:5px;padding:0 4px}}
+main{padding:var(--gap) var(--side) 56px}main>.card:first-child:not(.login){margin-top:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;margin:var(--gap) 0;overflow:hidden}
+.card>h3{margin:0;padding:8px 16px;min-height:46px;background:var(--navy);color:#fff;font:600 15px/1.3 var(--txt);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card>h3 .nt{color:#BFD3EA;font-weight:400;font-size:13px;text-align:right}.nt i{font-style:normal}
+.pad{padding:16px}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{font:700 11.5px var(--txt);color:var(--mut);text-transform:uppercase;letter-spacing:.05em;background:#F6F8FB}
+th{font:600 12.5px var(--txt);color:var(--mut);background:#F6F8FB}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 tr:last-child td{border-bottom:0}
 tr.click{cursor:pointer}tr.click:hover td{background:#F3F8FD}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:6px}
 .g{background:var(--ok)}.y{background:#D9A21B}.r{background:var(--bad)}.n0{background:#C4CDD8}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-.kpi b{display:block;font:800 30px var(--disp);color:var(--navy)}.kpi span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
-select,input{height:40px;border:1px solid var(--line);border-radius:9px;padding:0 10px;font:600 14px var(--txt);background:#fff;color:var(--ink)}
-.btn{height:40px;border:0;border-radius:9px;padding:0 16px;background:var(--azd);color:#fff;font:700 14px var(--txt);cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--gap);margin:var(--gap) 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font:600 28px/1.25 var(--txt);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--navy)}.kpi span{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:var(--mut)}
+select,input{height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font:500 14px var(--txt);background:#fff;color:var(--ink)}
+.btn{height:40px;border:0;border-radius:8px;padding:0 16px;background:var(--azd);color:#fff;font:600 14px var(--txt);cursor:pointer}
 .btn.alt{background:#fff;color:var(--navy);border:1px solid var(--line)}
 .btn.danger{background:#fff;color:var(--bad);border:1px solid #E7C2C2}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -45,19 +63,62 @@ select,input{height:40px;border:1px solid var(--line);border-radius:9px;padding:
 .err{color:var(--bad);font-weight:700;min-height:20px;margin:8px 0}
 .login{max-width:420px;margin:40px auto}
 .login input{width:100%;margin:6px 0 12px;height:46px}
-.pill{font:700 11px var(--txt);padding:2px 8px;border-radius:99px;background:#E4F3FC;color:var(--azd)}
-.pill.off{background:#F3E1E1;color:var(--bad)}
+.pill{font:600 12px var(--txt);padding:2px 8px;border-radius:99px;background:#E8F1FB;color:#0A5F93}
+.pill.off{background:#FBE9E9;color:#A62E2E}
+/* resumen del jugador */
+.res{display:grid;grid-template-columns:repeat(6,1fr)}
+.res div{display:grid;grid-template-rows:subgrid;grid-row:span 3;align-content:start;padding:14px 16px;border-left:1px solid var(--line);margin-left:-1px;min-width:0}
+.res span{display:block;font-size:13px;font-weight:500;color:var(--mut);line-height:1.3}
+.res b{display:block;margin:3px 0;font:600 24px/1.2 var(--txt);letter-spacing:-.02em;color:var(--navy);font-variant-numeric:tabular-nums}.res b small{font:500 13px var(--txt);letter-spacing:0;color:var(--mut)}
+.res em{display:block;font-style:normal;font-size:12.5px;color:var(--mut);line-height:1.35}
+/* gráfico y 24 sesiones */
+.ch{position:relative;margin-top:6px}.ch svg.c{display:block;font:12px var(--txt);fill:var(--mut)}
+.ch .h{position:absolute;top:0;bottom:0;border:0;background:none;padding:0;border-radius:8px;cursor:pointer}.ch .h:hover{background:rgba(11,120,184,.07)}
+.leg{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}.leg span{display:inline-flex;gap:7px;align-items:center}
+.key{width:14px;height:12px;border-radius:3px;background:var(--navy);display:inline-block}.key.hx{background:repeating-linear-gradient(135deg,var(--azd) 0 3px,#B9DAEE 3px 5px)}
+#tip{position:fixed;z-index:50;background:var(--navy);color:#fff;font-size:13px;line-height:1.4;padding:8px 11px;border-radius:9px;max-width:260px;pointer-events:none;white-space:pre-line;opacity:0}#tip.on{opacity:1}
+.p24{display:grid;grid-template-columns:minmax(0,820px) minmax(200px,1fr);gap:10px 32px}
+.p24 .leg{flex-direction:column;margin-top:26px}
+.s24{display:grid;grid-template-columns:34px repeat(8,minmax(0,1fr));gap:5px}
+.s24 span{color:var(--mut);font-weight:500;align-self:center;font-size:12.5px}.s24 span.w{text-align:center}
+.c24{height:46px;border-radius:9px;border:1px solid var(--line);background:#F4F7FA;color:var(--mut);padding:0;position:relative;font:600 14px var(--txt);display:grid;place-items:center;min-width:0;cursor:pointer}
+.c24.ok{background:var(--azd);border-color:var(--azd);color:#fff;font:600 15px var(--txt)}
+.c24.part{background:#FFF8E8;border-color:#D5A53A;color:#7A5200}.c24.act{background:#E4F3FC;border-color:var(--azd);color:#0A5F93}
+.c24.miss{background:#fff;border:1.5px dashed #9AA8B8}.c24.hoy{background:#fff;border:2px solid var(--azd);color:#0A5F93;font-size:12px}
+.c24[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--navy)}
+.c24 .dot{position:absolute;top:4px;right:4px;width:9px;height:9px;margin:0;box-shadow:0 0 0 1.5px #fff}
+.mini{width:15px;height:13px;border-radius:4px;border:1px solid var(--line);background:#F4F7FA;display:inline-block;flex:none}
+.mini.ok{background:var(--azd);border-color:var(--azd)}.mini.part{background:#FFF8E8;border-color:#D5A53A}.mini.miss{background:#fff;border:1.5px dashed #9AA8B8}.mini.hoy{background:#fff;border:2px solid var(--azd)}
+#det{scroll-margin:12px}.lnk{border:0;background:none;padding:4px 0;color:#fff;font:600 13px var(--txt);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:14px}.facts span{color:var(--mut)}.facts .lv{color:var(--ink);border-radius:7px;padding:1px 7px}.facts .lv.y{background:#FBEFD0;color:#6B4700}.facts .lv.r{background:#FBE3E3;color:#9B2525}
+.exs{columns:3 290px;column-gap:28px;margin-top:12px}.exs div{break-inside:avoid;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.exs p{margin:0;font-size:13.5px;color:var(--mut)}.exs b small{font-weight:600;color:var(--mut);float:right}
+.max{font-weight:700;color:var(--navy)}
+.c24:focus-visible,.ch .h:focus-visible{outline:3px solid var(--az);outline-offset:2px}
+@media(max-width:1100px){.res{grid-template-columns:repeat(3,1fr)}.res div:nth-child(n+4){border-top:1px solid var(--line)}.p24{grid-template-columns:minmax(0,1fr)}.p24 .leg{flex-direction:row;margin-top:2px}}
+@media(max-width:640px){
+  .res{grid-template-columns:1fr 1fr}.res div:nth-child(n+3){border-top:1px solid var(--line)}
+  .s24{grid-template-columns:28px repeat(8,minmax(0,1fr));gap:4px}.c24{height:44px;border-radius:7px}
+  .mx,.mx tbody{display:block}.mx tr{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-top:1px solid var(--line);padding-bottom:6px}.mx th:first-child{display:none}
+  .mx th,.mx td{padding:5px 1px;text-align:center!important;font-size:13px;border:0}.mx tr:first-child{background:#F6F8FB;padding:4px 0}
+  .mx td:first-child{grid-column:1/-1;text-align:left!important;padding:10px 16px 0;font-weight:600;font-size:14px}
+  :root{--gap:12px}.nt i:not(.x){display:none}.kpi:nth-child(3){grid-column:1/-1}
+}
 </style>
 </head>
 <body>
 <header>
   <img src="icons/escudo-transparente.png" alt="Escudo Sporting Azzurro">
-  <div><div class="k">Sporting Azzurro · Athletic Performance</div><h1>Panel del PF</h1></div>
+  <div><h1>Panel del PF</h1><div class="k">Sporting Azzurro · Athletic Performance</div></div>
   <span class="sp"></span>
-  <button id="out" style="display:none" onclick="signOut()">Salir</button>
+  <div class="acts" id="out" style="display:none">
+    <button onclick="load()" aria-label="Actualizar" title="Actualizar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span>Actualizar</span></button>
+    <button onclick="csv()" aria-label="Exportar CSV" title="Exportar CSV"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg><span>Exportar CSV</span></button>
+    <button onclick="signOut()" aria-label="Salir" title="Salir"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg><span>Salir</span></button>
+  </div>
 </header>
-<nav id="nav"></nav>
+<nav id="nav" aria-label="Secciones"></nav>
 <main id="view"></main>
+<div id="tip" aria-hidden="true"></div>
 
 <script src="config.js"></script>
 <script src="data.js"></script>
@@ -106,7 +167,7 @@ async function load(){
       api('sessions?select=*'),
       api('player_state?select=player_id,state,updated_at')
     ]);
-    DB={players,sessions,states};
+    DB={players,sessions,states}; index();
     const ws=sessions.map(s=>s.week); week=ws.length?Math.max(...ws):1;
     render();
   }catch(err){ if(err.message!=='auth') $('#view').innerHTML=`<div class="card"><div class="pad err">${esc(err.message)}</div></div>`; }
@@ -128,7 +189,152 @@ function playerLight(pid){
 }
 const DN={1:'Lun',2:'Mié',3:'Vie'};
 
+/* ---------- CUMPLIMIENTO, CARGA DEL PLANTEL Y 24 SESIONES ---------- */
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:null};
+const nf=n=>Math.round(n).toLocaleString('es-AR');
+const kgf=n=>n.toLocaleString('es-AR',{maximumFractionDigits:1});
+const pc=(a,b)=>Math.round(a/b*100)+' %';
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+const mean=a=>a.length?sum(a,x=>x)/a.length:null;
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+const mon=(x=new Date())=>{const d=new Date(x.getFullYear(),x.getMonth(),x.getDate());d.setDate(d.getDate()-((d.getDay()+6)%7));return d};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fromIso=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const fromAr=s=>{const m=/^(\d+)\/(\d+)\/(\d{4})/.exec(s||'');return m?new Date(+m[3],m[2]-1,+m[1]):null};
+let X=new Map(), det=null;
+const DOW={1:1,2:3,3:5}, D3=[1,2,3], W8=[1,2,3,4,5,6,7,8], F4=['sue','dol','fat','art'];
+const PLAN={}; W8.forEach(w=>D3.forEach(d=>PLAN[w+'-'+d]=allItems(build(d,w))));
+const lv=v=>{v=num(v);return v>=1&&v<=5&&v%1===0?v:null}; // escala 1–5; cualquier otra cosa cuenta como "sin dato"
+const okKg=v=>{v=num(v);return v>0&&v<=500?v:null}; // mismo tope que usa la app
+
+/* Une, por jugador, las sesiones finalizadas con lo que ya cargó en la app sin finalizar */
+function index(){
+  X=new Map();
+  for(const p of DB.players){
+    const row=DB.states.find(x=>x.player_id===p.id), st=obj(row&&row.state), log=obj(st.log), well=obj(st.well), S={}, R={}, N={};
+    DB.sessions.forEach(s=>{if(s.player_id===p.id)S[s.week+'-'+s.day]=s});
+    Object.keys(PLAN).forEach(k=>{
+      const [w,d]=k.split('-').map(Number), s=S[k], b=obj(well[`w${w}d${d}`]);
+      N[k]=s?0:sum(PLAN[k],x=>{let n=0;for(let i=0;i<x.s;i++)if(obj(log[`${k}-${x.id}-${i}`]).ok)n++;return n});
+      const r={w,d,s,sue:lv(s&&s.sleep)??lv(b.sue),dol:lv(s&&s.soreness)??lv(b.dol),fat:lv(s&&s.fatigue)??lv(b.fat),art:lv(s&&s.joint)??lv(b.art)};
+      if(s||F4.some(f=>r[f]!=null)) R[k]=r;
+    });
+    const x={p,st,log,S,R,N,recs:Object.values(R).sort((a,b)=>a.w-b.w||a.d-b.d)};
+    x.any=x.recs.length>0||Object.values(N).some(n=>n>0);
+    x.cal=cal(x); X.set(p.id,x);
+  }
+}
+/* Semana en que va el jugador. Con fecha de inicio en config.js manda el calendario;
+   sin fecha se usa la misma cuenta que hace la app en el celular del jugador (curWeek). */
+function cal(x){
+  const ini=fromIso(AZZ.inicio), m=iso(mon());
+  if(ini){const w=Math.round((mon()-mon(ini))/6048e5)+1;return {w:Math.min(8,Math.max(1,w)),ini}}
+  if(!x.any) return null;
+  let w=+x.st.week, wm=x.st.wm;
+  if(!fromIso(wm)){
+    const l=Object.values(x.S).map(s=>({w:s.week,t:fromAr(s.session_date)})).filter(s=>s.t).sort((a,b)=>b.t-a.t)[0];
+    if(!l) return null; w=l.w; wm=iso(mon(l.t));
+  }
+  if(!(w>=1&&w<=8&&w%1===0)) return null;
+  if(wm<m&&D3.some(d=>x.S[w+'-'+d]||x.N[w+'-'+d])){ if(w===8) return {w:8,fin:true}; w++ }
+  return {w};
+}
+/* La fecha de esa sesión ¿ya pasó, es hoy o no llegó? null = no hay con qué saberlo */
+function when(x,w,d){
+  const c=x.cal, now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate()); if(!c) return null;
+  if(c.ini){
+    const t=mon(c.ini); t.setDate(t.getDate()+(w-1)*7+DOW[d]-1);
+    const alta=new Date(x.p.created_at); alta.setHours(0,0,0,0); if(t<alta) return null; // todavía no estaba en el sistema
+    return t<today?-1:t>today?1:0;
+  }
+  if(c.fin||w<c.w) return -1; if(w>c.w) return 1;
+  return Math.sign(DOW[d]-(now.getDay()||7));
+}
+/* ok finalizada · act entrenando ahora · part con datos sin finalizar · miss sin registro · hoy · fut programada · na sin referencia */
+function slot(x,w,d){
+  const k=w+'-'+d, a=obj(x.st.act), t=when(x,w,d);
+  if(x.S[k]) return 'ok';
+  if(a.w===w&&a.d===d&&Date.now()-a.t<432e5) return 'act';
+  if(x.N[k]||(t===-1&&x.R[k])) return 'part';
+  return t===-1?'miss':t===0?'hoy':t===1?'fut':'na';
+}
+const SLOT={ok:'Completada',act:'Entrenando',part:'Sin finalizar',miss:'Sin registro',hoy:'Hoy',fut:'Programada',na:'Sin datos'};
+/* Cumplimiento: finalizadas sobre las que ya tocaban. Las futuras y la de hoy no restan. */
+function comp(x,ws=W8){
+  if(!x.cal) return {n:0,of:0}; let n=0,of=0;
+  ws.forEach(w=>D3.forEach(d=>{const ok=!!x.S[w+'-'+d];if(ok)n++;if(ok||when(x,w,d)===-1)of++}));
+  return {n,of};
+}
+const team=()=>DB.players.filter(p=>p.active).map(p=>X.get(p.id));
+const teamComp=ws=>team().reduce((t,x)=>{const c=comp(x,ws);return {n:t.n+c.n,of:t.of+c.of,p:t.p+(c.of?1:0)}},{n:0,of:0,p:0});
+const wkS=(x,w)=>D3.map(d=>x.S[w+'-'+d]).filter(Boolean);
+const load1=(x,w)=>{const a=wkS(x,w).filter(s=>s.srpe!=null);return a.length?sum(a,s=>s.srpe):null}; // null = sin dato; 0 = cero real
+const teamLoad=w=>{const a=team().map(x=>load1(x,w)).filter(v=>v!=null);return {v:mean(a),n:a.length}};
+/* semana en curso: la que tiene la mayoría del plantel */
+function refWeek(){
+  const c={}; team().forEach(x=>{if(x.cal)c[x.cal.w]=(c[x.cal.w]||0)+1});
+  const k=Object.keys(c).sort((a,b)=>c[b]-c[a]||b-a)[0];
+  return k?+k:Math.max(1,...team().flatMap(x=>Object.values(x.S).map(s=>s.week)));
+}
+function setWeek(w){week=w;render()}
+const chart=k=>`<div class="ch" data-ch="${k}"></div>`;
+function paint(){document.querySelectorAll('[data-ch]').forEach(e=>{e.innerHTML=CH[e.dataset.ch](Math.max(270,e.clientWidth))})}
+const nice=m=>{const p=10**Math.floor(Math.log10(m));return [1,1.5,2,3,4,5,6,8,10].map(v=>v*p).find(v=>v>=m)};
+const tx=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`;
+/* barras por semana, con el cumplimiento debajo. Rayada: a esa semana todavía le faltan sesiones por llegar */
+function teamChart(W){
+  const ref=refWeek(), L=42,R=4,T=22,H=232,B=46,ph=H-T-B,st=(W-L-R)/8,bw=Math.min(38,st*.58), D=W8.map(w=>({w,l:teamLoad(w),c:teamComp([w]),part:w===ref&&comp1(w)})), max=nice(Math.max(1,...D.map(d=>d.l.v||0))), Y=v=>T+ph*(1-v/max);
+  let h='', g=[0,.5,1].map(f=>`<line x1="${L}" x2="${W}" y1="${Y(max*f)}" y2="${Y(max*f)}" stroke="${f?'#E3E9F0':'#B9C5D2'}"/>`+tx(L-7,Y(max*f)+4,nf(max*f),'text-anchor="end"')).join('')+tx(0,H-9,'Cumpl.');
+  D.forEach(({w,l,c,part},i)=>{const cx=L+st*(i+.5), on=w===week, y=l.v==null?0:Y(l.v), x0=cx-bw/2, rr=Math.min(4,H-B-y);
+    if(l.v) g+=`<path d="M${x0} ${H-B}V${y+rr}q0 ${-rr} ${rr} ${-rr}h${bw-2*rr}q${rr} 0 ${rr} ${rr}V${H-B}z" fill="${part?`url(#hx${+on})`:on?'#0A2342':'#0B78B8'}"/>`; else if(l.v===0) g+=`<line x1="${x0}" x2="${x0+bw}" y1="${H-B}" y2="${H-B}" stroke="#0B78B8" stroke-width="3"/>`;
+    if(on&&l.v!=null) g+=tx(cx,y-7,nf(l.v),'text-anchor="middle" fill="#101B2D" font-weight="700" font-size="13"');
+    g+=tx(cx,H-B+17,'S'+w,`text-anchor="middle" ${on?'fill="#0A2342" font-weight="700"':''}`)+tx(cx,H-9,c.of?Math.round(c.n/c.of*100)+'%':'–',`text-anchor="middle" fill="#101B2D" font-weight="${on?700:600}"`);
+    const t=`Semana ${w}${part?' (en curso)':''}\n${l.n?`sRPE medio: ${nf(l.v)} UA (${pl(l.n,'jugador','jugadores')})`:'Sin sesiones con carga'}\n${c.of?`Cumplimiento: ${c.n} de ${c.of} sesiones (${pl(c.p,'jugador','jugadores')})`:'Cumplimiento: todavía no tocaba'}`;
+    h+=`<button class="h" style="left:${L+st*i}px;width:${st}px" onclick="setWeek(${w})" aria-label="${esc(t.replace(/\n/g,', '))}" data-tip="${esc(t)}"></button>`});
+  const hx=(i,c)=>`<pattern id="hx${i}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#B9DAEE"/><rect width="3" height="5" fill="${c}"/></pattern>`;
+  return `<svg class="c" width="${W}" height="${H}" aria-hidden="true"><defs>${hx(0,'#0B78B8')+hx(1,'#0A2342')}</defs>${g}</svg>${h}<div class="leg"><span><i class="key"></i>semana elegida</span>${D.some(d=>d.part&&d.l.v!=null)?'<span><i class="key hx"></i>en curso, falta completar</span>':''}<span>Tocá una barra para ver esa semana</span></div>`;
+}
+const CH={team:teamChart};
+/* ¿a la semana en curso le falta alguna sesión por llegar? */
+const comp1=w=>team().some(x=>x.cal&&D3.some(d=>{const t=when(x,w,d);return (t===0||t===1)&&!x.S[w+'-'+d]}));
+const tipE=$('#tip');
+function showTip(e){
+  const r=e.getBoundingClientRect(); tipE.textContent=e.dataset.tip; tipE.classList.add('on');
+  const t=tipE.getBoundingClientRect(); tipE.style.left=Math.max(8,Math.min(innerWidth-t.width-8,r.left+r.width/2-t.width/2))+'px'; tipE.style.top=Math.max(8,r.top-t.height-4)+'px';
+}
+function hideTip(){tipE.classList.remove('on')}
+['pointerover','focusin','click'].forEach(n=>document.addEventListener(n,e=>{const h=e.target.closest&&e.target.closest('[data-tip]');h&&h.isConnected?showTip(h):hideTip()}));
+document.addEventListener('focusout',hideTip); addEventListener('scroll',()=>{const a=document.activeElement;a&&a.matches('[data-tip]:focus-visible')?showTip(a):hideTip()},{passive:true}); document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+let rw=innerWidth; addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;hideTip();paint()}});
+
+const WN={sue:'Sueño',dol:'Dolor muscular',fat:'Fatiga',art:'Molestia articular'};
+const lvl=(f,v)=>`<span class="lv ${f==='art'?(v>=3?'r':''):(f==='sue'?v<=2:v>=4)?'y':''}">${v}</span>`; // mismos límites que light()
+function cell(x,w,d){
+  const z=slot(x,w,d), k=w+'-'+d, s=x.S[k], l=s?light(s):'', on=det&&det.w===w&&det.d===d;
+  return `<button class="c24 ${z}" aria-pressed="${!!on}" onclick="open1(${w},${d})" aria-label="Semana ${w}, ${DAYS[d].name}: ${SLOT[z]}${s&&s.rpe!=null?', RPE '+s.rpe:''}${l==='r'||l==='y'?', bienestar en '+(l==='r'?'rojo':'amarillo'):''}">${z==='ok'?s.rpe??'✓':z==='part'?'···':z==='act'?'●':z==='hoy'?'Hoy':z==='miss'?'–':''}${l==='r'||l==='y'?`<i class="dot ${l}"></i>`:''}</button>`;
+}
+function open1(w,d){
+  det=det&&det.w===w&&det.d===d?null:{w,d,id:sel}; const x=X.get(sel);
+  document.querySelectorAll('.c24').forEach((b,i)=>b.setAttribute('aria-pressed',!!det&&i===(d-1)*8+w-1));
+  $('#det').innerHTML=det?vDet(x,w,d):''; if(det) $('#det').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+function vDet(x,w,d){
+  const k=w+'-'+d, s=x.S[k], r=x.R[k], z=slot(x,w,d), f=(t,v)=>v==null?'':`<div><span>${t}</span> <b>${v}</b></div>`;
+  const L=PLAN[k].map(e=>{const a=[]; for(let i=0;i<e.s;i++){const l=obj(x.log[`${k}-${e.id}-${i}`]);if(l.ok)a.push(l)} if(!a.length) return '';
+    const rp=l=>esc(l.rep||e.r), kg=l=>okKg(l.kg)?kgf(okKg(l.kg))+' kg':'sin peso';
+    return `<div><b>${esc(e.n.replace(/ \(asist.*/,''))} <small>${a.length} de ${e.s}</small></b><p>${e.u==='kg'?a.map(l=>`${kg(l)} × ${rp(l)}${num(l.rir)!=null?' (RIR '+num(l.rir)+')':''}`).join(' · '):e.u==='bw'?a.map(rp).join(' · ')+' reps':a.length+' × '+esc(e.r)}</p></div>`}).join('');
+  const why={miss:'No hay datos cargados de esta sesión. Eso no confirma una ausencia.',hoy:'Toca hoy. Todavía no hay series cargadas.',fut:'Todavía no llegó la fecha de esta sesión.',na:'No hay datos de esta sesión.',part:'El jugador cargó datos pero no tocó “Terminar y guardar”. No suma en cumplimiento ni en carga.',act:'El jugador está entrenando o empezó hace menos de 12 horas.'}[z];
+  return `<section class="card"><h3>Semana ${w} · ${DAYS[d].name}<button class="lnk" onclick="open1(${w},${d})">Cerrar</button></h3><div class="pad"><p class="mut" style="margin:0 0 10px">${DAYS[d].title} · ${SLOT[z]}${s&&s.session_date?' · '+esc(s.session_date):''}${why?`<br>${why}`:''}</p>
+   <div class="facts">${s?f('RPE',s.rpe)+f('Minutos',s.minutes)+f('sRPE',s.srpe==null?null:nf(s.srpe)+' UA')+f('Series',`${s.sets_done??'–'} de ${s.sets_total??'–'}`)+f('Kg movidos',s.volume_kg==null?null:nf(s.volume_kg)):''}${r?F4.map(q=>f(WN[q],r[q]==null?'sin dato':lvl(q,r[q]))).join(''):''}</div>
+   ${L?`<div class="exs">${L}</div>`:s?'<p class="mut" style="margin-top:12px">Sin series marcadas.</p>':''}</div></section>`;
+}
+
 /* ---------- VISTAS ---------- */
+const TABS=[
+  ['semana','Semana','<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>'],
+  ['jugador','Jugadores','<circle cx="12" cy="8" r="4.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>'],
+  ['plantel','Plantel','<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4.3a4 4 0 0 1 0 7.4M18.5 14.8A7 7 0 0 1 22 21"/>']];
 function render(){
   $('#out').style.display=ses?'':'none';
   if(!AZZ.url){$('#nav').innerHTML='';$('#view').innerHTML='<div class="card"><div class="pad err">Falta configurar la Project URL en config.js.</div></div>';return}
@@ -136,24 +342,24 @@ function render(){
     <label>Email</label><input id="em" type="email" autocomplete="username">
     <label>Contraseña</label><input id="pw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')signIn()">
     <div class="err" id="lerr"></div><button class="btn" style="width:100%" onclick="signIn()">Entrar</button></div></div>`;return}
-  $('#nav').innerHTML=[['semana','Semana'],['jugador','Por jugador'],['plantel','Plantel y PINs']].map(([k,t])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render()">${t}</button>`).join('')+`<button onclick="load()">↻ Actualizar</button><button onclick="csv()">⬇ Exportar CSV</button>`;
-  $('#view').innerHTML=tab==='semana'?vWeek():tab==='jugador'?vPlayer():vRoster();
+  $('#nav').innerHTML=TABS.map(([k,t,d])=>`<button ${tab===k?'class="on" aria-current="page"':''} onclick="tab='${k}';render()"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>${t}</button>`).join('');
+  $('#view').innerHTML=tab==='semana'?vWeek():tab==='jugador'?vPlayer():vRoster(); hideTip(); paint();
 }
 
 function vWeek(){
   const act=DB.players.filter(p=>p.active);
-  const wk=DB.sessions.filter(s=>s.week===week);
+  const on=new Set(act.map(p=>p.id)), wk=DB.sessions.filter(s=>s.week===week&&on.has(s.player_id)), tl=teamLoad(week); // solo jugadores activos, igual que el gráfico
   const by=pid=>wk.filter(s=>s.player_id===pid);
   const done=act.filter(p=>by(p.id).length>0).length;
-  const srpe=wk.reduce((a,s)=>a+(s.srpe||0),0);
   const lights=act.map(p=>playerLight(p.id));
-  let h=`<div class="row" style="margin-top:6px"><b>Semana</b><select onchange="week=+this.value;render()">${WK.map(k=>`<option value="${k.n}" ${k.n===week?'selected':''}>S${k.n} · ${k.name}</option>`).join('')}</select><span class="mut">${PHASES[WK[week-1].phase]} · básicos ${WK[week-1].pct} % · RIR ${WK[week-1].rir}</span></div>
+  let h=`<div class="row"><b>Semana</b><select onchange="week=+this.value;render()">${WK.map(k=>`<option value="${k.n}" ${k.n===week?'selected':''}>S${k.n} · ${k.name}</option>`).join('')}</select><span class="mut">${PHASES[WK[week-1].phase]} · básicos ${WK[week-1].pct} % · RIR ${WK[week-1].rir}</span></div>
   <div class="kpis"><div class="kpi"><b>${done}/${act.length}</b><span>Entrenaron esta semana</span></div>
   <div class="kpi"><b>${wk.length}/${act.length*3}</b><span>Sesiones registradas</span></div>
-  <div class="kpi"><b>${act.length?Math.round(srpe/Math.max(1,done)):0}</b><span>sRPE medio por jugador (UA)</span></div>
+  <div class="kpi"><b>${tl.n?nf(tl.v):'–'}</b><span>sRPE medio por jugador (UA)</span></div>
   <div class="kpi"><b style="color:var(--bad)">${lights.filter(l=>l==='r').length}</b><span>En rojo</span></div>
   <div class="kpi"><b style="color:#B07E0E">${lights.filter(l=>l==='y').length}</b><span>En amarillo</span></div></div>`;
-  h+=`<div class="card"><h3>Plantel · semana ${week}<span class="mut" style="color:#BFD3EA;font:600 12px var(--txt);text-transform:none">tocá un jugador para ver el detalle</span></h3><div class="tw"><table>
+  h+=`<div class="card"><h3>Carga del plantel</h3><div class="pad"><span class="mut">sRPE semanal medio por jugador (UA)</span>${chart('team')}</div></div>`;
+  h+=`<div class="card"><h3>Plantel · semana ${week}<span class="nt">tocá un jugador<i> para ver el detalle</i></span></h3><div class="tw"><table>
   <tr><th>Jugador</th><th>Estado</th><th>Lun</th><th>Mié</th><th>Vie</th><th class="n">sRPE semana</th><th class="n">Series hechas</th><th class="n">Sueño</th><th class="n">Dolor</th><th class="n">Fatiga</th><th class="n">Articular</th><th>Último guardado</th></tr>`;
   for(const p of act){
     const ss=by(p.id), last=ss.sort((a,b)=>b.day-a.day)[0], stt=DB.states.find(x=>x.player_id===p.id);
@@ -169,8 +375,8 @@ function vWeek(){
 
 const MAIN=[['sq','Sentadilla'],['bp','Press de banca'],['hex','Peso muerto con barra'],['box_sq','Box squat'],['pm','Press militar'],['pp','Push press'],['rdl','Peso muerto rumano'],['bulg','Sentadilla búlgara'],['hipt','Hip thrust']];
 function bestKg(state,w,exId){
-  let m=0; const log=(state&&state.log)||{};
-  for(const d of [1,2,3]) for(let i=0;i<6;i++){const l=log[`${w}-${d}-${exId}-${i}`];if(l&&l.kg){const v=parseFloat(String(l.kg).replace(',','.'));if(v>m)m=v}}
+  let m=0; const log=obj(state&&state.log);
+  for(const d of D3) for(let i=0;i<6;i++){const l=obj(log[`${w}-${d}-${exId}-${i}`]),v=okKg(l.kg);if(l.ok&&v>m)m=v} // solo series marcadas como hechas, igual que la app
   return m||null;
 }
 function vPlayer(){
@@ -179,10 +385,18 @@ function vPlayer(){
   const p=ps.find(x=>x.id===sel); if(!p) return '<div class="card"><div class="pad mut">Todavía no hay jugadores.</div></div>';
   const st=(DB.states.find(x=>x.player_id===p.id)||{}).state||{};
   const ss=DB.sessions.filter(s=>s.player_id===p.id).sort((a,b)=>a.week-b.week||a.day-b.day);
-  let h=`<div class="row" style="margin-top:6px"><b>Jugador</b><select onchange="sel=this.value;render()">${ps.map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${esc(x.name)}${x.active?'':' (inactivo)'}</option>`).join('')}</select><span class="dot ${playerLight(p.id)}"></span></div>`;
-  const mx=st.max||{};
-  h+=`<div class="kpis"><div class="kpi"><b>${ss.length}/24</b><span>Sesiones (${Math.round(ss.length/24*100)} % asistencia)</span></div>${[['sq','Sentadilla'],['bp','Banca'],['hex','Peso muerto'],['pm','Militar']].map(([k,n])=>`<div class="kpi"><b>${mx[k]?mx[k]+' kg':'–'}</b><span>1RM estimado · ${n}</span></div>`).join('')}</div>`;
-  h+=`<div class="card"><h3>Cargas máximas usadas por semana (kg)</h3><div class="tw"><table><tr><th>Ejercicio</th>${WK.map(k=>`<th class="n">S${k.n}</th>`).join('')}</tr>${MAIN.map(([id,n])=>`<tr><td>${n}</td>${WK.map(k=>{const v=bestKg(st,k.n,id);return `<td class="n">${v??'<span class="mut">–</span>'}</td>`}).join('')}</tr>`).join('')}</table></div></div>`;
+  let h=`<div class="row"><b>Jugador</b><select onchange="sel=this.value;render()">${ps.map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${esc(x.name)}${x.active?'':' (inactivo)'}</option>`).join('')}</select><span class="dot ${playerLight(p.id)}"></span></div>`;
+  const x=X.get(p.id), c=comp(x), mx=obj(st.max), mh=obj(st.maxh), n=Object.keys(x.S).length, dm=e=>{const d=fromIso(e.t);return d.getDate()+'/'+(d.getMonth()+1)};
+  const box=(l,v,t)=>`<div><span>${l}</span><b>${v}</b><em>${t}</em></div>`;
+  const one=([id,nm])=>{const v=okKg(mx[id]), e=(Array.isArray(mh[id])?mh[id]:[]).filter(e=>e&&okKg(e.kg)&&fromIso(e.t)), a=e[0], z=e[e.length-1], k=e.length>1?z.kg-a.kg:0;
+    return box('1RM est. '+nm,v?`${kgf(v)}<small> kg</small>`:'–',!v?'sin estimar':e.length>1?`${k>0?'+':k<0?'−':''}${kgf(Math.abs(k))} kg desde el ${dm(a)}`:z?`estimado el ${dm(z)}`:'cargado por el jugador')};
+  if(det&&det.id!==sel) det=null;
+  const cnt={}; W8.forEach(w=>D3.forEach(d=>{const z=slot(x,w,d);cnt[z]=(cnt[z]||0)+1}));
+  h+=`<div class="card res">${box('Cumplimiento a hoy',c.of?pc(c.n,c.of):'–',c.of?`${c.n} de ${pl(c.of,'sesión','sesiones')} que ya tocaban`:x.any?'todavía no tocaba ninguna':'sin registros todavía')}${box('Progreso del programa',`${n}<small> de 24</small>`,`${pc(n,24)} de las sesiones`)}${[['sq','sentadilla'],['bp','press de banca'],['hex','peso muerto'],['pm','press militar']].map(one).join('')}</div>`;
+  h+=`<div class="card"><h3>24 sesiones<span class="nt">tocá una<i class="x"> para ver el detalle</i></span></h3><div class="pad p24"><div class="s24"><span></span>${W8.map(w=>`<span class="w">S${w}</span>`).join('')}${D3.map(d=>`<span>${DN[d]}</span>`+W8.map(w=>cell(x,w,d)).join('')).join('')}</div>
+    <div><div class="leg">${[['ok','completada','completadas'],['act','en curso','en curso'],['part','sin finalizar','sin finalizar'],['miss','sin registro','sin registro'],['hoy','para hoy','para hoy'],['fut','programada','programadas']].filter(([k])=>cnt[k]).map(([k,a,b])=>`<span><i class="mini ${k==='act'?'hoy':k}"></i>${pl(cnt[k],a,b)}</span>`).join('')}${cnt.na?`<span>${cnt.na} sin fecha de referencia</span>`:''}</div>
+    <p class="mut" style="margin:10px 0 0">El número es el RPE. “Sin registro” no confirma una ausencia: la app no registra faltas.</p></div></div></div><div id="det">${det?vDet(x,det.w,det.d):''}</div>`;
+  h+=`<div class="card"><h3>Cargas máximas por semana</h3><p class="mut" style="margin:0;padding:10px 16px">En kg, de series marcadas como hechas. En negrita, la más alta.</p><div class="tw"><table class="mx"><tr><th>Ejercicio</th>${WK.map(k=>`<th class="n">S${k.n}</th>`).join('')}</tr>${MAIN.map(([id,nm])=>{const v=W8.map(w=>bestKg(st,w,id)), m=Math.max(...v);return `<tr><td>${nm}</td>${v.map(z=>`<td class="n">${z?`<span class="${z===m?'max':''}">${kgf(z)}</span>`:'<span class="mut">–</span>'}</td>`).join('')}</tr>`}).join('')}</table></div></div>`;
   h+=`<div class="card"><h3>Sesiones</h3><div class="tw"><table><tr><th>Semana</th><th>Día</th><th>Fecha</th><th class="n">RPE</th><th class="n">Min</th><th class="n">sRPE</th><th class="n">Series</th><th class="n">kg movidos</th><th class="n">Sueño</th><th class="n">Dolor</th><th class="n">Fatiga</th><th class="n">Articular</th><th>Estado</th></tr>
   ${ss.map(s=>`<tr><td>S${s.week}</td><td>${DN[s.day]}</td><td>${esc(s.session_date||'')}</td><td class="n">${s.rpe??'–'}</td><td class="n">${s.minutes??'–'}</td><td class="n">${s.srpe??'–'}</td><td class="n">${s.sets_done??0}/${s.sets_total??0}</td><td class="n">${Math.round(s.volume_kg||0)}</td><td class="n">${s.sleep??'–'}</td><td class="n">${s.soreness??'–'}</td><td class="n">${s.fatigue??'–'}</td><td class="n">${s.joint??'–'}</td><td><span class="dot ${light(s)}"></span></td></tr>`).join('')||'<tr><td colspan="13" class="mut">Sin sesiones guardadas.</td></tr>'}</table></div></div>`;
   const aero=st.well||{};
