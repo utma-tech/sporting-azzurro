@@ -38,6 +38,7 @@ nav button:focus-visible{outline:3px solid var(--az);outline-offset:-3px}
   header button{width:36px;height:36px;padding:0}header button span{display:none}header button:after{content:"";position:absolute;inset:-5px -4px}
   nav{gap:4px}nav button{gap:6px}
 }
+@media(max-width:480px){nav svg.i{display:none}}
 @media(max-width:350px){.nt i.x{display:none}header{gap:8px}header h1{font-size:16px}nav button{font-size:13px;gap:5px;padding:0 4px}}
 main{padding:var(--gap) var(--side) 56px}main>.card:first-child:not(.login){margin-top:0}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;margin:var(--gap) 0;overflow:hidden}
@@ -95,6 +96,21 @@ select,input{height:40px;border:1px solid var(--line);border-radius:8px;padding:
 .facts{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:14px}.facts span{color:var(--mut)}.facts .lv{color:var(--ink);border-radius:7px;padding:1px 7px}.facts .lv.y{background:#FBEFD0;color:#6B4700}.facts .lv.r{background:#FBE3E3;color:#9B2525}
 .exs{columns:3 290px;column-gap:28px;margin-top:12px}.exs div{break-inside:avoid;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.exs p{margin:0;font-size:13.5px;color:var(--mut)}.exs b small{font-weight:600;color:var(--mut);float:right}
 .max{font-weight:700;color:var(--navy)}
+/* rutina */
+.sg{display:inline-flex;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.sg button{border:0;background:none;height:38px;padding:0 16px;font:500 14px var(--txt);color:var(--mut);cursor:pointer}.sg button+button{border-left:1px solid var(--line)}.sg button[aria-pressed=true]{background:#E8F1FB;color:#0A5F93;font-weight:600}
+.sg i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--azd);margin-left:6px;vertical-align:1px}
+.re+.re,.re+.ad{border-top:1px solid var(--line)}
+.re>button{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;width:100%;min-height:50px;border:0;background:none;padding:10px 16px;font:14px/1.4 var(--txt);color:var(--ink);text-align:left;cursor:pointer}
+.re>button:hover{background:#F3F8FD}.re.on>button{background:#F6F8FB}
+.re .nm{flex:1 1 260px;font-weight:600}.re .nm small,.re .q small{font-size:13px;font-weight:400;color:var(--mut)}.re .nm .pill{margin-left:8px;white-space:nowrap}.re .q{font-variant-numeric:tabular-nums}.re .q small{display:block}
+.re.fuera .nm b,.re.fuera .q{text-decoration:line-through;color:var(--mut)}
+.ed{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding:8px 16px 16px;background:#F6F8FB}
+.ed label{display:grid;gap:4px;font-size:13px;font-weight:500;color:var(--mut)}.ed input{width:104px}.ed input.w,.ed .w select{width:228px;max-width:100%}.ed .err{flex-basis:100%;margin:0;min-height:0}.ed .err:empty{display:none}.ed .btn:disabled{opacity:.6}
+.ed .pr{flex-basis:100%;margin:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-variant-numeric:tabular-nums}.pr b{font-weight:500}.pr .on,.pr .on b{color:var(--ink);font-weight:600}
+.ad>button{border:0;background:none;color:#0A5F93;font:600 14px var(--txt);padding:0 16px;height:46px;cursor:pointer}
+.re>button:focus-visible,.sg button:focus-visible,.ad>button:focus-visible{outline:3px solid var(--az);outline-offset:-3px}
+#msg{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;width:max-content;max-width:calc(100vw - 32px);background:var(--navy);color:#fff;font-size:14px;border-radius:10px;padding:10px 16px;display:flex;gap:16px;align-items:center}#msg:empty{display:none}
 .c24:focus-visible,.ch .h:focus-visible{outline:3px solid var(--az);outline-offset:2px}
 @media(max-width:1100px){.res{grid-template-columns:repeat(3,1fr)}.res div:nth-child(n+4){border-top:1px solid var(--line)}.p24{grid-template-columns:minmax(0,1fr)}.p24 .leg{flex-direction:row;margin-top:2px}}
 @media(max-width:640px){
@@ -103,6 +119,7 @@ select,input{height:40px;border:1px solid var(--line);border-radius:8px;padding:
   .mx,.mx tbody{display:block}.mx tr{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-top:1px solid var(--line);padding-bottom:6px}.mx th:first-child{display:none}
   .mx th,.mx td{padding:5px 1px;text-align:center!important;font-size:13px;border:0}.mx tr:first-child{background:#F6F8FB;padding:4px 0}
   .mx td:first-child{grid-column:1/-1;text-align:left!important;padding:10px 16px 0;font-weight:600;font-size:14px}
+  .ed label{flex:1 1 90px}.ed label.w{flex-basis:100%}.ed input,.ed select,.ed input.w,.ed .w select{width:100%}.ed .btn{flex:1 1 auto}
   :root{--gap:12px}.nt i:not(.x){display:none}.kpi:nth-child(3){grid-column:1/-1}
 }
 </style>
@@ -121,9 +138,11 @@ select,input{height:40px;border:1px solid var(--line);border-radius:8px;padding:
 <nav id="nav" aria-label="Secciones"></nav>
 <main id="view"></main>
 <div id="tip" aria-hidden="true"></div>
+<div id="msg" role="status"></div>
 
 <script src="config.js"></script>
 <script src="data.js"></script>
+<script src="rutina.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -164,11 +183,13 @@ async function load(){
   try{
     const coach=await api('coaches?select=user_id');
     if(!coach.length){$('#view').innerHTML=`<div class="card"><div class="pad"><b>Tu usuario no está habilitado como cuerpo técnico.</b><p class="mut">Corré el script <code>supabase/agregar-pf.sql</code> en Supabase con tu email.</p></div></div>`;return}
-    const [players,sessions,states]=await Promise.all([
+    const [players,sessions,states,rut]=await Promise.all([
       api('players?select=id,name,active,failed_attempts,locked_until,created_at&order=name'),
       api('sessions?select=*'),
-      api('player_state?select=player_id,state,updated_at')
+      api('player_state?select=player_id,state,updated_at'),
+      ruLoad().catch(e=>{if(e.message==='auth')throw e;return e}) // sin la tabla de rutina, el resto del panel anda igual
     ]);
+    ruErr=rut instanceof Error?ruFalla(rut):''; RU=ruErr?{}:rut;
     DB={players,sessions,states}; index();
     const ws=sessions.map(s=>s.week); week=ws.length?Math.max(...ws):1;
     render();
@@ -180,6 +201,7 @@ function light(s){
   if(!s) return 'n0';
   if((s.joint??0)>=3) return 'r';
   if((s.sleep??5)<=2||(s.soreness??0)>=4||(s.fatigue??0)>=4) return 'y';
+  if([s.sleep,s.soreness,s.fatigue,s.joint].some(v=>v==null)) return 'n0'; // si falta un dato no se puede decir que está todo normal
   return 'g';
 }
 function playerLight(pid){
@@ -206,7 +228,8 @@ const fromIso=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Dat
 const fromAr=s=>{const m=/^(\d+)\/(\d+)\/(\d{4})/.exec(s||'');return m?new Date(+m[3],m[2]-1,+m[1]):null};
 let X=new Map(), det=null;
 const DOW={1:1,2:3,3:5}, D3=[1,2,3], W8=[1,2,3,4,5,6,7,8], F4=['sue','dol','fat','art'];
-const PLAN={}; W8.forEach(w=>D3.forEach(d=>PLAN[w+'-'+d]=allItems(build(d,w))));
+const KEYS=W8.flatMap(w=>D3.map(d=>w+'-'+d));
+const planOf=(st,w,d)=>allItems(RUTINA.sesionDe(d,w,st,RU)); // lo que ese jugador ve en su app
 const lv=v=>{v=num(v);return v>=1&&v<=5&&v%1===0?v:null}; // escala 1–5; cualquier otra cosa cuenta como "sin dato"
 const okKg=v=>{v=num(v);return v>0&&v<=500?v:null}; // mismo tope que usa la app
 
@@ -216,9 +239,9 @@ function index(){
   for(const p of DB.players){
     const row=DB.states.find(x=>x.player_id===p.id), st=obj(row&&row.state), log=obj(st.log), well=obj(st.well), S={}, R={}, N={};
     DB.sessions.forEach(s=>{if(s.player_id===p.id)S[s.week+'-'+s.day]=s});
-    Object.keys(PLAN).forEach(k=>{
+    KEYS.forEach(k=>{
       const [w,d]=k.split('-').map(Number), s=S[k], b=obj(well[`w${w}d${d}`]);
-      N[k]=s?0:sum(PLAN[k],x=>{let n=0;for(let i=0;i<x.s;i++)if(obj(log[`${k}-${x.id}-${i}`]).ok)n++;return n});
+      N[k]=s?0:sum(planOf(st,w,d),x=>{let n=0;for(let i=0;i<x.s;i++)if(obj(log[`${k}-${x.id}-${i}`]).ok)n++;return n});
       const r={w,d,s,sue:lv(s&&s.sleep)??lv(b.sue),dol:lv(s&&s.soreness)??lv(b.dol),fat:lv(s&&s.fatigue)??lv(b.fat),art:lv(s&&s.joint)??lv(b.art)};
       if(s||F4.some(f=>r[f]!=null)) R[k]=r;
     });
@@ -323,7 +346,7 @@ function open1(w,d){
 }
 function vDet(x,w,d){
   const k=w+'-'+d, s=x.S[k], r=x.R[k], z=slot(x,w,d), f=(t,v)=>v==null?'':`<div><span>${t}</span> <b>${v}</b></div>`;
-  const L=PLAN[k].map(e=>{const a=[]; for(let i=0;i<e.s;i++){const l=obj(x.log[`${k}-${e.id}-${i}`]);if(l.ok)a.push(l)} if(!a.length) return '';
+  const L=planOf(x.st,w,d).map(e=>{const a=[]; for(let i=0;i<e.s;i++){const l=obj(x.log[`${k}-${e.id}-${i}`]);if(l.ok)a.push(l)} if(!a.length) return '';
     const rp=l=>esc(l.rep||e.r), kg=l=>okKg(l.kg)?kgf(okKg(l.kg))+' kg':'sin peso';
     return `<div><b>${esc(e.n.replace(/ \(asist.*/,''))} <small>${a.length} de ${e.s}</small></b><p>${e.u==='kg'?a.map(l=>`${kg(l)} × ${rp(l)}${num(l.rir)!=null?' (RIR '+num(l.rir)+')':''}`).join(' · '):e.u==='bw'?a.map(rp).join(' · ')+' reps':a.length+' × '+esc(e.r)}</p></div>`}).join('');
   const why={miss:'No hay datos cargados de esta sesión. Eso no confirma una ausencia.',hoy:'Toca hoy. Todavía no hay series cargadas.',fut:'Todavía no llegó la fecha de esta sesión.',na:'No hay datos de esta sesión.',part:'El jugador cargó datos pero no tocó “Terminar y guardar”. No suma en cumplimiento ni en carga.',act:'El jugador está entrenando o empezó hace menos de 12 horas.'}[z];
@@ -336,6 +359,7 @@ function vDet(x,w,d){
 const TABS=[
   ['semana','Semana','<rect x="3" y="4" width="18" height="18" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>'],
   ['jugador','Jugadores','<circle cx="12" cy="8" r="4.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>'],
+  ['rutina','Rutina','<path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/>'],
   ['plantel','Plantel','<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4.3a4 4 0 0 1 0 7.4M18.5 14.8A7 7 0 0 1 22 21"/>']];
 function render(){
   $('#out').style.display=ses?'':'none';
@@ -345,7 +369,7 @@ function render(){
     <label>Contraseña</label><input id="pw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')signIn()">
     <div class="err" id="lerr"></div><button class="btn" style="width:100%" onclick="signIn()">Entrar</button></div></div>`;return}
   $('#nav').innerHTML=TABS.map(([k,t,d])=>`<button ${tab===k?'class="on" aria-current="page"':''} onclick="tab='${k}';render()"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>${t}</button>`).join('');
-  $('#view').innerHTML=tab==='semana'?vWeek():tab==='jugador'?vPlayer():vRoster(); hideTip(); paint();
+  $('#view').innerHTML=tab==='semana'?vWeek():tab==='jugador'?vPlayer():tab==='rutina'?vRut():vRoster(); hideTip(); paint();
 }
 
 function vWeek(){
@@ -371,7 +395,7 @@ function vWeek(){
     <td class="n">${last?.sleep??'–'}</td><td class="n">${last?.soreness??'–'}</td><td class="n">${last?.fatigue??'–'}</td><td class="n">${last?.joint??'–'}</td>
     <td class="mut">${stt?new Date(stt.updated_at).toLocaleString('es-AR',{dateStyle:'short',timeStyle:'short'}):'nunca'}</td></tr>`;
   }
-  h+=`</table></div></div><p class="mut"><span class="dot g"></span>Verde: todo normal · <span class="dot y"></span>Amarillo: sueño ≤ 2, dolor o fatiga ≥ 4 · <span class="dot r"></span>Rojo: molestia articular ≥ 3 o dos sesiones seguidas en amarillo · <span class="dot n0"></span>sin datos. Bienestar de la última sesión de la semana (escala 1–5).</p>`;
+  h+=`</table></div></div><p class="mut"><span class="dot g"></span>Verde: todo normal · <span class="dot y"></span>Amarillo: sueño ≤ 2, dolor o fatiga ≥ 4 · <span class="dot r"></span>Rojo: molestia articular ≥ 3 o dos sesiones seguidas en amarillo · <span class="dot n0"></span>Gris: falta cargar el bienestar. Datos de la última sesión de la semana (escala 1–5).</p>`;
   return h;
 }
 
@@ -404,6 +428,102 @@ function vPlayer(){
   const aero=st.well||{};
   h+=`<div class="card"><h3>Test aeróbico submáximo</h3><div class="pad">Semana 1: FC ${esc(aero.aeros1a||'–')} · recuperación ${esc(aero.aeros1b||'–')} &nbsp;|&nbsp; Semana 8: FC ${esc(aero.aeros8a||'–')} · recuperación ${esc(aero.aeros8b||'–')}</div></div>`;
   return h;
+}
+
+/* ---------- RUTINA (la lógica está en rutina.js) ---------- */
+let RU={}, ruErr='', ru={w:0,d:1,ed:null,pick:'',sc:'una',busy:false}, ruUndo=null, msgT;
+const fmtRest=t=>{const m=Math.floor(t/60),r=t%60;return m?m+' min'+(r?' '+r+' s':''):r+' s'};
+const ruTx=x=>`${x.s} × ${esc(RUTINA.textoReps(x))}`;
+const ruFalla=e=>/rutina/.test(e.message)?'Falta preparar la base: corré el script supabase/rutina.sql en Supabase y tocá Actualizar.':/fetch|network/i.test(e.message)?'Sin conexión. Probá de nuevo.':e.message;
+async function ruLoad(){const o={};(await api('rutina?select=week,day,blocks')).forEach(r=>o[r.week+'-'+r.day]=r.blocks);return o}
+async function ruSave(rows){
+  await api('rpc/coach_save_rutina',{method:'POST',body:JSON.stringify({p_rows:rows})});
+  rows.forEach(r=>{const k=r.week+'-'+r.day;if(r.blocks)RU[k]=r.blocks;else delete RU[k]}); index();
+}
+/* a qué semanas se aplica el cambio */
+function ruOps(){
+  const w=ru.w, L=[['una',[w],'Solo semana '+w]], R=b=>W8.filter(x=>x>=w&&x<=b), T=a=>RUTINA.semanas(a).replace('s','S');
+  if(w<8) L.push(['todas',R(8),T(R(8))]); if(w<7) L.push(['sin',R(7),T(R(7))+', sin la descarga']);
+  return L;
+}
+const ruSel=()=>{const L=ruOps();return L.find(o=>o[0]===ru.sc)||L[0]};
+function ruDraw(id){const y=scrollY;render();scrollTo(0,y);const b=id&&document.querySelector(`[data-re="${id}"]`);if(b)b.focus({preventScroll:true})}
+function ruOpen(id){ru.ed=ru.ed===id?null:id;ru.pick='';ruDraw(id)}
+function ruView(w,d){ru.w=w;ru.d=d;ru.ed=null;ruDraw()}
+function ruMsg(t,undo){ruUndo=undo||null;$('#msg').innerHTML=`<span>${esc(t)}</span>${undo?'<button class="lnk" onclick="ruBack()">Deshacer</button>':''}`;clearTimeout(msgT);msgT=setTimeout(()=>{$('#msg').innerHTML='';ruUndo=null},12000)}
+/* todo cambio parte de lo último guardado, por si hay otro panel abierto */
+async function ruGo(op,txt){
+  if(ru.busy) return; const id=ru.ed, d=ru.d, sem=ruSel()[1], E=t=>{const e=$('#ruE');if(e)e.textContent=t};
+  ru.busy=true; E(''); document.querySelectorAll('.ed .btn').forEach(b=>b.disabled=true);
+  try{
+    const cur=await ruLoad(), rows=RUTINA.aplicar(d,sem,cur,op), undo=rows.map(r=>({...r,blocks:cur[r.week+'-'+r.day]||null})); RU=cur;
+    if(rows.length) await ruSave(rows);
+    ru.ed=null; ruDraw(id);
+    if(rows.length) ruMsg(`${txt} ${rows.length>1?'las':'la'} ${RUTINA.semanas(rows.map(r=>r.week))}. Los jugadores lo ven al abrir la app.`,undo); else ruMsg('Ya estaba así: no hubo cambios.');
+  }catch(e){ if(e.message!=='auth') E('No se guardó. '+ruFalla(e)) }
+  finally{ru.busy=false;document.querySelectorAll('.ed .btn').forEach(b=>b.disabled=false)}
+}
+async function ruBack(){
+  if(!ruUndo||ru.busy) return; const rows=ruUndo; ru.busy=true;
+  try{await ruSave(rows);ru.ed=null;ruDraw();ruMsg('Listo, quedó como estaba.')}catch(e){if(e.message!=='auth')ruMsg('No se pudo deshacer. '+ruFalla(e),rows)}
+  finally{ru.busy=false}
+}
+/* lee el formulario; si algo está mal lo explica y devuelve null */
+function ruVals(){
+  const E=(q,t)=>{$('#ruE').textContent=t;$(q).focus();return null}, [a,b]=RUTINA.LIM.s, [c,e]=RUTINA.LIM.rest, s=$('#rs').value.trim(), t=$('#rt').value.trim(), r=RUTINA.leerReps($('#rr').value);
+  if(!/^\d+$/.test(s)||+s<a||+s>b) return E('#rs',`Series: de ${a} a ${b}.`);
+  if(!r) return E('#rr','Reps: por ejemplo 8, 8-10, 20 s o 10 por lado.');
+  if(!/^\d+$/.test(t)||+t<c||+t>e) return E('#rt',`Descanso: de ${c} a ${e} segundos.`);
+  return {s:+s,...r,rest:+t};
+}
+/* campos del formulario que difieren de alguno de los ejercicios dados */
+function ruDif(v,...L){
+  const c={}, o=L.filter(Boolean); ['s','rest'].forEach(f=>{if(o.some(x=>x[f]!==v[f]))c[f]=v[f]});
+  if(o.some(x=>RUTINA.textoReps(x)!==RUTINA.textoReps(v))){c.r=v.r;c.per=v.per} return c;
+}
+function ruEdit(id){
+  const v=ruVals(); if(!v) return; const x=allItems(RUTINA.armar(ru.d,ru.w,RU[ru.w+'-'+ru.d])).find(y=>y.id===id), q=RUTINA.ref(id,ru.d,ru.w);
+  let c=ruDif(v,x,q); if(!q&&!Object.keys(c).length) c=v;
+  if(!Object.keys(c).length){$('#ruE').textContent='No cambiaste nada.';return}
+  ruGo({t:'editar',id,c},'Guardado en');
+}
+function ruDel(id){
+  if(allItems(RUTINA.armar(ru.d,ru.w,RU[ru.w+'-'+ru.d])).length<2){$('#ruE').textContent='La sesión tiene que tener al menos un ejercicio.';return}
+  ruGo({t:'quitar',id},'Quitado de');
+}
+function ruAdd(b){
+  const v=ruVals(); if(!v) return;
+  if(ru.pick!=='nuevo') return ruGo({t:'agregar',b,id:ru.pick,c:ruDif(v,RUTINA.ref(ru.pick,ru.d,ru.w))},'Agregado en');
+  const n=RUTINA.limpio($('#rn').value), k=n.toLowerCase();
+  if(n.length<2||allItems(RUTINA.armar(ru.d,ru.w,RU[ru.w+'-'+ru.d])).some(x=>x.n.toLowerCase()===k)){$('#ruE').textContent=n.length<2?'Escribí el nombre del ejercicio.':'Ese ejercicio ya está en la sesión.';$('#rn').focus();return}
+  ruGo({t:'agregar',b,id:'x'+Math.random().toString(36).slice(2,10).padEnd(6,'0'),c:{n,u:$('#ru').value,...v}},'Agregado en');
+}
+const ruF=x=>`<label>Series<input id="rs" type="number" inputmode="numeric" min="1" max="8" value="${x.s}"></label><label>Reps<input id="rr" autocomplete="off" value="${esc(RUTINA.textoReps(x))}"></label><label>Descanso (seg)<input id="rt" type="number" inputmode="numeric" min="0" max="600" step="any" value="${x.rest}"></label>`;
+const ruSc=()=>`<label class="w">Aplicar a<select onchange="ru.sc=this.value">${ruOps().map(o=>`<option value="${o[0]}" ${o[0]===ruSel()[0]?'selected':''}>${o[2]}</option>`).join('')}</select></label>`;
+/* si series o reps cambian de una semana a otra, se ven todas: aplicar un valor a varias semanas las iguala */
+function ruProg(id){
+  const L=W8.map(w=>({w,x:allItems(RUTINA.armar(ru.d,w,RU[w+'-'+ru.d])).find(y=>y.id===id)})).filter(o=>o.x);
+  return new Set(L.map(o=>ruTx(o.x))).size>1?`<p class="mut pr">${L.map(o=>`<span ${o.w===ru.w?'class="on"':''}>S${o.w} <b>${ruTx(o.x)}</b></span>`).join('')}</p>`:'';
+}
+function ruRow(e){
+  const {id,x,q,m}=e, on=ru.ed===id, T={mod:'Modificado',nuevo:'Agregado',fuera:'Quitado'}[m], B=(t,f,c)=>`<button type="button" class="btn ${c}" onclick="${f}">${t}</button>`, orig=(t,k)=>B(t,`ruGo({t:'original',id:'${id}'},'${k} en')`,'alt');
+  return `<div class="re ${m} ${on?'on':''}"><button data-re="${id}" aria-expanded="${on}" onclick="ruOpen('${id}')"><span class="nm"><b>${esc(x.n)}</b>${T?`<span class="pill ${m==='fuera'?'off':''}">${T}</span>`:''}${x.ss&&m!=='fuera'?` <small>Superserie ${x.ss}</small>`:''}</span><span class="q">${ruTx(x)} · descanso ${fmtRest(x.rest)}${m==='mod'?`<small>antes ${ruTx(q)} · descanso ${fmtRest(q.rest)}</small>`:''}</span></button>
+  ${on?`<form class="ed" novalidate onsubmit="${m==='fuera'?'':`ruEdit('${id}')`};return false">${m==='fuera'?'':ruProg(id)+ruF(x)}${ruSc()}${m==='fuera'?orig('Volver a poner','Repuesto'):`<button class="btn">Guardar</button>${m==='mod'?orig('Volver al original','Vuelve al original'):''}${B('Quitar',`ruDel('${id}')`,'danger')}`}<div class="err" id="ruE" role="alert"></div></form>`:''}</div>`;
+}
+function ruNew(b){
+  const id='+'+b; if(ru.ed!==id) return `<div class="ad"><button data-re="${id}" onclick="ruOpen('${id}')">+ Agregar ejercicio</button></div>`;
+  const k=ru.w+'-'+ru.d, x=ru.pick==='nuevo'?{s:3,r:'10',rest:90}:ru.pick?RUTINA.ref(ru.pick,ru.d,ru.w):null;
+  return `<div class="ad"><form class="ed" novalidate onsubmit="ruAdd(${b});return false"><label class="w">Ejercicio<select data-re="${id}" onchange="ru.pick=this.value;ruDraw('${id}')"><option value="">Elegí uno…</option><option value="nuevo" ${ru.pick==='nuevo'?'selected':''}>Escribir uno nuevo</option>${RUTINA.catalogo(ru.d,ru.w,RU[k]).map(y=>`<option value="${y.id}" ${ru.pick===y.id?'selected':''}>${esc(y.n)}</option>`).join('')}</select></label>
+  ${ru.pick==='nuevo'?'<label class="w">Nombre<input id="rn" class="w" maxlength="60" autocomplete="off"></label><label>Tipo<select id="ru"><option value="kg">Con peso</option><option value="rep">Sin peso</option></select></label>':''}${x?ruF(x)+ruSc()+'<button class="btn">Agregar</button>':''}<button type="button" class="btn alt" onclick="ruOpen('${id}')">Cancelar</button><div class="err" id="ruE" role="alert"></div></form></div>`;
+}
+function vRut(){
+  if(ruErr) return `<div class="card"><div class="pad err">${esc(ruErr)}</div></div>`;
+  ru.w=ru.w||refWeek(); const {w,d}=ru, k=w+'-'+d, s=RUTINA.armar(d,w,RU[k]), m=sessionMinutes(s), m0=sessionMinutes(build(d,w)), fin=team().filter(x=>x.S[k]).length;
+  return `<div class="row"><b>Semana</b><select aria-label="Semana" onchange="ruView(+this.value,${d})">${WK.map(q=>`<option value="${q.n}" ${q.n===w?'selected':''}>S${q.n} · ${q.name}${D3.some(y=>RU[q.n+'-'+y])?' · con cambios':''}</option>`).join('')}</select>
+  <div class="sg" role="group" aria-label="Día">${D3.map(y=>`<button aria-pressed="${y===d}" onclick="ruView(${w},${y})">${DN[y]}${RU[w+'-'+y]?'<i role="img" aria-label="con cambios"></i>':''}</button>`).join('')}</div>
+  <span class="mut">${DAYS[d].title} · ≈ ${m} min${m!==m0?` (original ${m0})`:''}</span></div>
+  ${fin?`<p class="mut" style="margin:12px 0 0">${pl(fin,'jugador ya terminó','jugadores ya terminaron')} esta sesión: ahí no cambia nada.</p>`:''}
+  ${RUTINA.ver(d,w,RU[k]).map((L,i)=>`<div class="card"><h3>${s.blocks[i].t}<span class="nt">${s.blocks[i].tag}</span></h3>${L.map(ruRow).join('')}${ruNew(i)}</div>`).join('')}`;
 }
 
 function vRoster(){

@@ -360,6 +360,7 @@ dialog::backdrop{background:rgba(10,35,66,.5)}
 
 <script src="config.js"></script>
 <script src="data.js"></script>
+<script src="rutina.js"></script>
 <script src="demos.js"></script>
 <script>
 const CFG=window.AZZ||{};
@@ -463,9 +464,9 @@ function setSync(k){
 }
 const syncText=()=>{const k=$('#sync').dataset.k;return k==='ok'?'Todo guardado en la nube':k==='off'?(isDirty()?'Sin conexión. Se sube al volver la señal':'Sin conexión'):k==='save'?'Guardando…':k==='pend'?'Pendiente de subir. Reintentando':'No se pudo guardar. Reintentando'};
 function retrySync(){ if(isDirty()){tries=0;doSync()} else {const el=$('#sync');el.classList.toggle('quiet')} }
-addEventListener('online',()=>{tries=0;doSync()});
+addEventListener('online',()=>{tries=0;doSync();pullRut()});
 addEventListener('offline',()=>setSync('off'));
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden){tickT();if(auth&&curWeek()!==lastWeek)render()} if(isDirty())doSync() });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){tickT();if(auth&&curWeek()!==lastWeek)render();pullRut()} if(isDirty())doSync() });
 
 /* ---------- INGRESO Y SALIDA ---------- */
 function viewLogin(msg){
@@ -497,7 +498,7 @@ async function login(){
     st.owner=r.name; tidy();
     auth={token:r.token,name:r.name}; localStorage.setItem(AUTHK,JSON.stringify(auth));
     persist(); ui={tab:'inicio'}; saveUI(); tog={}; curG=null;
-    render(); scrollTo(0,0); doSync();
+    render(); scrollTo(0,0); doSync(); pullRut();
   }catch(err){ back(err.server?'El servidor no responde. Probá de nuevo en un rato.':'Sin conexión. Para entrar la primera vez necesitás internet.'); }
 }
 function askLogout(){
@@ -523,6 +524,20 @@ async function logout(forced){
   if(!forced&&tok){try{await rpc('player_logout',{p_token:tok})}catch(e){}}
 }
 
+/* ---------- RUTINA: cambios que hizo el PF en el panel (ver rutina.js) ----------
+   Se pide al abrir la app y queda una copia en el celular para cuando no hay señal. */
+const RUTK='azz_rutina_v1';
+let RUT=load(RUTK,{}), rutF=null;
+const rutDe=(d,w)=>RUTINA.sesionDe(d,w,st,RUT);
+function pullRut(){
+  if(rutF||!CLOUD||!auth||!navigator.onLine) return;
+  rutF=rpc('player_rutina',{p_token:auth.token}).then(r=>{if(r&&Array.isArray(r.rows))setRut(Object.fromEntries(r.rows.map(x=>[x.week+'-'+x.day,x.blocks])))}).catch(()=>{}).finally(()=>{rutF=null});
+}
+function setRut(n){
+  if(JSON.stringify(n)===JSON.stringify(RUT)) return;
+  const a=document.activeElement; if(a&&a.tagName==='INPUT'){a.addEventListener('blur',()=>setTimeout(()=>setRut(n),0),{once:true});return} // no corta lo que está escribiendo
+  RUT=n; localStorage.setItem(RUTK,JSON.stringify(n)); if(auth) redraw();
+}
 /* ---------- PROGRAMA: semana, día y avance ---------- */
 const kgR=x=>Math.round(x/2.5)*2.5;
 const LIFTS={sq:'Sentadilla',bp:'Press de banca',hex:'Peso muerto con barra',pm:'Press militar'};
@@ -562,7 +577,7 @@ function touch(w,d){
 const exDone=(x,w,d)=>{let n=0;for(let i=0;i<x.s;i++)if((st.log[`${w}-${d}-${x.id}-${i}`]||{}).ok)n++;return n};
 function stats(w,d){
   let done=0,tot=0,vol=0;
-  allItems(build(d,w)).forEach(x=>{for(let i=0;i<x.s;i++){tot++;const L=st.log[`${w}-${d}-${x.id}-${i}`]||{};if(L.ok){done++;const kg=num(L.kg),rp=num(L.rep)||parseInt(x.r)||0;if(kg&&rp)vol+=kg*rp}}});
+  allItems(rutDe(d,w)).forEach(x=>{for(let i=0;i<x.s;i++){tot++;const L=st.log[`${w}-${d}-${x.id}-${i}`]||{};if(L.ok){done++;const kg=num(L.kg),rp=num(L.rep)||parseInt(x.r)||0;if(kg&&rp)vol+=kg*rp}}});
   return {done,tot,vol};
 }
 /* Qué toca hoy: lo que está en curso, la sesión del día o la próxima pendiente. */
@@ -623,7 +638,7 @@ function viewHome(){
 }
 function hero(){
   const p=plan(), {w,d,kind}=p, k=WK[w-1];
-  const facts=`≈ ${sessionMinutes(build(d,w))} min · Básicos ${k.pct} % · RIR ${k.rir}`;
+  const facts=`≈ ${sessionMinutes(rutDe(d,w))} min · Básicos ${k.pct} % · RIR ${k.rir}`;
   const box=(t,tag,ls,cta)=>`<section class="hero"><div class="hd"><h2>${t}</h2>${tag}</div>${ls.map(l=>`<p>${l}</p>`).join('')}${cta}</section>`;
   if(kind==='todo') return box(DAYS[d].title,'<span class="tag">Hoy</span>',[dayLine(w,d),facts],`<button class="btn" onclick="startToday()">Comenzar entrenamiento</button>`);
   if(kind==='act'){const s=stats(w,d);return box(DAYS[d].title,'<span class="tag">En curso</span>',[dayLine(w,d),`${s.done} de ${s.tot} series`],`<div class="bar"><i style="width:${s.done/s.tot*100}%"></i></div><button class="btn" onclick="openTrain(${w},${d})">Continuar entrenamiento</button>`)}
@@ -707,7 +722,9 @@ const noSessions=()=>`<section class="card empty">${ic('gym',30)}<b>Todavía no 
 /* carga más alta por semana de un ejercicio */
 function exSeries(){
   const nm={}, best={};
-  for(const d of [1,2,3]) for(const w of [8,1]) allItems(build(d,w)).forEach(x=>{if(x.u==='kg')nm[d+'-'+x.id]=x.n+(['curl1','curl3','tri1','tri3','lat1','lat2'].includes(x.id)?` (${DAYS[d].name.toLowerCase()})`:'')});
+  for(const d of [1,2,3]) for(let w=8;w;w--) allItems(rutDe(d,w)).forEach(x=>{if(x.u==='kg')nm[d+'-'+x.id]=x.n});
+  const rep=Object.entries(nm).filter(([k,n])=>Object.values(nm).filter(m=>m===n).length>1); // mismo ejercicio en dos días: se aclara cuál
+  rep.forEach(([k,n])=>nm[k]=`${n} (${DAYS[k[0]].name.toLowerCase()})`);
   Object.keys(st.log).forEach(k=>{const [w,d,id]=k.split('-'),L=st.log[k],kg=num(L.kg),key=d+'-'+id;if(!L.ok||!kg||!nm[key])return;(best[key]=best[key]||{})[w]=Math.max(kg,best[key][w]||0)});
   return Object.keys(nm).filter(k=>best[k]).map(k=>({k,n:nm[k],pts:Object.keys(best[k]).sort().map(w=>({k:'S'+w,full:'Semana '+w,v:best[k][w]}))}));
 }
@@ -727,7 +744,7 @@ function viewHist(){
 function detail(w,d){
   const s=saved(w,d); if(!s) return openTrain(w,d);
   const wl=WELL.filter(q=>s[q.f]);
-  const ex=allItems(build(d,w)).map(x=>{
+  const ex=allItems(rutDe(d,w)).map(x=>{
     const L=[...Array(x.s).keys()].map(i=>st.log[`${w}-${d}-${x.id}-${i}`]||{}).filter(l=>l.ok); if(!L.length)return '';
     const t=x.u==='kg'?L.map(l=>(l.kg?esc(l.kg)+' kg':'–')+' × '+esc(l.rep||x.r)).join(' · '):x.u==='bw'?L.map(l=>esc(l.rep||x.r)).join(' · ')+' reps':L.length+' × '+x.r;
     return `<div class="row"><span class="g"><b>${x.n}</b><small class="num">${t}</small></span><span class="v"><small>${L.length}/${x.s}</small></span></div>`}).join('');
@@ -811,7 +828,7 @@ const gDone=(g,w,d)=>g.xs.every(x=>exDone(x,w,d)===x.s);
 function view(){ if(!ui.w||!ui.d){const p=active()||plan();ui.w=p.w;ui.d=p.d} return [ui.w,ui.d] }
 function setView(w,d){tog={};curG=null;wellEdit=false;ui.w=w;ui.d=d;saveUI();redraw()}
 function viewTrain(){
-  const [w,d]=view(), sess=build(d,w), k=WK[w-1], gs=groups(sess), S=saved(w,d);
+  const [w,d]=view(), sess=rutDe(d,w), k=WK[w-1], gs=groups(sess), S=saved(w,d);
   if(!curG||!gs.some(g=>g.id===curG)) curG=(gs.find(g=>!gDone(g,w,d))||{}).id||null;
   let h=`<div class="pick"><select class="sel" aria-label="Semana" onchange="setView(+this.value,${d})">${WK.map(x=>`<option value="${x.n}" ${x.n===w?'selected':''}>Semana ${x.n}</option>`).join('')}</select>
    <div class="seg" role="group" aria-label="Día">${[1,2,3].map(x=>`<button aria-pressed="${x===d}" onclick="setView(${w},${x})">${DAYS[x].name.slice(0,3)}${saved(w,x)?ic('check',15):''}</button>`).join('')}</div></div>
@@ -891,10 +908,12 @@ function lg(el,n){
 }
 function tg(k,btn){
   const a=document.activeElement; if(a&&a.tagName==='INPUT') a.blur(); // confirma lo que se estaba escribiendo
-  const [w,d,id]=k.split('-').map((x,i)=>i<2?+x:x), L=st.log[k]=st.log[k]||{}, on=L.ok=!L.ok;
+  const [w,d,id]=k.split('-').map((x,i)=>i<2?+x:x), L=st.log[k]=st.log[k]||{}; RUTINA.recordar(st,d,w,id,RUT);
+  const n0=stats(w,d).tot, on=L.ok=!L.ok;
   touch(w,d); save(); buzz(12);
   btn.setAttribute('aria-pressed',on); btn.classList.toggle('pop',on); const row=btn.closest('.set'); if(row) row.classList.toggle('done',on);
-  const sess=build(d,w), gs=groups(sess), gi=gs.findIndex(g=>g.xs.some(x=>x.id===id)), g=gs[gi], x=g.xs.find(y=>y.id===id), n=exDone(x,w,d);
+  const sess=rutDe(d,w), gs=groups(sess), gi=gs.findIndex(g=>g.xs.some(x=>x.id===id)), g=gs[gi]; if(!g||stats(w,d).tot!==n0) return redraw(); // desmarcó algo que el PF ya había quitado
+  const x=g.xs.find(y=>y.id===id), n=exDone(x,w,d);
   $(`[data-c="${id}"]`).innerHTML=n===x.s?ic('check',15):n+'/'+x.s; btn.closest('.ex').classList.toggle('full',n===x.s);
   $('#tp').innerHTML=progHTML(w,d);
   if(on&&x.rest) startT(x.rest,x.n.replace(/ \(.*/,''));
@@ -911,11 +930,11 @@ function tg(k,btn){
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 function paintG(g,w,d){const e=$('#g-'+g.id);if(e){const h=groupHTML(g,w,d);if(e.outerHTML!==h)e.outerHTML=h}}
-function togEx(id,gid){const [w,d]=view(),g=groups(build(d,w)).find(x=>x.id===gid);tog[id]=!isOpen(g.xs.find(x=>x.id===id),g);paintG(g,w,d)}
+function togEx(id,gid){const [w,d]=view(),g=groups(rutDe(d,w)).find(x=>x.id===gid);tog[id]=!isOpen(g.xs.find(x=>x.id===id),g);paintG(g,w,d)}
 /* si el temporizador quedó arriba de la próxima serie, corre la pantalla */
 function clear(el){ if(!el||!el.getBoundingClientRect)return; const o=el.getBoundingClientRect().bottom-($('#timer').getBoundingClientRect().top-8); if(T&&o>0) scrollBy({top:o,behavior:calm()?'auto':'smooth'}) }
 function openDemo(id){
-  const src=demoSrc(id), [w,d]=view(), x=allItems(build(d,w)).find(y=>y.id===id); if(!src||!x) return;
+  const src=demoSrc(id), [w,d]=view(), x=allItems(rutDe(d,w)).find(y=>y.id===id); if(!src||!x) return;
   openSheet(x.n,`<div class="gif" id="gif"><span class="mut">Cargando…</span></div>${x.note?`<p>${x.note}</p>`:''}<p class="mut" style="margin-top:10px">${DEMOS_CREDITO}</p>`);
   const im=new Image(); im.alt='Demostración animada: '+x.n; im.decoding='async';
   im.onload=()=>{const g=$('#gif');if(g)g.replaceChildren(im)};
@@ -928,7 +947,7 @@ const RPE=['Reposo','Muy fácil','Muy fácil','Moderado','Moderado','Exigente','
 const rc=n=>'c'+Math.ceil(n/2);
 function openFinish(){
   const [w,d]=view(), v=wellOf(w,d), s=stats(w,d), a=st.act, el=a&&a.w===w&&a.d===d?Math.round((Date.now()-a.t)/6e4):0;
-  const real=el>=20&&el<=240, min=v.min||(real?el:sessionMinutes(build(d,w)));
+  const real=el>=20&&el<=240, min=v.min||(real?el:sessionMinutes(rutDe(d,w)));
   openSheet(saved(w,d)?'Actualizar sesión':'Finalizar entrenamiento',`<p class="mut">${DAYS[d].name} · Semana ${w} · ${s.done} de ${s.tot} series</p>
    ${wellDone(w,d)?'':`<div class="msg" style="margin-top:12px">${ic('heart')}<span>Falta tu registro de bienestar. <button class="lnk" style="min-height:0;padding:0" onclick="closeSheet();$('#well')?.scrollIntoView({block:'center'})">Completarlo</button></span></div>`}
    <div class="sc" role="group" aria-label="Esfuerzo percibido"><div class="q">¿Qué tan exigente fue el entrenamiento?</div><div class="bs r11">${RPE.map((t,i)=>`<button class="${rc(i)}" aria-pressed="${v.rpe===i}" aria-label="${i}, ${t}" onclick="setRpe(${i},this)">${i}</button>`).join('')}</div><div class="ends"><span id="rpet" style="font-size:14.5px;font-weight:650;color:var(--ink)">${v.rpe!=null?v.rpe+' · '+RPE[v.rpe]:'0 reposo, 10 máximo'}</span></div></div>
@@ -943,9 +962,9 @@ async function finish(b){
   if(v.rpe==null){er.textContent='Elegí el esfuerzo de la sesión, de 0 a 10.';return}
   if(!/^\d+$/.test(raw)||min<1||min>300){er.textContent='Revisá la duración: de 1 a 300 minutos.';return}
   b.disabled=true;
-  const s=stats(w,d), old=saved(w,d); v.min=min;
+  const s=stats(w,d), old=saved(w,d), rut=RUTINA.limpiar(d,w,RUTINA.entradas(rutDe(d,w))); v.min=min;
   st.sess=st.sess.filter(x=>x!==old); // una sola sesión por semana y día: volver a guardar actualiza, no duplica
-  st.sess.push({week:w,day:d,date:old?old.date:new Date().toLocaleDateString('es-AR'),rpe:v.rpe,min,srpe:v.rpe*min,done:s.done,tot:s.tot,vol:s.vol,sue:v.sue,dol:v.dol,fat:v.fat,art:v.art});
+  st.sess.push({week:w,day:d,date:old?old.date:new Date().toLocaleDateString('es-AR'),rpe:v.rpe,min,srpe:v.rpe*min,done:s.done,tot:s.tot,vol:s.vol,sue:v.sue,dol:v.dol,fat:v.fat,art:v.art,...(rut?{rut}:{})}); // rut: la rutina con la que se hizo, si no era la original
   if(st.act&&st.act.w===w&&st.act.d===d) delete st.act;
   endT(); save(); sendFinal();
 }
@@ -1057,7 +1076,7 @@ $('#tx').innerHTML=ic('x',21);
 tidy();
 if(active()&&ui.tab==='entrenar'){ui.w=st.act.w;ui.d=st.act.d}else{ui.tab='inicio';ui.w=ui.d=null} // si cerró la app entrenando, vuelve adonde estaba
 if(T&&T.p==null&&Date.now()-T.end>6000) setT(null);
-render(); tickT(); doSync();
+render(); tickT(); doSync(); pullRut();
 let rw=innerWidth; addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;if(ui.tab==='progreso'&&auth)redraw()}});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
 </script>
