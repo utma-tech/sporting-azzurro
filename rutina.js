@@ -161,7 +161,7 @@ const RUTINA = (() => {
       const b0 = orden.findIndex(b => b.includes(id)), e = ej[id];
       const x = b0 >= 0 ? suelto(allItems(o).find(y => y.id === id)) : e && item({ ...e, id }, ref(id, day, w));
       if (x && b0 >= 0) poner(bs[b0].items, { ...x, s: h[id] }, orden[b0]);
-      else if (x) (bs[e.b] || bs[bs.length - 1]).items.push({ ...x, s: h[id] });
+      else if (x) ((Number.isInteger(e.b) && bs[e.b]) || bs[bs.length - 1]).items.push({ ...x, s: h[id] });
     }
     return { ...s, blocks: bs.filter(b => b.items.length) };
   }

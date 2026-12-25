@@ -503,7 +503,7 @@ async function login(){
 }
 function askLogout(){
   const a=active(), d=isDirty();
-  const warn=a?`<div class="msg">${ic('alert')}<span>Tenés un entrenamiento sin finalizar (${DAYS[a.d].name}, semana ${a.w}). Las series quedan guardadas, pero la sesión todavía no figura en tu historial.</span></div>`:'';
+  const warn=a?`<div class="msg">${ic('alert')}<span>Tenés un entrenamiento sin finalizar (${DAYS[a.d].name}, semana ${esc(a.w)}). Las series quedan guardadas, pero la sesión todavía no figura en tu historial.</span></div>`:'';
   const pend=d?`<div class="msg r" id="lpend">${ic('alert')}<span>Hay datos que todavía no se subieron a la nube. Si salís ahora se pierden.</span></div>`:'';
   openSheet('¿Cerrar sesión?',`<div class="stack"><p class="mut">Para volver a entrar vas a necesitar tu PIN.</p>${warn}${pend}
     <button class="btn bad" onclick="doLogout(this)">${d?'Subir datos y cerrar sesión':'Cerrar sesión'}</button><button class="btn alt" onclick="closeSheet()">Cancelar</button></div>`);
@@ -591,11 +591,19 @@ function plan(){
   if(n) return {w,d:n,kind:'rest',dow};
   return w<8?{w:w+1,d:1,kind:'rest',dow}:{w,d:3,kind:'fin'};
 }
-/* Datos viejos o incompletos que harían fallar gráficos o la subida */
+/* Datos viejos o incompletos que harían fallar gráficos o la subida. También descarta lo que la app nunca genera:
+   el estado viene de la nube y se dibuja como HTML, así que solo pueden pasar números y claves con el formato propio. */
 function tidy(){
   for(const k of ['log','max','warm','well']) if(!st[k]||typeof st[k]!=='object') st[k]={};
   if(!Array.isArray(st.sess)) st.sess=[];
   delete st.tab;
+  const entre=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
+  for(const k in st.well){const v=st.well[k]; if(v&&typeof v==='object') for(const [f,a,b] of [['sue',1,5],['dol',1,5],['fat',1,5],['art',1,5],['rpe',0,10],['min',1,300]]) if(v[f]!=null&&!entre(v[f],a,b)) delete v[f]}
+  for(const k in st.max) if(!Number.isFinite(st.max[k])) delete st.max[k];
+  for(const k in st.maxh||{}) st.maxh[k]=Array.isArray(st.maxh[k])?st.maxh[k].filter(x=>x&&Number.isFinite(x.kg)&&fromIso(x.t)):[];
+  for(const k in st.log) if(!/^[1-8]-[1-3]-[a-z0-9_]+-\d{1,2}$/.test(k)) delete st.log[k];
+  if(!entre(st.week,1,8)) st.week=1;
+  if(st.act&&!(entre(st.act.w,1,8)&&entre(st.act.d,1,3))) delete st.act;
   st.sess.forEach(s=>{ const m=Math.round(num(s.min)||0); if(m!==s.min){s.min=m;s.srpe=(s.rpe||0)*m} if(!isFinite(s.vol)||s.vol===null) s.vol=stats(s.week,s.day).vol; });
 }
 
@@ -704,7 +712,7 @@ function line(pts,lab){
   const W=Math.min(innerWidth,560)-24-28, H=176, top=34, bot=26, L=26, R=26, vs=pts.map(p=>p.v), lo=Math.min(...vs), hi=Math.max(...vs), sp=(hi-lo)||hi*.1||1;
   const X=i=>L+(W-L-R)*(pts.length>1?i/(pts.length-1):.5), Y=v=>H-bot-8-(v-lo)/sp*(H-top-bot-16), step=(W-L-R)/Math.max(1,pts.length-1), hit=Math.min(56,step);
   return `<div class="line" role="group" aria-label="${lab}" style="width:${W}px"><svg width="${W}" height="${H}" aria-hidden="true"><line x1="0" x2="${W}" y1="${H-bot}" y2="${H-bot}" stroke="#C9D4E0"/><polyline points="${pts.map((p,i)=>X(i)+','+Y(p.v)).join(' ')}" fill="none" stroke="#0B78B8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
-  ${pts.map((p,i)=>`<button class="pt" style="left:${X(i)-hit/2}px;width:${hit}px" aria-pressed="${i===pts.length-1}" aria-label="${p.full}: ${kgf(p.v)} kg" onclick="pick(this)"><i style="top:${Y(p.v)}px"></i><span class="tip" style="top:${Y(p.v)-38}px">${kgf(p.v)} kg</span><em>${p.k}</em></button>`).join('')}</div>`;
+  ${pts.map((p,i)=>`<button class="pt" style="left:${X(i)-hit/2}px;width:${hit}px" aria-pressed="${i===pts.length-1}" aria-label="${esc(p.full)}: ${esc(kgf(p.v))} kg" onclick="pick(this)"><i style="top:${Y(p.v)}px"></i><span class="tip" style="top:${Y(p.v)-38}px">${esc(kgf(p.v))} kg</span><em>${esc(p.k)}</em></button>`).join('')}</div>`;
 }
 
 /* ---------- PROGRESO ---------- */
@@ -732,7 +740,7 @@ function setEx(k){ui.ex=k;saveUI();redraw()}
 function exCard(){
   const L=exSeries(); if(!L.length) return '';
   const e=L.find(x=>x.k===ui.ex)||L.slice().sort((a,b)=>b.pts.length-a.pts.length)[0];
-  return `<section class="card"><h2>Evolución de cargas</h2><p class="mut" style="margin:2px 0 10px">Peso más alto usado cada semana</p><select class="sel" style="width:100%" aria-label="Ejercicio" onchange="setEx(this.value)">${L.map(x=>`<option value="${x.k}" ${x.k===e.k?'selected':''}>${x.n}</option>`).join('')}</select>${e.pts.length>1?line(e.pts,e.n):`<div class="empty"><b>${kgf(e.pts[0].v)} kg en la semana ${e.pts[0].k.slice(1)}</b><span>La evolución se ve a partir de dos semanas con registro.</span></div>`}</section>`;
+  return `<section class="card"><h2>Evolución de cargas</h2><p class="mut" style="margin:2px 0 10px">Peso más alto usado cada semana</p><select class="sel" style="width:100%" aria-label="Ejercicio" onchange="setEx(this.value)">${L.map(x=>`<option value="${x.k}" ${x.k===e.k?'selected':''}>${x.n}</option>`).join('')}</select>${e.pts.length>1?line(e.pts,e.n):`<div class="empty"><b>${kgf(e.pts[0].v)} kg en la semana ${esc(e.pts[0].k.slice(1))}</b><span>La evolución se ve a partir de dos semanas con registro.</span></div>`}</section>`;
 }
 function viewHist(){
   const open=[]; for(let w=1;w<=8;w++) if(hasLog(w)) for(let d=1;d<=3;d++){ if(saved(w,d))continue; const s=stats(w,d); if(s.done)open.push({w,d,s}) }
@@ -760,7 +768,7 @@ function viewMax(){
   const w=curWeek(), k=WK[w-1], rng=(m,p)=>{const [a,b]=p.replaceAll(',','.').split('–').map(parseFloat);return b?kgf(kgR(m*a/100))+'–'+kgf(kgR(m*b/100)):kgf(kgR(m*a/100))};
   return Object.entries(LIFTS).map(([id,nm])=>{
     const m=st.max[id], h=((st.maxh||{})[id]||[]);
-    return `<section class="card"><div class="hd"><div><h2>${nm}</h2><p class="mut">${m?'Máximo estimado':'Sin estimar todavía'}</p></div>${m?`<b style="font-size:24px;color:var(--navy)">${kgf(m)} <small style="font-size:14px;color:var(--mut)">kg</small></b>`:`<button class="btn alt sm" onclick="openEst('${id}')">Estimar</button>`}</div>
+    return `<section class="card"><div class="hd"><div><h2>${nm}</h2><p class="mut">${m?'Máximo estimado':'Sin estimar todavía'}</p></div>${m?`<b style="font-size:24px;color:var(--navy)">${esc(kgf(m))} <small style="font-size:14px;color:var(--mut)">kg</small></b>`:`<button class="btn alt sm" onclick="openEst('${id}')">Estimar</button>`}</div>
     ${m?`<p style="margin-top:8px">Esta semana (${k.pct} %): <b>${rng(m,k.pct)} kg</b></p>${h.length>1?line(h.slice(-6).map(x=>{const d=fromIso(x.t);return{k:d.getDate()+'/'+(d.getMonth()+1),full:d.toLocaleDateString('es-AR'),v:x.kg}}),'Máximo estimado de '+nm):''}`:''}
     ${m?`<div class="hd" style="margin:6px 0 -8px;align-items:flex-start"><details style="flex:1"><summary>Cargas de referencia ${ic('down',16)}</summary><table>${[['60','Aproximación'],['70','Hipertrofia'],['80','Fuerza'],['85','Fuerza alta']].map(([p,l])=>`<tr><td>${l}</td><td>${p} %</td><td><b>${rng(m,p)} kg</b></td></tr>`).join('')}</table></details><button class="lnk" onclick="openEst('${id}')">Actualizar</button></div>`:''}</section>`}).join('');
 }
@@ -815,7 +823,7 @@ function viewWell(){
   const past=Object.keys(st.well).map(k=>/^w(\d)d(\d)$/.exec(k)).filter(m=>m&&WELL.some(q=>st.well[m[0]][q.f])).map(m=>({w:+m[1],d:+m[2],v:st.well[m[0]]})).sort((a,b)=>b.w-a.w||b.d-a.d);
   return ['Bienestar',ask?dayLine(p.w,p.d):'Se registra antes de cada entrenamiento',
    (ask?wellCard(p.w,p.d):`<section class="card empty">${ic('heart',28)}<b>Hoy no hay registro</b><span>${p.kind==='fin'?'Completaste el programa.':`El próximo es antes de la sesión del ${DAYS[p.d].name.toLowerCase()}.`}</span></section>`)+
-   (past.length?`<section class="card"><h2>Tus registros</h2><table class="wt" style="margin-top:6px"><tr><th>Sesión</th>${WELL.map(q=>`<th>${q.s}</th>`).join('')}</tr>${past.map(r=>`<tr><td>S${r.w} · ${DAYS[r.d].name.slice(0,3)}</td>${WELL.map(q=>`<td>${r.v[q.f]?`<i class="pl ${wc(q,r.v[q.f])}" title="${q.w[r.v[q.f]-1]}">${r.v[q.f]}</i>`:'<i class="pl no">–</i>'}</td>`).join('')}</tr>`).join('')}</table><p class="mut" style="margin-top:8px">En sueño, 5 es lo mejor. En dolor, fatiga y articular, 1 es lo mejor.</p></section>`:'')];
+   (past.length?`<section class="card"><h2>Tus registros</h2><table class="wt" style="margin-top:6px"><tr><th>Sesión</th>${WELL.map(q=>`<th>${q.s}</th>`).join('')}</tr>${past.map(r=>`<tr><td>S${r.w} · ${DAYS[r.d].name.slice(0,3)}</td>${WELL.map(q=>`<td>${r.v[q.f]?`<i class="pl ${esc(wc(q,r.v[q.f]))}" title="${esc(q.w[r.v[q.f]-1])}">${esc(r.v[q.f])}</i>`:'<i class="pl no">–</i>'}</td>`).join('')}</tr>`).join('')}</table><p class="mut" style="margin-top:8px">En sueño, 5 es lo mejor. En dolor, fatiga y articular, 1 es lo mejor.</p></section>`:'')];
 }
 
 /* ---------- ENTRENAR ---------- */
@@ -950,8 +958,8 @@ function openFinish(){
   const real=el>=20&&el<=240, min=v.min||(real?el:sessionMinutes(rutDe(d,w)));
   openSheet(saved(w,d)?'Actualizar sesión':'Finalizar entrenamiento',`<p class="mut">${DAYS[d].name} · Semana ${w} · ${s.done} de ${s.tot} series</p>
    ${wellDone(w,d)?'':`<div class="msg" style="margin-top:12px">${ic('heart')}<span>Falta tu registro de bienestar. <button class="lnk" style="min-height:0;padding:0" onclick="closeSheet();$('#well')?.scrollIntoView({block:'center'})">Completarlo</button></span></div>`}
-   <div class="sc" role="group" aria-label="Esfuerzo percibido"><div class="q">¿Qué tan exigente fue el entrenamiento?</div><div class="bs r11">${RPE.map((t,i)=>`<button class="${rc(i)}" aria-pressed="${v.rpe===i}" aria-label="${i}, ${t}" onclick="setRpe(${i},this)">${i}</button>`).join('')}</div><div class="ends"><span id="rpet" style="font-size:14.5px;font-weight:650;color:var(--ink)">${v.rpe!=null?v.rpe+' · '+RPE[v.rpe]:'0 reposo, 10 máximo'}</span></div></div>
-   <div class="hd" style="margin-top:18px"><label for="fmin" style="font-weight:650">Duración (min)<small class="mut" style="display:block;font-weight:400">${v.min?'':real?'Desde que empezaste':'Estimada por el programa'}</small></label><div class="dur"><button onclick="stepMin(-5)" aria-label="5 minutos menos">−5</button><input id="fmin" class="in1" inputmode="numeric" value="${min}" onfocus="this.select()"><button onclick="stepMin(5)" aria-label="5 minutos más">+5</button></div></div>
+   <div class="sc" role="group" aria-label="Esfuerzo percibido"><div class="q">¿Qué tan exigente fue el entrenamiento?</div><div class="bs r11">${RPE.map((t,i)=>`<button class="${rc(i)}" aria-pressed="${v.rpe===i}" aria-label="${i}, ${t}" onclick="setRpe(${i},this)">${i}</button>`).join('')}</div><div class="ends"><span id="rpet" style="font-size:14.5px;font-weight:650;color:var(--ink)">${v.rpe!=null?esc(v.rpe+' · '+RPE[v.rpe]):'0 reposo, 10 máximo'}</span></div></div>
+   <div class="hd" style="margin-top:18px"><label for="fmin" style="font-weight:650">Duración (min)<small class="mut" style="display:block;font-weight:400">${v.min?'':real?'Desde que empezaste':'Estimada por el programa'}</small></label><div class="dur"><button onclick="stepMin(-5)" aria-label="5 minutos menos">−5</button><input id="fmin" class="in1" inputmode="numeric" value="${esc(min)}" onfocus="this.select()"><button onclick="stepMin(5)" aria-label="5 minutos más">+5</button></div></div>
    <div class="err" id="ferr" role="alert" style="margin-top:12px"></div><button class="btn" style="margin-top:16px" onclick="finish(this)">Terminar y guardar</button>`);
 }
 function setRpe(n,b){const [w,d]=view(),k=wkKey(w,d);st.well[k]=st.well[k]||{};st.well[k].rpe=n;save();pick(b);$('#rpet').textContent=n+' · '+RPE[n];$('#ferr').textContent='';buzz(8)}

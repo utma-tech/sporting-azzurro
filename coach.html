@@ -165,7 +165,7 @@ async function token(){
 async function api(path,opt={}){
   const r=await fetch(`${AZZ.url}/rest/v1/${path}`,Object.assign({},opt,{headers:Object.assign({apikey:AZZ.key,Authorization:'Bearer '+await token(),'Content-Type':'application/json'},opt.headers||{})}));
   if(r.status===401){signOut();throw new Error('auth')}
-  const t=await r.text(); const j=t?JSON.parse(t):null;
+  const t=await r.text(); const j=t?JSON.parse(t,(k,v)=>k==='toString'||k==='valueOf'?undefined:v):null; // esas claves en los datos de un jugador romperían su ficha
   if(!r.ok) throw new Error((j&&j.message)||('HTTP '+r.status));
   return j;
 }
@@ -237,18 +237,23 @@ const okKg=v=>{v=num(v);return v>0&&v<=500?v:null}; // mismo tope que usa la app
 function index(){
   X=new Map();
   for(const p of DB.players){
-    const row=DB.states.find(x=>x.player_id===p.id), st=obj(row&&row.state), log=obj(st.log), well=obj(st.well), S={}, R={}, N={};
-    DB.sessions.forEach(s=>{if(s.player_id===p.id)S[s.week+'-'+s.day]=s});
-    KEYS.forEach(k=>{
-      const [w,d]=k.split('-').map(Number), s=S[k], b=obj(well[`w${w}d${d}`]);
-      N[k]=s?0:sum(planOf(st,w,d),x=>{let n=0;for(let i=0;i<x.s;i++)if(obj(log[`${k}-${x.id}-${i}`]).ok)n++;return n});
-      const r={w,d,s,sue:lv(s&&s.sleep)??lv(b.sue),dol:lv(s&&s.soreness)??lv(b.dol),fat:lv(s&&s.fatigue)??lv(b.fat),art:lv(s&&s.joint)??lv(b.art)};
-      if(s||F4.some(f=>r[f]!=null)) R[k]=r;
-    });
-    const x={p,st,log,S,R,N,recs:Object.values(R).sort((a,b)=>a.w-b.w||a.d-b.d)};
-    x.any=x.recs.length>0||Object.values(N).some(n=>n>0);
-    x.cal=cal(x); X.set(p.id,x);
+    const row=DB.states.find(x=>x.player_id===p.id);
+    try{X.set(p.id,unir(p,row))}
+    catch(e){ if(!row) throw e; row.state={}; row.roto=true; X.set(p.id,unir(p,row)) } // sus datos no se pueden leer: quedan sus sesiones finalizadas y el resto del plantel se ve igual
   }
+}
+function unir(p,row){
+  const st=obj(row&&row.state), log=obj(st.log), well=obj(st.well), S={}, R={}, N={};
+  DB.sessions.forEach(s=>{if(s.player_id===p.id)S[s.week+'-'+s.day]=s});
+  KEYS.forEach(k=>{
+    const [w,d]=k.split('-').map(Number), s=S[k], b=obj(well[`w${w}d${d}`]);
+    N[k]=s?0:sum(planOf(st,w,d),x=>{let n=0;for(let i=0;i<x.s;i++)if(obj(log[`${k}-${x.id}-${i}`]).ok)n++;return n});
+    const r={w,d,s,sue:lv(s&&s.sleep)??lv(b.sue),dol:lv(s&&s.soreness)??lv(b.dol),fat:lv(s&&s.fatigue)??lv(b.fat),art:lv(s&&s.joint)??lv(b.art)};
+    if(s||F4.some(f=>r[f]!=null)) R[k]=r;
+  });
+  const x={p,st,log,S,R,N,recs:Object.values(R).sort((a,b)=>a.w-b.w||a.d-b.d)};
+  x.any=x.recs.length>0||Object.values(N).some(n=>n>0);
+  x.cal=cal(x); return x;
 }
 /* Semana en que va el jugador. Con fecha de inicio en config.js manda el calendario;
    sin fecha se usa la misma cuenta que hace la app en el celular del jugador (curWeek). */
@@ -369,9 +374,13 @@ function render(){
     <label>Contraseña</label><input id="pw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')signIn()">
     <div class="err" id="lerr"></div><button class="btn" style="width:100%" onclick="signIn()">Entrar</button></div></div>`;return}
   $('#nav').innerHTML=TABS.map(([k,t,d])=>`<button ${tab===k?'class="on" aria-current="page"':''} onclick="tab='${k}';render()"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>${t}</button>`).join('');
-  $('#view').innerHTML=tab==='semana'?vWeek():tab==='jugador'?vPlayer():tab==='rutina'?vRut():vRoster(); hideTip(); paint();
+  $('#view').innerHTML=aviso()+(tab==='semana'?vWeek():tab==='jugador'?vPlayer():tab==='rutina'?vRut():vRoster()); hideTip(); paint();
 }
 
+function aviso(){
+  const n=DB.players.filter(p=>DB.states.some(s=>s.player_id===p.id&&s.roto)).map(p=>p.name);
+  return n.length?`<div class="card"><div class="pad err">No se pudieron leer los datos guardados de ${esc(n.join(', '))}. Solo se muestran sus sesiones finalizadas.</div></div>`:'';
+}
 function vWeek(){
   const act=DB.players.filter(p=>p.active);
   const on=new Set(act.map(p=>p.id)), wk=DB.sessions.filter(s=>s.week===week&&on.has(s.player_id)), tl=teamLoad(week); // solo jugadores activos, igual que el gráfico
@@ -528,8 +537,8 @@ function vRut(){
 
 function vRoster(){
   let h=`<div class="card"><h3>Agregar jugador o cambiar PIN</h3><div class="pad"><div class="row">
-  <input id="nn" placeholder="Nombre y apellido" style="min-width:240px"><input id="np" placeholder="PIN (4 a 6 números)" inputmode="numeric" maxlength="6" style="width:190px">
-  <button class="btn" onclick="upsert()">Guardar</button><button class="btn alt" onclick="$('#np').value=String(Math.floor(1000+Math.random()*9000))">PIN al azar</button></div>
+  <input id="nn" placeholder="Nombre y apellido" style="min-width:240px"><input id="np" placeholder="PIN (6 números)" inputmode="numeric" maxlength="6" style="width:190px">
+  <button class="btn" onclick="upsert()">Guardar</button><button class="btn alt" onclick="$('#np').value=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000)">PIN al azar</button></div>
   <div class="err" id="rerr"></div><p class="mut">El jugador entra escribiendo su nombre tal cual figura acá (no importan mayúsculas) y el PIN. Si guardás un nombre que ya existe, se le cambia el PIN y se cierra su sesión en el celular; sus datos no se pierden.</p></div></div>`;
   h+=`<div class="card"><h3>Plantel (${DB.players.length})</h3><div class="tw"><table><tr><th>Jugador</th><th>Estado</th><th class="n">Sesiones</th><th>Último guardado</th><th>Acceso</th><th></th></tr>${DB.players.map(p=>{
     const stt=DB.states.find(x=>x.player_id===p.id), n=DB.sessions.filter(s=>s.player_id===p.id).length;
@@ -555,7 +564,8 @@ function csv(){
   const cols=['jugador','semana','dia','fecha','rpe','minutos','srpe','series_hechas','series_totales','kg_movidos','sueno','dolor','fatiga','articular'];
   const rows=DB.sessions.slice().sort((a,b)=>name(a.player_id).localeCompare(name(b.player_id))||a.week-b.week||a.day-b.day)
     .map(s=>[name(s.player_id),s.week,DN[s.day],s.session_date,s.rpe,s.minutes,s.srpe,s.sets_done,s.sets_total,s.volume_kg,s.sleep,s.soreness,s.fatigue,s.joint]);
-  const q=v=>{v=String(v??'');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  // un texto que empieza como fórmula lleva un apóstrofo adelante, para que la planilla no la ejecute
+  const q=v=>{const txt=typeof v==='string';v=String(v??'');if(txt&&/^[=+\-@\t\r]/.test(v))v="'"+v;return /[;,"\t\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const txt='\ufeff'+[cols,...rows].map(r=>r.map(q).join(';')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));a.download=`azzurro-sesiones-${new Date().toISOString().slice(0,10)}.csv`;a.click();
 }
