@@ -165,7 +165,7 @@ async function token(){
 async function api(path,opt={}){
   const r=await fetch(`${AZZ.url}/rest/v1/${path}`,Object.assign({},opt,{headers:Object.assign({apikey:AZZ.key,Authorization:'Bearer '+await token(),'Content-Type':'application/json'},opt.headers||{})}));
   if(r.status===401){signOut();throw new Error('auth')}
-  const t=await r.text(); const j=t?JSON.parse(t,(k,v)=>k==='toString'||k==='valueOf'?undefined:v):null; // esas claves en los datos de un jugador romperían su ficha
+  const t=await r.text(); const j=t?JSON.parse(t):null;
   if(!r.ok) throw new Error((j&&j.message)||('HTTP '+r.status));
   return j;
 }
@@ -238,9 +238,15 @@ function index(){
   X=new Map();
   for(const p of DB.players){
     const row=DB.states.find(x=>x.player_id===p.id);
-    try{X.set(p.id,unir(p,row))}
+    try{if(row) limpiar(row.state); X.set(p.id,unir(p,row))}
     catch(e){ if(!row) throw e; row.state={}; row.roto=true; X.set(p.id,unir(p,row)) } // sus datos no se pueden leer: quedan sus sesiones finalizadas y el resto del plantel se ve igual
   }
+}
+/* El estado lo manda el celular del jugador: saca claves que romperían su ficha y corta si está más anidado de lo que la app genera */
+function limpiar(v,n=0){
+  if(!v||typeof v!=='object') return;
+  if(n>20) throw new Error('datos dañados');
+  for(const k of Object.keys(v)){if(k==='toString'||k==='valueOf') delete v[k]; else limpiar(v[k],n+1)}
 }
 function unir(p,row){
   const st=obj(row&&row.state), log=obj(st.log), well=obj(st.well), S={}, R={}, N={};
