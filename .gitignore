@@ -1,8 +1,14 @@
-# Solo se publica la app; lo demás queda local
+node_modules/
 dist/
-supabase/
-build.js
+publicar/
 .claude/
-icons/escudo-original.png
-*.bak*
 .impeccable/
+docs/
+pruebas/
+supabase/
+herramientas/
+contenido/
+package*.json
+tsconfig.json
+*.sql
+*.bak*

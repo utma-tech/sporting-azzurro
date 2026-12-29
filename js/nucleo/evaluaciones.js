@@ -1,0 +1,22 @@
+// Evaluaciones físicas del documento técnico (sección 10). Mismo protocolo en la semana 1 y en la 8, para poder comparar.
+import { diferencia } from './carga.js';
+/** @typedef {{k:string,n:string,u:string,min:number,max:number,mejor:1|-1|0,como:string}} Prueba */
+/** @type {[string,Prueba[]][]} */
+export const PRUEBAS = [
+  ['Composición y perímetros', [
+    { k: 'peso', n: 'Peso corporal', u: 'kg', min: 30, max: 200, mejor: 0, como: 'En ayunas o 2 horas después de comer, con ropa liviana y la misma balanza.' }, { k: 'brazo_rel', n: 'Brazo relajado', u: 'cm', min: 15, max: 60, mejor: 0, como: 'Dos mediciones y se anota el promedio.' }, { k: 'brazo_con', n: 'Brazo contraído', u: 'cm', min: 15, max: 65, mejor: 0, como: 'En el punto más alto del bíceps.' },
+    { k: 'pecho', n: 'Pecho', u: 'cm', min: 60, max: 160, mejor: 0, como: 'A la altura de las tetillas, al final de una espiración normal.' }, { k: 'cintura', n: 'Cintura', u: 'cm', min: 50, max: 160, mejor: 0, como: 'En el punto más angosto.' }, { k: 'muslo', n: 'Muslo medio', u: 'cm', min: 30, max: 90, mejor: 0, como: 'A mitad de camino entre la ingle y la rótula.' }, { k: 'gemelo', n: 'Pantorrilla', u: 'cm', min: 20, max: 60, mejor: 0, como: 'En el perímetro máximo.' },
+    { k: 'grasa', n: 'Porcentaje de grasa', u: '%', min: 3, max: 50, mejor: 0, como: 'Solo con un método estandarizado, siempre el mismo.' }, { k: 'magra', n: 'Masa magra', u: 'kg', min: 25, max: 130, mejor: 1, como: 'Solo con un método estandarizado, siempre el mismo.' }]],
+  ['Fuerza', [
+    { k: 'rm_sq', n: 'Sentadilla, máximo estimado', u: 'kg', min: 10, max: 400, mejor: 1, como: 'Serie de 3 a 6 repeticiones con RIR 1 a 2 y técnica pareja. Sin máximo real.' }, { k: 'rm_bp', n: 'Press de banca, máximo estimado', u: 'kg', min: 10, max: 300, mejor: 1, como: 'Serie de 3 a 6 repeticiones con RIR 1 a 2 y técnica pareja. Sin máximo real.' }, { k: 'rm_pm', n: 'Peso muerto, máximo estimado', u: 'kg', min: 10, max: 400, mejor: 1, como: 'Serie de 3 a 6 repeticiones con RIR 1 a 2 y técnica pareja. Sin máximo real.' }, { k: 'dominadas', n: 'Dominadas estrictas', u: 'reps', min: 0, max: 60, mejor: 1, como: 'Mentón sobre la barra, extensión completa y sin balanceo.' }]],
+  ['Potencia y resistencia', [
+    { k: 'cmj', n: 'Salto vertical (CMJ)', u: 'cm', min: 5, max: 100, mejor: 1, como: 'Manos en la cintura, el mejor de tres.' }, { k: 'horizontal', n: 'Salto horizontal', u: 'cm', min: 50, max: 400, mejor: 1, como: 'Desde parado, el mejor de tres, medido desde el talón.' }, { k: 'bici_w', n: 'Bici submáxima: potencia', u: 'W', min: 20, max: 500, mejor: 0, como: 'Seis minutos a potencia fija, la misma en las dos evaluaciones.' }, { k: 'bici_fc6', n: 'Bici submáxima: pulso al minuto 6', u: 'lpm', min: 60, max: 220, mejor: -1, como: 'A igual potencia, menos pulsaciones es mejor.' }, { k: 'bici_rec', n: 'Bici submáxima: pulso a los 60 s', u: 'lpm', min: 40, max: 220, mejor: -1, como: 'Un minuto después de frenar.' }]],
+  ['Movilidad y control', [
+    { k: 'tobillo_d', n: 'Dorsiflexión de tobillo derecho', u: 'cm', min: 0, max: 30, mejor: 1, como: 'Rodilla a la pared, sin levantar el talón.' }, { k: 'tobillo_i', n: 'Dorsiflexión de tobillo izquierdo', u: 'cm', min: 0, max: 30, mejor: 1, como: 'Rodilla a la pared, sin levantar el talón.' }, { k: 'sent_prof', n: 'Sentadilla profunda', u: 'de 3', min: 0, max: 3, mejor: 1, como: '0 no la hace, 3 sin compensaciones.' }, { k: 'puente_d', n: 'Puente a una pierna, derecha', u: 'de 3', min: 0, max: 3, mejor: 1, como: '0 no lo sostiene, 3 cadera estable.' }, { k: 'puente_i', n: 'Puente a una pierna, izquierda', u: 'de 3', min: 0, max: 3, mejor: 1, como: '0 no lo sostiene, 3 cadera estable.' }, { k: 'fatiga', n: 'Fatiga percibida', u: 'de 5', min: 1, max: 5, mejor: -1, como: '1 muy fresco, 5 agotado.' }]]
+];
+export const PRUEBA = Object.fromEntries(PRUEBAS.flatMap(([, L]) => L.map(p => [p.k, p])));
+/** Dos fechas, prueba por prueba @param {{fecha:string,prueba:string,valor:any}[]} L @param {string} a @param {string} b */
+export function comparar(L, a, b) {
+  const de = (/** @type {string} */ f, /** @type {string} */ k) => { const x = L.find(e => e.fecha === f && e.prueba === k); return x ? +x.valor : null };
+  return PRUEBAS.map(([g, P]) => ({ g, filas: P.map(p => { const x = de(a, p.k), y = de(b, p.k), d = diferencia(y, x); return { p, x, y, d, tono: d && p.mejor ? (d * p.mejor > 0 ? 'mejor' : 'peor') : '' } }).filter(f => f.x !== null || f.y !== null) })).filter(g => g.filas.length);
+}
