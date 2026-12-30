@@ -14,7 +14,7 @@ export const rolDe = i => ROL[/** @type {'pf'} */ (i.rol)] + (i.con_pf ? ' y pre
 export const alEntrar = (/** @type {()=>void} */ f) => { entrado = f };
 export const pedirClave = () => { modo = 'clave' }; export const enClave = () => modo === 'clave'; export const conError = (/** @type {string} */ e) => { modo = 'ingresar'; error = e };
 const aca = () => location.origin + location.pathname, clave = (/** @type {string} */ lab, /** @type {string} */ id, /** @type {string} */ auto) => html`<label class="campo" for="${id}"><span>${lab}</span><span class="pin"><input id="${id}" class="in1 izq" type="password" autocomplete="${auto}" maxlength="72"><button type="button" class="icb" data-a="verClave" data-v="${id}" aria-label="Mostrar contraseña">${ic('eye')}</button></span></label>`;
-const marco = (/** @type {any} */ club, /** @type {string} */ sub, /** @type {any} */ v) => html`<div class="login"><div class="ing">${club ? escudo(club, 80, 'escudo') : html`<img class="escudo" src="icons/app-icon-192.png" width="80" height="80" alt="">`}<h1>AZZURRO PERFORMANCE</h1><p>${sub}</p>${v}</div></div>`;
+const marco = (/** @type {any} */ club, /** @type {string} */ sub, /** @type {any} */ v) => html`<div class="login">${club ? escudo(club, 80, 'escudo') : html`<img class="escudo" src="icons/app-icon-192.png" width="80" height="80" alt="">`}<h1>AZZURRO PERFORMANCE</h1><p>${sub}</p>${v}</div>`;
 const err = () => html`<p class="err" id="lerr" role="alert">${error}</p>`;
 /** Invitación: #/invitacion/<código> */
 function invitacion() {

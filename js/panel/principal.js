@@ -20,7 +20,7 @@ import { vistaCalendario } from './calendario.js';
 import { vistaReportes } from './reportes.js';
 import { vistaClub } from './club.js';
 import { vistaPlataforma } from './plataforma.js';
-/** pestaña: [nombre, ícono, roles, pantalla] @type {Object<string,[string,string,string[],()=>{t:string,s?:any,v:any,acc?:any,cab?:any}]>} */
+/** pestaña: [nombre, ícono, roles, pantalla] @type {Object<string,[string,string,string[],()=>{t:string,s?:any,v:any,acc?:any}]>} */
 const TABS = {
   inicio: ['Inicio', 'home', ['pf', 'dt', 'admin'], vistaInicio], jugadores: ['Jugadores', 'users', ['pf', 'dt', 'admin'], vistaJugadores], programas: ['Programas', 'list', ['pf', 'dt', 'admin'], vistaProgramas], calendario: ['Calendario', 'cal', ['pf', 'dt', 'admin'], vistaCalendario],
   reportes: ['Reportes', 'chart', ['pf'], vistaReportes], club: ['Club', 'gear', ['admin'], vistaClub], plataforma: ['Plataforma', 'edificio', [], vistaPlataforma]
@@ -35,8 +35,7 @@ const pestanas = () => Object.keys(TABS).filter(k => k === 'plataforma' ? D.cuen
 const vistoEl = (/** @type {number} */ t) => (Date.now() - t > 72e6 ? fechaCorta(fechaDe(t)) + ', ' : '') + horaDe(t);
 function marco() {
   const c = D.club, y = C.yo, n = (c && c.yo) || (y && y.correo) || ''; pintar($('#crest'), c ? escudo(c, 40) : html`<img src="icons/app-icon-192.png" width="40" height="40" alt="">`); $('#club').textContent = c ? c.nombre : 'Azzurro Performance';
-  pintar($('#quien'), c ? html`<b>${c.yo}</b><small>${c.roles.map((/** @type {'pf'} */ r) => ROL[r]).join(', ')}</small>` : html`<b>Administración</b><small>de la plataforma</small>`); document.body.classList.toggle('propio', !document.documentElement.style.getPropertyValue('--navy')); // el oro es del escudo de Azzurro: con los colores de otro club, el acento sale del suyo
-  { const i = iniciales(n || '?'); pintar($('#cuenta'), i); $('#cuenta').setAttribute('aria-label', `${i}: cuenta y clubes`) };
+  $('#quien').textContent = c ? `${c.yo} · ${c.roles.map((/** @type {'pf'} */ r) => ROL[r]).join(', ')}` : 'Administración de la plataforma'; { const i = iniciales(n || '?'); pintar($('#cuenta'), i); $('#cuenta').setAttribute('aria-label', `${i}: cuenta y clubes`) };
   const e = $('#estado'), va = !!trayendo || est === 'va', off = D.deCopia && !suspendido(); e.className = va ? 'gira' : off ? 'off' : ''; e.hidden = !c; pintar(e, html`${ic(off && !va ? 'coff' : 'giro', 18)}<span>${va ? 'Actualizando…' : off ? (caido ? 'Sin actualizar' : 'Sin conexión') : D.bajada && !suspendido() ? vistoEl(D.bajada) : ''}</span>`); e.setAttribute('aria-label', va ? 'Actualizando' : D.bajada ? `Datos de las ${vistoEl(D.bajada)}. Actualizar` : 'Actualizar');
 }
 function pantalla() {
@@ -49,7 +48,7 @@ function pantalla() {
   const susp = suspendido() && k !== 'plataforma'; pintar($('#banda'), susp ? '' : D.deCopia && est !== 'va' ? nota('w', 'coff', html`<b>${corte()}.</b> Son los datos bajados el ${diaMes(fechaDe(D.bajada))} a las ${horaDe(D.bajada)}. Podés mirar, pero no guardar cambios. <button class="lnk" data-a="actualizar">Reintentar</button>`) : D.club && D.bajada && !trayendo && (est === 'corte' || est === 'mal') ? nota('w', 'coff', html`<b>${est === 'corte' ? corte() : 'No se pudo actualizar'}.</b> Son los datos de las ${vistoEl(D.bajada)}. <button class="lnk" data-a="actualizar">Reintentar</button>`) : '');
   let v; try { v = susp ? { t: 'Acceso suspendido', v: nota('r', 'lock', html`<b>El acceso de ${D.club.nombre} está suspendido.</b> No se borró ningún dato. Consultá con quien administra la plataforma.`) } : k !== 'plataforma' && !D.bajada ? { t: TABS[k][0], v: est === 'va' ? cargando(4) : falla(est === 'corte' ? corte() : 'No se pudieron traer los datos', html`<span>${est === 'corte' ? 'Todavía no hay una copia de este club en este equipo.' : error}</span><button class="btn sm" data-a="actualizar">Reintentar</button>`) } : TABS[k][3]() }
   catch (e) { console.error(e); v = { t: 'Algo salió mal', v: falla('No se pudo mostrar esta pantalla', html`<span>Los datos están guardados.</span><button class="btn sm" data-a="recargarPanel">Volver a cargar</button>`) } }
-  document.title = `${v.t} · ${D.club ? D.club.nombre : 'Plataforma'}`; pintar($('#vista'), html`${v.cab || html`<div class="cab"><div><h1 id="ttl" tabindex="-1">${v.t}</h1>${v.s ? html`<p class="mut">${v.s}</p>` : ''}</div>${v.acc ? html`<div class="acc">${v.acc}</div>` : ''}</div>`}${v.v}`);
+  document.title = `${v.t} · ${D.club ? D.club.nombre : 'Plataforma'}`; pintar($('#vista'), html`<div class="cab"><div><h1 id="ttl" tabindex="-1">${v.t}</h1>${v.s ? html`<p class="mut">${v.s}</p>` : ''}</div>${v.acc ? html`<div class="acc">${v.acc}</div>` : ''}</div>${v.v}`);
   const act = $('.subt [aria-current]'); if (act) { const n = act.parentElement; n.scrollLeft = act.offsetLeft - n.offsetLeft - (n.clientWidth - act.clientWidth) / 2 }
 }
 /** vuelve a leer roles, identidad y estado del club: pudieron cambiar con el panel abierto. Devuelve si hay datos para bajar */
