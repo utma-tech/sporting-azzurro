@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://edumzbporqdpvzdonazp.supabase.co; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0A2342">
+<meta name="theme-color" content="#FFFFFF" data-fijo>
 <title>Panel · Azzurro Performance</title>
 <meta name="description" content="Panel del cuerpo técnico: jugadores, programas, calendario y reportes.">
 <link rel="icon" href="icons/favicon.ico" sizes="16x16 32x32 48x48">
@@ -72,13 +72,18 @@
 </head>
 <body class="panel auth">
 <a class="saltar" href="#vista" tabindex="0">Ir al contenido</a>
+<aside id="lado">
+  <img src="icons/app-icon-512.png" width="60" height="60" alt="Azzurro">
+  <nav id="nav" aria-label="Principal"><div></div></nav>
+  <p id="club"></p>
+</aside>
+<div id="velo" data-a="menu"></div>
 <header id="top">
-  <span id="crest"></span>
-  <div class="tt"><b id="club"></b><span id="quien"></span></div>
+  <button id="menu" data-a="menu" aria-label="Menú" aria-controls="lado" aria-expanded="false"></button>
+  <img src="icons/app-icon-512.png" width="36" height="36" alt="">
   <button id="estado" data-a="actualizar"></button>
-  <button id="cuenta" data-a="menuCuenta" aria-label="Cuenta y clubes"></button>
+  <button id="cuenta" data-a="menuCuenta"></button>
 </header>
-<nav id="nav" aria-label="Principal"><div></div></nav>
 <div id="banda"></div>
 <main id="vista" tabindex="-1"><noscript><p>Para usar el panel hay que tener JavaScript activado en el navegador.</p></noscript></main>
 <div id="aviso" role="status"></div>

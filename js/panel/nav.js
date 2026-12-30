@@ -7,6 +7,8 @@ const leerRuta = () => { const [tab = '', id = '', sub = '', mas = ''] = locatio
 let f = () => {}; export const alDibujar = (/** @type {()=>void} */ x) => { f = x }; export const dibujar = () => f();
 /** estado de las pantallas: filtros, período, lo abierto. No sale de este equipo */
 export const ui = /** @type {Object<string,any>} */ ({});
+/** con pantalla ancha, la ficha lleva el plantel al costado */
+export const conLista = () => matchMedia('(min-width:1400px)').matches;
 export const ir = (/** @type {string} */ h) => { if (location.hash === '#/' + h) return entrar(); location.hash = '/' + h };
 /** cambia la dirección sin sumar un paso a Atrás */
 export const cambiarRuta = (/** @type {string} */ h) => { history.replaceState(null, '', '#/' + h); anterior = location.hash; leerRuta(); f() };

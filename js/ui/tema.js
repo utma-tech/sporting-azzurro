@@ -23,7 +23,7 @@ let puestas = /** @type {string[]} */ ([]);
 export function aplicarTema(club) {
   const r = document.documentElement.style, v = variables(club && club.colores); puestas.forEach(k => r.removeProperty(k)); puestas = v ? Object.keys(v) : [];
   if (v) for (const k in v) r.setProperty(k, v[/** @type {'--navy'} */ (k)]);
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', v ? v['--navy'] : BASE.primario);
+  const m = document.querySelector('meta[name=theme-color]'); if (m && !m.hasAttribute('data-fijo')) m.setAttribute('content', v ? v['--navy'] : BASE.primario);
 }
 export const iniciales = (/** @type {string} */ n) => n.trim().split(/\s+/).map(x => [...x][0] || '').slice(0, 2).join('').toUpperCase();
 /** escudo del club o, si no tiene, un monograma @param {{nombre:string,escudo?:string|null,colores?:any}|null|undefined} club @param {number} px @param {string} [c] */

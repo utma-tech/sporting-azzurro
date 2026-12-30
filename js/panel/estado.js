@@ -67,10 +67,13 @@ const F = () => ui.f ||= { q: '', cat: '', gr: '', pos: '', pl: '' };
 export const filtrado = () => Object.values(F()).some(Boolean);
 /** @param {D.Jugador[]} L */
 export function filtrar(L) { const f = F(), q = f.q.trim().toLowerCase(); return L.filter(j => (!q || j.name.toLowerCase().includes(q)) && (!f.cat || j.categoria === f.cat) && (!f.pos || j.posicion === f.pos) && (!f.pl || String(j.plantel_id) === f.pl) && (!f.gr || D.gruposDe(j.id).includes(+f.gr))) }
-const unicos = (/** @type {'categoria'|'posicion'} */ k) => [...new Set(D.P.jugadores.map(j => j[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-/** barra de filtros; los que no tienen nada para elegir no aparecen */
-export function filtros() {
+export const unicos = (/** @type {'categoria'|'posicion'} */ k) => [...new Set(D.P.jugadores.map(j => j[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+/** barra de filtros; los que no tienen nada para elegir no aparecen. puesto: la posición se elige acá o, si no, con puestos() */
+export function filtros(puesto = true) {
   const f = F(), s = (/** @type {string} */ k, /** @type {string} */ t, /** @type {[string|number,string][]} */ ops) => ops.length ? html`<select class="sel" aria-label="${t}" data-c="filtro" data-v="${k}">${opciones([['', t], ...ops], f[k])}</select>` : '';
-  return html`<div class="filtros"><label class="busca">${ic('buscar', 18)}<span class="oculto">Buscar jugador</span><input class="in1 izq" id="fq" type="search" placeholder="Buscar jugador" value="${f.q}" data-i="filtro" data-v="q" autocomplete="off"></label>${s('cat', 'Categoría', unicos('categoria').map(x => [x, x]))}${s('gr', 'Grupo', D.P.grupos.map(g => [g.id, g.nombre]))}${s('pos', 'Posición', unicos('posicion').map(x => [x, x]))}${D.P.planteles.length > 1 ? s('pl', 'Plantel', D.P.planteles.map(g => [g.id, g.nombre])) : ''}${filtrado() ? html`<button class="lnk" data-a="sinFiltros">Quitar filtros</button>` : ''}</div>`;
+  return html`<div class="filtros"><label class="busca">${ic('buscar', 18)}<span class="oculto">Buscar jugador</span><input class="in1 izq" id="fq" type="search" placeholder="Buscar jugador" value="${f.q}" data-i="filtro" data-v="q" autocomplete="off"></label>${s('cat', 'Categoría', unicos('categoria').map(x => [x, x]))}${s('gr', 'Grupo', D.P.grupos.map(g => [g.id, g.nombre]))}${puesto ? s('pos', 'Posición', unicos('posicion').map(x => [x, x])) : ''}${D.P.planteles.length > 1 ? s('pl', 'Plantel', D.P.planteles.map(g => [g.id, g.nombre])) : ''}${filtrado() ? html`<button class="lnk" data-a="sinFiltros">Quitar filtros</button>` : ''}</div>`;
 }
-acciones({ filtro: (k, el) => { F()[k] = el.value; dibujar() }, sinFiltros: () => { ui.f = null; const q = document.getElementById('fq'); if (q) /** @type {any} */ (q).value = ''; dibujar() } });
+/** la posición a la vista, si son pocas */
+export const pocosPuestos = () => { const n = unicos('posicion').length; return n > 1 && n < 8 };
+export const puestos = () => html`<div class="pils" role="group" aria-label="Posición">${['', ...unicos('posicion')].map(x => html`<button aria-pressed="${String(F().pos === x)}" data-a="puesto" data-v="${x}">${x || 'Todos'}</button>`)}</div>`;
+acciones({ puesto: v => { F().pos = v; dibujar() }, filtro: (k, el) => { F()[k] = el.value; dibujar() }, sinFiltros: () => { ui.f = null; const q = document.getElementById('fq'); if (q) /** @type {any} */ (q).value = ''; dibujar() } });

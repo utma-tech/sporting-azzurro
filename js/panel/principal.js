@@ -33,12 +33,17 @@ const suspendido = () => !!D.club && D.club.estado === 'suspendido';
 let est = '', error = '', trayendo = /** @type {Promise<void>|null} */ (null);
 const pestanas = () => Object.keys(TABS).filter(k => k === 'plataforma' ? D.cuenta && D.cuenta.plataforma : D.rol(...TABS[k][2]));
 const vistoEl = (/** @type {number} */ t) => (Date.now() - t > 72e6 ? fechaCorta(fechaDe(t)) + ', ' : '') + horaDe(t);
+/** en el celular la barra lateral es un menú que se abre y se cierra; lo de atrás queda fuera de alcance mientras tanto @param {boolean} abre */
+function menu(abre) {
+  if (document.body.classList.contains('menu') === abre) return; document.body.classList.toggle('menu', abre); $('#menu').setAttribute('aria-expanded', String(abre));
+  for (const q of ['#top', '#banda', '#vista']) $(q).inert = abre; const f = abre ? $('#nav [aria-current]') : $('#menu'); if (f) f.focus({ preventScroll: true });
+}
 function marco() {
-  const c = D.club, y = C.yo, n = (c && c.yo) || (y && y.correo) || ''; pintar($('#crest'), c ? escudo(c, 40) : html`<img src="icons/app-icon-192.png" width="40" height="40" alt="">`); $('#club').textContent = c ? c.nombre : 'Azzurro Performance';
-  $('#quien').textContent = c ? `${c.yo} · ${c.roles.map((/** @type {'pf'} */ r) => ROL[r]).join(', ')}` : 'Administración de la plataforma';
-  { const i = iniciales(n || '?'); pintar($('#cuenta'), i); $('#cuenta').setAttribute('aria-label', `${i}: cuenta y clubes`) };
+  const c = D.club, y = C.yo, n = (c && c.yo) || (y && y.correo) || ''; $('#club').textContent = c ? c.nombre : 'Azzurro Performance'; pintar($('#menu'), ic('menu', 22));
+  const quien = c ? c.yo : 'Administración', rol = c ? c.roles.map((/** @type {'pf'} */ r) => ROL[r]).join(', ') : 'Plataforma'; pintar($('#cuenta'), html`<span class="av" aria-hidden="true">${iniciales(n || '?')}</span><span class="g"><b>${quien}</b><small>${rol}</small></span><span class="oculto">Cuenta y clubes</span>`);
   const e = $('#estado'), va = !!trayendo || est === 'va', off = D.deCopia && !suspendido(); e.className = va ? 'gira' : off ? 'off' : ''; e.hidden = !c; pintar(e, html`${ic(off && !va ? 'coff' : 'giro', 18)}<span>${va ? 'Actualizando…' : off ? (caido ? 'Sin actualizar' : 'Sin conexión') : D.bajada && !suspendido() ? vistoEl(D.bajada) : ''}</span>`); e.setAttribute('aria-label', va ? 'Actualizando' : D.bajada ? `Datos de las ${vistoEl(D.bajada)}. Actualizar` : 'Actualizar');
 }
+let enLista = ''; // de quién es la ficha a la que ya se llevó la lista del costado
 function pantalla() {
   const dentro = C.yo && D.cuenta && !enClave() && ruta.tab !== 'invitacion', plat = dentro && D.cuenta && D.cuenta.plataforma, abierto = dentro && (D.club || (plat && ruta.tab === 'plataforma')); const abre = C.yo && !D.cuenta && !enClave() && ruta.tab !== 'invitacion' && est === 'va'; document.body.classList.toggle('auth', !abierto && !abre);
   if (abre) { document.title = 'Panel · Azzurro Performance'; marco(); pintar($('#nav div'), ''); pintar($('#banda'), ''); return pintar($('#vista'), cargando(4)) }
@@ -50,6 +55,7 @@ function pantalla() {
   let v; try { v = susp ? { t: 'Acceso suspendido', v: nota('r', 'lock', html`<b>El acceso de ${D.club.nombre} está suspendido.</b> No se borró ningún dato. Consultá con quien administra la plataforma.`) } : k !== 'plataforma' && !D.bajada ? { t: TABS[k][0], v: est === 'va' ? cargando(4) : falla(est === 'corte' ? corte() : 'No se pudieron traer los datos', html`<span>${est === 'corte' ? 'Todavía no hay una copia de este club en este equipo.' : error}</span><button class="btn sm" data-a="actualizar">Reintentar</button>`) } : TABS[k][3]() }
   catch (e) { console.error(e); v = { t: 'Algo salió mal', v: falla('No se pudo mostrar esta pantalla', html`<span>Los datos están guardados.</span><button class="btn sm" data-a="recargarPanel">Volver a cargar</button>`) } }
   document.title = `${v.t} · ${D.club ? D.club.nombre : 'Plataforma'}`; pintar($('#vista'), html`${v.cab || html`<div class="cab"><div><h1 id="ttl" tabindex="-1">${v.t}</h1>${v.s ? html`<p class="mut">${v.s}</p>` : ''}</div>${v.acc ? html`<div class="acc">${v.acc}</div>` : ''}</div>`}${v.v}`);
+  const pl = $('.lado2 [aria-current]'); if (pl && ruta.id !== enLista) { const n = pl.parentElement; n.scrollTop = pl.offsetTop - n.offsetTop - 60 } enLista = pl ? ruta.id : '';
   const act = $('.subt [aria-current]'); if (act) { const n = act.parentElement; n.scrollLeft = act.offsetLeft - n.offsetLeft - (n.clientWidth - act.clientWidth) / 2 }
 }
 /** vuelve a leer roles, identidad y estado del club: pudieron cambiar con el panel abierto. Devuelve si hay datos para bajar */
@@ -75,7 +81,7 @@ function abrirClub(/** @type {any} */ c) { D.elegirClub(c); ui.f = null; vaciar(
 async function salir(aca = true) { if (hojaAbierta()) cerrarHoja(); if (aca) await C.salir(); D.cerrar(); D.borrarCopia(); vaciar(); aplicarTema(null); for (const k in ui) delete ui[k]; if (ruta.tab !== 'invitacion') cambiarRuta(''); else dibujar() }
 alDibujar(pantalla); siMarca(dibujar); siFalla(e => { console.error(e); aviso('Algo no salió bien. Probá de nuevo.') }); alEntrar(() => abrir().finally(alTitulo)); C.siSale(() => { conError('Tu sesión se cerró. Volvé a ingresar.'); salir(false) });
 acciones({
-  recargarPanel: () => location.reload(), abrirDeNuevo: abrir, salirPanel: () => salir(), actualizar: async () => { await actualizar(); if (!est && D.club && !suspendido()) aviso('Datos actualizados') }, claveNueva: () => { cerrarHoja(); pedirClave(); dibujar() },
+  menu: () => menu(!document.body.classList.contains('menu')), recargarPanel: () => location.reload(), abrirDeNuevo: abrir, salirPanel: () => salir(), actualizar: async () => { await actualizar(); if (!est && D.club && !suspendido()) aviso('Datos actualizados') }, claveNueva: () => { cerrarHoja(); pedirClave(); dibujar() },
   abrirClub: id => { const c = D.cuenta && D.cuenta.clubes.find(x => x.id === id); if (hojaAbierta()) cerrarHoja(); if (c) { cambiarRuta(''); abrirClub(c).finally(alTitulo) } }, abrirPlataforma: () => { if (hojaAbierta()) cerrarHoja(); ir('plataforma') },
   menuCuenta: () => { const L = D.cuenta ? D.cuenta.clubes : []; abrirHoja('Tu cuenta', html`<div class="stack"><p class="mut">${C.yo ? C.yo.correo : ''}</p>${L.length > 1 || (L.length && D.cuenta && D.cuenta.plataforma) ? html`<h3>Clubes</h3><section class="rows caja">${L.map(c => html`<button class="row" data-a="abrirClub" data-v="${c.id}">${escudo(c, 32)}<span class="g"><b>${c.nombre}</b><small>${c.roles.map((/** @type {'pf'} */ r) => ROL[r]).join(', ')}</small></span>${D.club && c.id === D.club.id ? ic('check', 18) : ''}</button>`)}</section>` : ''}<section class="rows caja"><button class="row" data-a="claveNueva">${ic('lock')}<span class="g">Cambiar contraseña</span></button><a class="row" href="./">${ic('celu')}<span class="g">Ver la app del jugador</span></a><button class="row out" data-a="salirPanel">${ic('out')}<span class="g">Cerrar sesión</span></button></section></div>`) }
 });
@@ -83,6 +89,7 @@ acciones({
 if (window.top !== window.self) document.body.replaceChildren(); // no se muestra dentro de otra página
 else {
   iniciarHoja(); const llego = C.desdeEnlace(); iniciarNav(); if (C.yo) est = 'va'; dibujar(); llego.then(r => { if (r && r.error) conError(r.error); else if (r && r.tipo === 'recovery') pedirClave(); if (r) dibujar(); return enClave() ? null : abrir() });
-  let ancho = innerWidth; addEventListener('resize', () => { if (innerWidth !== ancho) { ancho = innerWidth; dibujar() } }); addEventListener('online', () => { if (D.deCopia || !D.bajada) abrir() });
+  $('#nav').addEventListener('click', () => menu(false)); addEventListener('keydown', e => { if (e.key === 'Escape') menu(false) });
+  let ancho = innerWidth; addEventListener('resize', () => { if (innerWidth !== ancho) { ancho = innerWidth; menu(false); dibujar() } }); addEventListener('online', () => { if (D.deCopia || !D.bajada) abrir() });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && D.club && !editando() && !hojaAbierta() && Date.now() - D.bajada > 6e4) actualizar() }); iniciarVersion(() => editando() || hojaAbierta(), true); /** @type {any} */ (window).APP = 'lista';
 }
