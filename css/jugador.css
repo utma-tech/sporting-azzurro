@@ -1,5 +1,8 @@
 /* APP DEL JUGADOR: estructura y vistas propias. Los componentes están en sistema.css */
 .wrap{max-width:560px;margin:0 auto;min-height:100vh;min-height:100dvh;padding-bottom:calc(var(--pest) + 20px)}
+/* instalada en el iPhone: con 100dvh la app queda atada a la ventana corta con la que iOS la abre; con 100vh se estira de una vez. Ver js/ui/apertura.js */
+@media (display-mode:standalone),(display-mode:fullscreen){html,.wrap,.login{min-height:100vh}}
+html.abre :is(.wrap,#nav,#timer,#aviso){opacity:0;pointer-events:none}
 body.timer .wrap{padding-bottom:calc(var(--pest) + 92px)}
 #top{display:flex;align-items:center;gap:10px;padding:calc(var(--st) + 14px) 16px 12px}
 #top .tt{flex:1;min-width:0}

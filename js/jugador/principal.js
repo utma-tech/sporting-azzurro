@@ -6,6 +6,7 @@ import { ic } from '../ui/iconos.js';
 import { iniciarHoja, hojaAbierta, aviso } from '../ui/hoja.js';
 import { siMarca } from '../ui/graficos.js';
 import { aplicarTema, colorBarra } from '../ui/tema.js';
+import { esperarPantalla } from '../ui/apertura.js';
 import { marco } from '../ui/acceso.js';
 import { nota, falla, cargando } from '../ui/piezas.js';
 import { probar } from '../datos/guardado.js';
@@ -60,7 +61,7 @@ function entrar() { aplicarTema(J.paquete.club); avanzar(); dibujar(); setTimeou
 /* ---------- ARRANQUE ---------- */
 if (window.top !== window.self) document.body.replaceChildren(); // no se muestra dentro de otra página
 else {
-  iniciarHoja(); probar(); const v = localStorage.getItem.bind(localStorage); let dia = J.hoy();
+  esperarPantalla(); iniciarHoja(); probar(); const v = localStorage.getItem.bind(localStorage); let dia = J.hoy();
   if (J.iniciar()) { const a = M.activa(); if (a && ui.tab === 'entrenar') ui.r = a; else { ui.tab = 'inicio'; ui.r = null; ui.mes = ui.dia = ui.bdia = '' } guardarUi(); entrar() } else if (v('azz_auth_v1') && !v('ap:traspaso')) traspasar(); else { dibujar(); buscarClub() }
   document.addEventListener('visibilitychange', () => { if (document.hidden) return; tic(); if (!J.ses) return; if (J.hoy() !== dia) { dia = J.hoy(); avanzar(); dibujar() } J.actualizar() });
   let ancho = innerWidth; addEventListener('resize', () => { if (innerWidth !== ancho) { ancho = innerWidth; if (J.ses) dibujar() } }); setInterval(() => { if (J.ses && ui.tab === 'entrenar' && M.activa() && !document.hidden) dibujar() }, 30000);
