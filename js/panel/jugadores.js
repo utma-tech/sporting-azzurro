@@ -4,32 +4,39 @@ import * as D from '../datos/panel.js';
 import { html, $, acciones } from '../ui/base.js';
 import { ic } from '../ui/iconos.js';
 import { abrirHoja, confirmar, aviso } from '../ui/hoja.js';
-import { campo, seg, vacio } from '../ui/piezas.js';
+import { barra, campo, lista as elegir, seg, vacio } from '../ui/piezas.js';
+import { escribir, leerLocal } from '../datos/guardado.js';
 import { lunes, masDias, nf, plural } from '../nucleo/util.js';
 import { ruta, ui, dibujar, ir } from './nav.js';
 import { guardar, error, falta, valores } from './guardar.js';
 import { activos, estadoDe, filtrar, filtrado, filtros, avance, hace, asistenciaDe } from './estado.js';
-import { etiquetaDisp, luz, sinJugadores } from './inicio.js';
+import { cara, etiquetaDisp, luz, sinJugadores } from './inicio.js';
 import { vistaFicha } from './ficha.js';
 export const NIVEL = { '': 'Sin definir', inicial: 'Principiante', intermedio: 'Intermedio', avanzado: 'Avanzado' };
 const pf = () => D.rol('pf'), alta = () => D.rol('pf', 'admin');
 /** columnas según el rol: [clave, título, valor para ordenar, contenido] @returns {[string,string,(e:any)=>any,(e:any)=>any,string?][]} */
 const columnas = () => pf() ? [
   ['al', 'Bienestar', e => ({ r: 0, y: 1, g: 2, n: 3 })[/** @type {'r'} */ (e.sem.nivel)], e => luz(e.sem, true), 'iz'], ['disp', 'Disponibilidad', e => ({ no: 0, limitado: 1, disponible: 2 })[/** @type {'no'} */ (e.disp)], e => etiquetaDisp(e.disp, e.hasta), 'iz'], ['av', 'Programa', e => avance(e), e => avance(e), 'iz'],
-  ['cu', 'Cumplimiento', e => e.cumpl.pct ?? -1, e => e.cumpl.pct === null ? '–' : `${e.cumpl.pct} %`], ['ca', 'Carga semanal', e => e.semana[1].total, e => e.semana[1].total ? nf(e.semana[1].total) + ' UA' : '–'], ['ul', 'Último registro', e => e.ultimo || '', e => hace(e.ultimo)]
+  ['cu', 'Cumplimiento', e => e.cumpl.pct ?? -1, e => e.cumpl.pct === null ? '–' : html`<span class="pct">${barra(e.cumpl.pct, 100)}${e.cumpl.pct} %</span>`], ['ca', 'Carga semanal', e => e.semana[1].total, e => e.semana[1].total ? nf(e.semana[1].total) + ' UA' : '–'], ['ul', 'Último registro', e => e.ultimo || '', e => hace(e.ultimo)]
 ] : [['disp', 'Disponibilidad', e => ({ no: 0, limitado: 1, disponible: 2 })[/** @type {'no'} */ (e.disp)], e => etiquetaDisp(e.disp, e.hasta), 'iz'], ['as', 'Asistencia (4 semanas)', e => e.as.pct ?? -1, e => e.as.pct === null ? '–' : `${e.as.pct} %`], ['av', 'Programa', e => avance(e), e => avance(e), 'iz']];
+/** tarjetas o tabla: queda como se eligió en este equipo */
+const como = () => ui.como ||= /** @type {string} */ (leerLocal('ap:plantel', 'tarjetas')) === 'tabla' ? 'tabla' : 'tarjetas';
+const pct = (/** @type {number|null|undefined} */ v) => v == null ? '–' : v + ' %';
+/** tarjeta de un jugador @param {any} e @param {string} sub */
+const tarjeta = (e, sub) => html`<button class="fj" data-k="c${e.j.id}" data-a="ir" data-v="jugadores/${e.j.id}">${cara(e.j.name)}<span class="id"><b>${e.j.name}</b><small>${sub || 'Sin posición cargada'}</small><span class="est">${etiquetaDisp(e.disp, e.hasta)}${pf() ? html`<span>${luz(e.sem, true)}</span>` : ''}</span></span>
+  <span class="cum"><span>${pf() ? 'Cumplimiento' : 'Asistencia (4 semanas)'}</span><b>${pct(pf() ? e.cumpl.pct : e.as && e.as.pct)}</b>${barra((pf() ? e.cumpl.pct : e.as && e.as.pct) || 0, 100)}</span>${pf() ? html`<span class="nums"><span><small>Programa</small>${avance(e)}</span><span><small>Carga semanal</small>${e.semana[1].total ? nf(e.semana[1].total) + ' UA' : '–'}</span><span><small>Último registro</small>${hace(e.ultimo)}</span></span>` : ''}</button>`;
 function lista(/** @type {D.Jugador[]} */ L) {
   const h = D.hoy(), l = masDias(lunes(h), -21), K = columnas(), o = ui.orden || 'nom', E = L.map(j => ({ ...estadoDe(j), as: pf() ? null : asistenciaDe([j], l, h) })), k = K.find(c => c[0] === o);
   if (k) E.sort((a, b) => { const x = k[2](a), y = k[2](b), c = typeof x === 'number' ? x - y : String(x).localeCompare(String(y)); return (ui.baja ? -c : c) || a.j.name.localeCompare(b.j.name) }); else if (ui.baja) E.reverse();
   const cab = (/** @type {string} */ c, /** @type {string} */ t, /** @type {string} */ cl) => html`<th scope="col" class="${cl}" aria-sort="${o === c ? (ui.baja ? 'descending' : 'ascending') : 'none'}"><button class="orden" aria-pressed="${String(o === c)}" data-a="ordenar" data-v="${c}">${t}${o === c ? ic(ui.baja ? 'down' : 'up', 13) : ''}</button></th>`, sub = (/** @type {D.Jugador} */ j) => [j.posicion, j.categoria].filter(Boolean).join(' · ');
-  return html`<section class="card rows"><div class="ltw tw"><table class="lt"><tr>${cab('nom', 'Jugador', 'iz')}${K.map(c => cab(c[0], c[1], c[4] || ''))}</tr>${E.map(e => html`<tr data-k="f${e.j.id}" data-a="ir" data-v="jugadores/${e.j.id}"><td><button class="nom">${e.j.name}<small>${sub(e.j)}</small></button></td>${K.map(c => html`<td class="${c[4] || ''}">${c[3](e)}</td>`)}</tr>`)}</table></div>
-  <div class="jl">${E.map(e => html`<button class="row" data-k="l${e.j.id}" data-a="ir" data-v="jugadores/${e.j.id}">${pf() ? luz(e.sem) : ''}<span class="g"><b>${e.j.name}</b><small>${[sub(e.j), pf() ? avance(e) : ''].filter(Boolean).join(' · ')}</small>${e.disp !== 'disponible' ? etiquetaDisp(e.disp, e.hasta) : ''}</span><span class="v">${pf() ? html`${e.cumpl.pct === null ? '–' : e.cumpl.pct + ' %'}<small>${hace(e.ultimo)}</small>` : html`${e.as && e.as.pct !== null ? e.as.pct + ' %' : '–'}<small>asistencia</small>`}</span>${ic('right', 18)}</button>`)}</div></section>
+  const tarj = como() === 'tarjetas'; return html`${tarj ? html`<div class="fichas">${E.map(e => tarjeta(e, sub(e.j)))}</div>` : ''}<section class="card rows ${tarj ? 'jl' : ''}">${tarj ? '' : html`<div class="ltw tw"><table class="lt"><tr>${cab('nom', 'Jugador', 'iz')}${K.map(c => cab(c[0], c[1], c[4] || ''))}</tr>${E.map(e => html`<tr data-k="f${e.j.id}" data-a="ir" data-v="jugadores/${e.j.id}"><td><span class="cel">${cara(e.j.name)}<button class="nom">${e.j.name}<small>${sub(e.j)}</small></button></span></td>${K.map(c => html`<td class="${c[4] || ''}">${c[3](e)}</td>`)}</tr>`)}</table></div>`}
+  <div class="jl">${E.map(e => html`<button class="row" data-k="l${e.j.id}" data-a="ir" data-v="jugadores/${e.j.id}">${cara(e.j.name, pf() ? luz(e.sem) : '')}<span class="g"><b>${e.j.name}</b><small>${sub(e.j)}</small>${pf() ? html`<small>${avance(e)}</small>` : ''}${e.disp !== 'disponible' ? etiquetaDisp(e.disp, e.hasta) : ''}</span><span class="v">${pf() ? html`${e.cumpl.pct === null ? '–' : e.cumpl.pct + ' %'}<small>${hace(e.ultimo)}</small>` : html`${e.as && e.as.pct !== null ? e.as.pct + ' %' : '–'}<small>asistencia</small>`}</span>${ic('right', 18)}</button>`)}</div></section>
   ${pf() ? html`<p class="mut">El color sale del último registro de bienestar. Cumplimiento: sesiones de gimnasio terminadas sobre las que ya tocaban.</p>` : ''}`;
 }
 export function vistaJugadores() {
   if (ruta.id) return vistaFicha(); const T = D.P.jugadores, inac = T.filter(j => !j.active), ver = ui.inactivos && inac.length, L = filtrar(ver ? inac : activos());
   return { t: 'Jugadores', s: `${plural(activos().length, 'jugador activo', 'jugadores activos')}${D.club.tope ? ` de ${D.club.tope}` : ''}`, acc: html`${D.P.jugadores.length ? html`<button class="btn sm alt" data-a="grupos">${ic('users', 18)}Grupos</button>` : ''}${alta() ? html`<button class="btn sm" data-a="altaJugador">${ic('plus', 18)}Agregar jugador</button>` : ''}`,
-    v: !T.length ? sinJugadores() : html`${inac.length ? html`<div>${seg([['no', `Activos (${activos().length})`], ['si', `Inactivos (${inac.length})`]], ver ? 'si' : 'no', 'verInactivos', 'Qué jugadores ver')}</div>` : ''}${filtros()}${L.length ? lista(L) : vacio('filtro', filtrado() ? 'Ningún jugador coincide con los filtros' : 'No hay jugadores activos', '', filtrado() ? html`<button class="btn sm" data-a="sinFiltros">Quitar filtros</button>` : '')}` };
+    v: !T.length ? sinJugadores() : html`${inac.length ? html`<div>${seg([['no', `Activos (${activos().length})`], ['si', `Inactivos (${inac.length})`]], ver ? 'si' : 'no', 'verInactivos', 'Qué jugadores ver')}</div>` : ''}<div class="herr">${filtros()}${como() === 'tarjetas' ? html`<span class="ver">${elegir('Ordenar por', 'ordenarPor', [['nom', 'Ordenar por nombre'], ...columnas().map(c => /** @type {[string,string]} */ ([c[0], 'Ordenar por ' + c[1].toLowerCase()]))], ui.orden || 'nom')}</span>` : ''}<span class="ver">${seg([['tarjetas', 'Tarjetas'], ['tabla', 'Tabla']], como(), 'verPlantel', 'Cómo ver el plantel')}</span></div>${L.length ? lista(L) : vacio('filtro', filtrado() ? 'Ningún jugador coincide con los filtros' : 'No hay jugadores activos', '', filtrado() ? html`<button class="btn sm" data-a="sinFiltros">Quitar filtros</button>` : '')}` };
 }
 /* ---------- ALTA Y PIN ---------- */
 /** PIN al azar que la base acepta: ni repetido ni en escalera */
@@ -41,6 +48,7 @@ const pinListo = (/** @type {string} */ n, /** @type {string} */ p) => abrirHoja
 Usuario: ${n}
 PIN: ${p}</div><button class="btn" data-a="copiar" data-v="Entrá a ${enlace()} con el usuario «${n}» y el PIN ${p}">${ic('copy', 18)}Copiar mensaje</button><p class="mut">El PIN no se vuelve a mostrar. Si se pierde, se cambia por otro.</p></div>`);
 acciones({
+  verPlantel: v => { ui.como = v; escribir('ap:plantel', v); dibujar() }, ordenarPor: (_, el) => { ui.orden = el.value; ui.baja = false; dibujar() },
   verInactivos: v => { ui.inactivos = v === 'si'; dibujar() }, ordenar: k => { ui.baja = (ui.orden || 'nom') === k ? !ui.baja : false; ui.orden = k; dibujar() }, otroPin: () => { $('#jpin').value = pinAzar() },
   copiar: async v => { try { await navigator.clipboard.writeText(v); aviso('Copiado') } catch (e) { aviso('No se pudo copiar. Seleccioná el texto y copialo a mano.') } },
   altaJugador: () => abrirHoja('Agregar jugador', html`<form data-s="guardarAlta" novalidate>${campo('Nombre y apellido', 'jn', '', { max: 60, ayuda: 'Es su usuario para entrar. Si hay dos iguales, sumá el segundo nombre o un apodo.' })}${conPin(pinAzar())}<div class="dos">${campo('Posición', 'jpos', '', { max: 30, ph: 'Defensor' })}${campo('Categoría', 'jcat', '', { max: 40, ph: 'Primera' })}</div>${selPlantel((D.P.planteles[0] || {}).id)}${error()}<button class="btn">Agregar</button></form>`),
