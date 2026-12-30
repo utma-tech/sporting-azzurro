@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-167.png" sizes="167x167">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-152.png" sizes="152x152">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-120.png" sizes="120x120">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/sistema.css">
 <link rel="stylesheet" href="css/panel.css">
 <!-- modulos -->
@@ -69,10 +70,10 @@
 <script src="config.js"></script>
 <script type="module" src="js/panel/principal.js"></script>
 </head>
-<body class="auth">
+<body class="panel auth">
 <a class="saltar" href="#vista" tabindex="0">Ir al contenido</a>
 <header id="top">
-  <span class="crest" id="crest"></span>
+  <span id="crest"></span>
   <div class="tt"><b id="club"></b><span id="quien"></span></div>
   <button id="estado" data-a="actualizar"></button>
   <button id="cuenta" data-a="menuCuenta" aria-label="Cuenta y clubes"></button>
