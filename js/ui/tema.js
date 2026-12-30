@@ -23,8 +23,11 @@ let puestas = /** @type {string[]} */ ([]);
 export function aplicarTema(club) {
   const r = document.documentElement.style, v = variables(club && club.colores); puestas.forEach(k => r.removeProperty(k)); puestas = v ? Object.keys(v) : [];
   if (v) for (const k in v) r.setProperty(k, v[/** @type {'--navy'} */ (k)]);
-  const m = document.querySelector('meta[name=theme-color]'); if (m && !m.hasAttribute('data-fijo')) m.setAttribute('content', v ? v['--navy'] : BASE.primario);
+  barra = v ? v['--navy'] : BASE.primario; colorBarra();
 }
+let barra = BASE.primario;
+/** color de la barra de estado del celular: el del club, y en el ingreso el del fondo, que es claro */
+export function colorBarra() { const m = document.querySelector('meta[name=theme-color]'); if (m && !m.hasAttribute('data-fijo')) m.setAttribute('content', document.body.classList.contains('auth') ? getComputedStyle(document.documentElement).getPropertyValue('--field').trim() : barra) }
 export const iniciales = (/** @type {string} */ n) => n.trim().split(/\s+/).map(x => [...x][0] || '').slice(0, 2).join('').toUpperCase();
 /** escudo del club o, si no tiene, un monograma @param {{nombre:string,escudo?:string|null,colores?:any}|null|undefined} club @param {number} px @param {string} [c] */
 export const escudo = (club, px, c = '') => club && club.escudo ? html`<img class="${c}" src="${club.escudo}" width="${px}" height="${px}" alt="Escudo de ${club.nombre}">` : html`<span class="monograma ${c}" role="img" aria-label="${club ? club.nombre : 'Club'}" data-st="width:${px}px;height:${px}px;font-size:${Math.round(px * .4)}px${club && club.colores && esColor(club.colores.primario) ? ';--mono:' + legible(club.colores.primario, 7).color : ''}">${iniciales(club ? club.nombre : '·')}</span>`;

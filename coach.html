@@ -39,6 +39,7 @@
 <link rel="modulepreload" href="js/ui/version.js">
 <link rel="modulepreload" href="js/panel/nav.js">
 <link rel="modulepreload" href="js/panel/ingreso.js">
+<link rel="modulepreload" href="js/ui/acceso.js">
 <link rel="modulepreload" href="js/panel/inicio.js">
 <link rel="modulepreload" href="js/panel/estado.js">
 <link rel="modulepreload" href="js/nucleo/asistencia.js">
@@ -72,15 +73,16 @@
 </head>
 <body class="panel auth">
 <a class="saltar" href="#vista" tabindex="0">Ir al contenido</a>
+<div class="status"></div>
 <aside id="lado">
-  <img src="icons/app-icon-512.png" width="60" height="60" alt="Azzurro">
+  <img class="appic" src="icons/app-icon-512.png" width="60" height="60" alt="Azzurro">
   <nav id="nav" aria-label="Principal"><div></div></nav>
   <p id="club"></p>
 </aside>
 <div id="velo" data-a="menu"></div>
 <header id="top">
   <button id="menu" data-a="menu" aria-label="Menú" aria-controls="lado" aria-expanded="false"></button>
-  <img src="icons/app-icon-512.png" width="36" height="36" alt="">
+  <img class="appic" src="icons/app-icon-512.png" width="36" height="36" alt="">
   <button id="estado" data-a="actualizar"></button>
   <button id="cuenta" data-a="menuCuenta"></button>
 </header>

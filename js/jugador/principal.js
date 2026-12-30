@@ -5,7 +5,8 @@ import { html, $, pintar, acciones, siFalla } from '../ui/base.js';
 import { ic } from '../ui/iconos.js';
 import { iniciarHoja, hojaAbierta, aviso } from '../ui/hoja.js';
 import { siMarca } from '../ui/graficos.js';
-import { aplicarTema, escudo } from '../ui/tema.js';
+import { aplicarTema, colorBarra } from '../ui/tema.js';
+import { marco } from '../ui/acceso.js';
 import { nota, falla, cargando } from '../ui/piezas.js';
 import { probar } from '../datos/guardado.js';
 import { plural } from '../nucleo/util.js';
@@ -38,11 +39,11 @@ function banda() {
   return J.sinBajar() && !trayendo() ? nota('w', 'coff', html`<b>Todavía no bajaron tus datos.</b> Lo que ves está incompleto. <button class="lnk" data-a="sincronizar">Reintentar</button>`) : '';
 }
 function pantalla() {
-  const fuera = !J.ses; document.body.classList.toggle('auth', fuera); if (!fuera && !VISTAS[/** @type {'inicio'} */ (ui.tab)]) ui.tab = 'inicio';
+  const fuera = !J.ses; document.body.classList.toggle('auth', fuera); colorBarra(); if (!fuera && !VISTAS[/** @type {'inicio'} */ (ui.tab)]) ui.tab = 'inicio';
   document.body.classList.toggle('train', !fuera && ui.tab === 'entrenar'); document.body.classList.toggle('perfil', !fuera && ui.tab === 'perfil'); marcoSync();
-  if (fuera) { pintar($('#vista'), traspaso ? html`<div class="login"><div class="stack">${traspaso === 'corte' ? falla('Hace falta conexión una vez para terminar de actualizar la app', html`<span>Lo que cargaste está guardado en este celular.</span><button class="btn sm" data-a="traspasar">Reintentar</button>`) : html`<p class="mut" role="status">Actualizando la app…</p>`}</div></div>` : pantallaIngreso()); return tic() }
+  if (fuera) { pintar($('#vista'), traspaso ? marco('Acceso de jugadores', traspaso === 'corte' ? html`<div class="stack" role="alert">${nota('w', 'coff', html`<b>Hace falta conexión una vez para terminar de actualizar la app.</b> Lo que cargaste está guardado en este celular.`)}<button class="btn" data-a="traspasar">Reintentar</button></div>` : html`<p class="mut" role="status">Actualizando la app…</p>`) : pantallaIngreso()); return tic() }
   let v; try { v = trayendo() ? { t: 'Hola, ' + primerNombre(), s: 'Trayendo tus datos…', v: cargando(4) } : VISTAS[/** @type {'inicio'} */ (ui.tab)]() } catch (e) { console.error(e); v = { t: 'Algo salió mal', s: '', v: falla('No se pudo mostrar esta pantalla', html`<span>Tus datos están guardados.</span><button class="btn sm" data-a="recargar">Volver a cargar</button>`) } }
-  $('#ttl').textContent = v.t; $('#subt').textContent = v.s; document.title = v.t + ' · Azzurro Performance'; pintar($('#ava'), cara()); $('#ava').setAttribute('aria-label', rotulo('ir a tu perfil')); $('#ava').hidden = ui.tab === 'perfil'; pintar($('#crest'), escudo(J.paquete.club, 44));
+  $('#ttl').textContent = v.t; $('#subt').textContent = v.s; document.title = v.t + ' · Azzurro Performance'; pintar($('#ava'), cara()); $('#ava').setAttribute('aria-label', rotulo('ir a tu perfil')); $('#ava').hidden = ui.tab === 'perfil';
   pintar($('#vista'), html`${banda()}${v.v}`); const on = ui.tab === 'calendario' ? 'inicio' : ui.tab;
   pintar($('#nav div'), PEST.map(([k, t, i]) => html`<button data-a="ir" data-v="${k}" ${on === k ? html`aria-current="page"` : ''}>${ic(i, 23)}${t}${k === 'entrenar' ? html`<span class="bdg" id="nbdg" hidden></span>` : ''}</button>`)); tic();
 }

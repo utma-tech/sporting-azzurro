@@ -19,6 +19,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Azzurro">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/sistema.css">
 <link rel="stylesheet" href="css/jugador.css">
 <!-- modulos -->
@@ -39,6 +40,7 @@
 <link rel="modulepreload" href="js/ui/graficos.js">
 <link rel="modulepreload" href="js/nucleo/escalas.js">
 <link rel="modulepreload" href="js/ui/tema.js">
+<link rel="modulepreload" href="js/ui/acceso.js">
 <link rel="modulepreload" href="js/ui/piezas.js">
 <link rel="modulepreload" href="js/nucleo/alertas.js">
 <link rel="modulepreload" href="js/ui/version.js">
@@ -68,7 +70,7 @@
 <div class="status"></div>
 <div class="wrap">
   <header id="top">
-    <span class="crest" id="crest"></span>
+    <img class="appic" src="icons/app-icon-512.png" width="44" height="44" alt="">
     <div class="tt"><h1 id="ttl" tabindex="-1"></h1><p id="subt"></p></div>
     <button id="sync" data-a="tocarSync"></button>
     <button id="ava" data-a="ir" data-v="perfil" aria-label="Ir a tu perfil"></button>

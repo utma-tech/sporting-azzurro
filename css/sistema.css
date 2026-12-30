@@ -18,8 +18,10 @@
   --txt:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --t-xs:12px; --t-s:13.5px; --t-m:15px; --t-l:16px; --t-xl:19px; --t-2xl:22px;
   --e-1:4px; --e-2:8px; --e-3:12px; --e-4:16px; --e-6:24px;
-  --r:14px; --r-s:10px; --nav:58px; --toque:44px;
+  --r:14px; --r-s:10px; --nav:54px; --toque:44px;
   --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px); --ease:cubic-bezier(.2,.8,.2,1);
+  /* bajo las pestañas no hace falta toda la zona segura del iPhone (34 px): el indicador de inicio ocupa los 13 de abajo, así que quedan 18. Una barra de botones de Android (48 px) se respeta entera */
+  --sbn:calc(var(--sb) - max(0px,min(var(--sb) - 18px,50px - var(--sb)))); --pest:calc(var(--nav) + var(--sbn));
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--st) + 64px)}
@@ -33,9 +35,14 @@ h1,h2,h3{text-wrap:balance;overflow-wrap:anywhere}
 b{font-weight:650}
 ::selection{background:var(--az-r)}
 :focus-visible{outline:2px solid var(--az-d);outline-offset:2px}
+/* títulos y avisos que reciben el foco para que el lector de pantalla los anuncie. No son controles: van sin recuadro (Safari lo dibujaba aunque se abriera con el dedo) */
+:is(h1,h2,main,.msg)[tabindex="-1"]{outline:none}
 .ic{flex:none;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mut{color:var(--mut);font-size:var(--t-s)}
 .num{font-variant-numeric:tabular-nums}
+/* franja fija bajo la barra de estado del celular: el contenido nunca se superpone con la hora ni la batería */
+.status{position:fixed;inset:0 0 auto;height:var(--st);background:var(--navy);z-index:41}
+.appic{flex:none;display:block;border-radius:22%}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .saltar{position:fixed;left:8px;top:-60px;opacity:0;z-index:60;background:var(--card);color:var(--navy);padding:12px 16px;border-radius:var(--r-s);font-weight:700}
 .saltar:focus{opacity:1;top:calc(var(--st) + 8px)}
@@ -194,18 +201,33 @@ dialog::backdrop{background:var(--velo)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .gira .ic,.ic.gira{animation:spin 1s linear infinite}
 
-/* ---------- INGRESO (app y panel) ---------- */
-.login{min-height:100vh;min-height:100dvh;display:grid;align-content:center;justify-items:center;padding:calc(var(--st) + 24px) 20px calc(var(--sb) + 24px)}
-.login .escudo{width:92px;height:92px;object-fit:contain}.login img.escudo[src^="icons/app"]{border-radius:20px}
-.login h1{font-size:23px;font-weight:700;letter-spacing:.02em;color:var(--navy);margin-top:14px;text-align:center}
-.login>*{max-width:min(100%,380px)}.login>p{color:var(--mut);margin:2px 0 22px;text-align:center}
-.login>.msg{width:100%;margin-bottom:16px}
-.login form{width:100%;max-width:360px;display:grid;gap:14px}
-.login .in1{height:50px;text-align:left;padding:0 14px;font-size:17px;font-weight:500}
+/* ---------- INGRESO (app y panel): todo lo que lo hace igual en los dos está acá ---------- */
+html:has(body.auth),body.auth{background:var(--field)}body.auth main{padding:0}
+.login{--line:var(--linea);min-height:100vh;min-height:100dvh;display:grid;align-content:center;justify-items:center;padding:calc(var(--st) + 24px) 16px calc(var(--sb) + 24px);font-size:14.5px}
+.login>.stack{width:min(100%,400px)}
+.ing{width:min(100%,420px);background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--s2);padding:34px 30px 26px;display:grid;justify-items:center}
+.ing>*{max-width:100%}
+/* el nombre entra siempre en un renglón, también a 320 px */
+.ing>h1{font-size:clamp(17px,calc((100vw - 76px)/13.6),23px);font-weight:700;letter-spacing:.02em;color:var(--navy);margin-top:16px;text-align:center}
+.ing>p{color:var(--mut);margin:3px 0 24px;text-align:center}
+.ing>.msg,.ing>.stack,.ing>.pie{width:100%}.ing>.msg{margin-bottom:16px}
+.ing form{width:100%;display:grid;gap:14px}
+.ing .btn{border-radius:11px;font-weight:650}.ing .lnk{font-weight:650}
+.ing .msg{border-radius:12px;padding:12px 14px}
+.ing .in1{height:50px;text-align:left;padding:0 14px;font-size:17px;font-weight:500;border-radius:11px;transition:border-color .16s,box-shadow .16s}
+.ing .in1:hover{border-color:var(--mut-2)}
+.ing .in1:focus{border-color:transparent;box-shadow:0 0 0 5px var(--az-s)}
 .pin{position:relative;display:block}
 .pin button{position:absolute;right:3px;top:3px}
-.pin .in1{padding-right:52px}
-.login .pie{margin-top:10px;display:grid;justify-items:center;text-align:center}
+.pin .in1,.ing .pin .in1{padding-right:52px}
+.ing .pie{margin-top:24px;padding:10px 0;border-top:1px solid var(--line);display:grid;justify-items:center;text-align:center}
+.ing form .pie{margin-top:10px}
+.ing .pie>.mut{padding:10px 0 2px}
+.ing .club{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 6px;color:var(--mut);font-size:13.5px}
+/* pantallas bajas: el aviso de versión nueva no tapa los enlaces de la tarjeta */
+@media (max-height:740px){body.auth:has(#aviso:not(:empty)) .login{padding-bottom:calc(var(--sb) + 84px)}}
+@media (max-width:759px){.ing{padding:28px 20px 20px;border-radius:20px}}
+@media (min-width:1100px) and (pointer:fine){.login{--toque:40px}}
 .monograma{display:grid;place-items:center;border-radius:22%;background:var(--mono,var(--navy));color:var(--blanco);font-weight:700;letter-spacing:.02em}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,dialog::backdrop{animation-duration:.01ms!important;transition-duration:.01ms!important}.gira .ic,.ic.gira,.esq{animation:none!important}}
